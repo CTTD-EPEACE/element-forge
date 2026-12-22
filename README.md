@@ -53,6 +53,7 @@ npm run test     # unit tests (watch mode)
 - [ROADMAP.md](ROADMAP.md) - milestones, tasks and acceptance criteria
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) - system design
 - [docs/METHODOLOGY.md](docs/METHODOLOGY.md) - how metrics are estimated, and limits
+- [docs/DATA_MODEL.md](docs/DATA_MODEL.md) - element fields, units and provenance
 - [CONTRIBUTING.md](CONTRIBUTING.md) - development workflow
 
 ## License
