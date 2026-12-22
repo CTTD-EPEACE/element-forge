@@ -13,7 +13,7 @@
  * - Ranges are [min, max] pairs, inclusive.
  */
 
-import type { Confidence, ElementCategory, Hazard, PhaseAtStp } from '../data/element'
+import type { Confidence, ElementCategory, Hazard } from '../data/element'
 import type { ElementMix } from './mix'
 
 /** A scalar estimate with provenance. `null` means unknown, never zero. */
@@ -219,14 +219,52 @@ export interface RealityCheck {
 /* -------------------------------------------------------------------------- */
 
 export const MATERIAL_CLASSES = [
-  'ionic-solid',
-  'covalent-molecule',
-  'metallic-alloy',
-  'network-solid',
+  'metal',
+  'alloy',
+  'intermetallic',
+  'salt',
+  'acid',
+  'base',
+  'ceramic',
   'polymer',
+  'glass-former',
+  'semiconductor',
+  'insulator',
+  'inert-gas',
   'unknown',
 ] as const
 export type MaterialClass = (typeof MATERIAL_CLASSES)[number]
+
+/** Phase of the material at the user's conditions (EF-20). */
+export const MATERIAL_PHASES = ['solid', 'liquid', 'gas', 'plasma', 'unknown'] as const
+export type MaterialPhase = (typeof MATERIAL_PHASES)[number]
+
+/** One classification rule that fired, kept for explanation and debugging. */
+export interface ClassificationRule {
+  /** Stable machine id, e.g. "metal-halide". */
+  id: string
+  /** Plain-language explanation of what fired. */
+  description: string
+  /** Class this rule argued for. */
+  materialClass: MaterialClass
+  /** 0..1 strength of the argument. */
+  weight: number
+}
+
+/** Material class, phase and physical estimates (EF-20). */
+export interface MaterialClassification {
+  materialClass: CategoricalMetric<MaterialClass>
+  phase: CategoricalMetric<MaterialPhase>
+  densityGcm3: Metric
+  /** Mohs-scale hardness; unknown for gases and plasmas. */
+  hardnessMohs: Metric
+  /** Rules that fired, strongest first. */
+  rules: ClassificationRule[]
+  /** Combined 0..1 score per class - drives the nearest-analog fallback. */
+  scores: Partial<Record<MaterialClass, number>>
+  /** Closest class when the result is unknown; null when nothing scored. */
+  nearestAnalog: MaterialClass | null
+}
 
 export interface ElementSummary {
   symbol: string
@@ -260,8 +298,8 @@ export interface CombinationResult {
   formula: string
   elements: ElementSummary[]
   bondType: CategoricalMetric<BondType>
-  materialClass: CategoricalMetric<MaterialClass>
-  phase: CategoricalMetric<PhaseAtStp>
+  /** Material class, phase and physical estimates (EF-20). */
+  material: MaterialClassification
   oxidation: OxidationAssignment[]
   bonds: BondEstimate[]
   geometry: MolecularGeometry
