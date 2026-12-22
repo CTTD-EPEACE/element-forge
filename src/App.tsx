@@ -1,11 +1,10 @@
-import { Canvas } from '@react-three/fiber'
 import { useState } from 'react'
 import ElementDetailCard from './components/ElementDetailCard'
 import PeriodicTable from './components/PeriodicTable'
 import Workbench from './components/Workbench'
 import type { Element } from './data/element'
 import { elementsBySymbol } from './data/elements'
-import AtomPreview from './scene/AtomPreview'
+import ScenePreview from './scene/ScenePreview'
 import { useWorkbench } from './store/workbench'
 
 export default function App() {
@@ -52,9 +51,7 @@ export default function App() {
             <ElementDetailCard element={selected} onAdd={addToWorkbench} />
           </div>
           <div className="h-40 shrink-0 overflow-hidden rounded-lg border border-slate-800 xl:h-52">
-            <Canvas camera={{ position: [0, 0, 6], fov: 45 }}>
-              <AtomPreview color={selected?.cpkColor ?? '#38bdf8'} />
-            </Canvas>
+            <ScenePreview color={selected?.cpkColor ?? '#38bdf8'} />
           </div>
         </aside>
       </main>
