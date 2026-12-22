@@ -126,12 +126,13 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
 
   return (
     <div className="w-full min-w-0">
-      <div
-        role="group"
-        aria-label="Periodic table of elements"
-        className="grid gap-0.5 sm:gap-1"
-        style={{ gridTemplateColumns: '1.25rem repeat(18, minmax(0, 1fr))' }}
-      >
+      <div className="overflow-x-auto">
+        <div
+          role="group"
+          aria-label="Periodic table of elements"
+          className="grid min-w-[34rem] gap-0.5 sm:gap-1"
+          style={{ gridTemplateColumns: '1.25rem repeat(18, minmax(0, 1fr))' }}
+        >
         {Array.from({ length: 18 }, (_, index) => (
           <div
             key={`group-${index + 1}`}
@@ -206,6 +207,7 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
             </button>
           )
         })}
+        </div>
       </div>
 
       <p aria-live="polite" className="sr-only">

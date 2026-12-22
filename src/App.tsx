@@ -15,7 +15,7 @@ export default function App() {
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden">
-      <header className="flex shrink-0 items-center justify-between border-b border-slate-800 px-5 py-3">
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3 sm:px-5">
         <div className="flex items-baseline gap-3">
           <h1 className="text-lg font-semibold tracking-tight text-slate-50">Element Forge</h1>
           <span className="hidden text-xs text-slate-400 sm:inline">
@@ -50,7 +50,7 @@ export default function App() {
           <div className="min-h-0 xl:flex-1 xl:overflow-y-auto">
             <ElementDetailCard element={selected} onAdd={addToWorkbench} />
           </div>
-          <div className="h-40 shrink-0 overflow-hidden rounded-lg border border-slate-800 xl:h-52">
+          <div className="h-36 shrink-0 overflow-hidden rounded-lg border border-slate-800 sm:h-44 xl:h-52">
             <ScenePreview element={selected} />
           </div>
         </aside>

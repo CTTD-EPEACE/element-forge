@@ -46,7 +46,7 @@ export default function Workbench() {
           event.dataTransfer.dropEffect = 'copy'
         }}
         onDrop={handleDrop}
-        className="flex max-h-[24vh] min-h-28 flex-col overflow-y-auto rounded-lg border border-dashed border-slate-700 bg-slate-900/40 p-3"
+        className="flex max-h-48 min-h-28 flex-col overflow-y-auto rounded-lg border border-dashed border-slate-700 bg-slate-900/40 p-3 xl:max-h-[24vh]"
       >
         {entries.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-1 py-3 text-center">
