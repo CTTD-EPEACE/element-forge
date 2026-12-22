@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Element Forge in research, please cite this repository (and the release DOI once published on Zenodo)."
+title: Element Forge
+abstract: >-
+  A non-commercial, browser-based research tool for exploring elemental
+  combinations with heuristic chemistry metrics and interactive 3D scenes.
+type: software
+license: PolyForm-Noncommercial-1.0.0
+repository-code: "https://github.com/cegcuserbhupesh/element-forge"
+url: "https://github.com/cegcuserbhupesh/element-forge"
+authors:
+  # TODO(owner): replace with your legal name / ORCID before the first DOI release.
+  - name: "Element Forge Contributors"
+keywords:
+  - chemistry
+  - periodic table
+  - visualization
+  - research tool
+  - three.js
