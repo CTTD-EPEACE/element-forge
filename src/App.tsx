@@ -29,7 +29,7 @@ export default function App() {
 
       <main className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-3 xl:flex-row xl:overflow-hidden">
         <section
-          className="flex min-h-0 min-w-0 flex-col xl:flex-1 xl:overflow-hidden"
+          className="flex min-w-0 flex-col xl:min-h-0 xl:flex-1 xl:overflow-hidden"
           aria-labelledby="table-heading"
         >
           <h2
