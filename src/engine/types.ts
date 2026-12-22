@@ -266,6 +266,61 @@ export interface MaterialClassification {
   nearestAnalog: MaterialClass | null
 }
 
+/* -------------------------------------------------------------------------- */
+/* Electronic, magnetic and optical properties                                */
+/* -------------------------------------------------------------------------- */
+
+export const CONDUCTIVITY_CLASSES = [
+  'conductor',
+  'semiconductor',
+  'insulator',
+  'unknown',
+] as const
+export type ConductivityClass = (typeof CONDUCTIVITY_CLASSES)[number]
+
+export const MAGNETIC_ORDERS = [
+  'ferromagnetic',
+  'antiferromagnetic',
+  'paramagnetic',
+  'diamagnetic',
+  'unknown',
+] as const
+export type MagneticOrder = (typeof MAGNETIC_ORDERS)[number]
+
+export const TRANSPARENCIES = ['transparent', 'translucent', 'opaque', 'unknown'] as const
+export type Transparency = (typeof TRANSPARENCIES)[number]
+
+/** How likely an optical effect is - a hint, never a measurement. */
+export const HINT_LEVELS = ['likely', 'possible', 'unlikely', 'unknown'] as const
+export type HintLevel = (typeof HINT_LEVELS)[number]
+
+/** Estimated colour as a name plus a hex hint for the 3D scene. */
+export interface ColorEstimate {
+  /** Human-readable colour name, e.g. "pale green". */
+  name: string
+  /** Lowercase hex hint, e.g. "#c8e6c9". */
+  hex: string
+  confidence: Confidence
+  source: string
+  note?: string
+}
+
+/** The "invisible" properties: electronic, magnetic and optical (EF-21). */
+export interface ElectronicProperties {
+  conductivity: CategoricalMetric<ConductivityClass>
+  /** Estimated band gap in eV; 0 for a conductor, null when unknown. */
+  bandGapEv: Metric
+  magnetism: CategoricalMetric<MagneticOrder>
+  color: ColorEstimate
+  transparency: CategoricalMetric<Transparency>
+  /** Refractive index; unknown for conductors (they reflect). */
+  refractiveIndex: Metric
+  /** Absorption edge in nm derived from the band gap (E = hc / lambda). */
+  absorptionEdgeNm: Metric
+  fluorescence: CategoricalMetric<HintLevel>
+  piezoelectric: CategoricalMetric<HintLevel>
+}
+
 export interface ElementSummary {
   symbol: string
   name: string
@@ -300,6 +355,8 @@ export interface CombinationResult {
   bondType: CategoricalMetric<BondType>
   /** Material class, phase and physical estimates (EF-20). */
   material: MaterialClassification
+  /** Electronic, magnetic and optical estimates (EF-21). */
+  electronic: ElectronicProperties
   oxidation: OxidationAssignment[]
   bonds: BondEstimate[]
   geometry: MolecularGeometry
