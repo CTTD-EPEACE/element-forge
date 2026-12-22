@@ -36,11 +36,13 @@ function neighbour(list: Element[] | undefined, element: Element, delta: number)
 
 interface PeriodicTableProps {
   onSelect?: (element: Element) => void
+  onAdd?: (element: Element) => void
   selectedSymbol?: string
 }
 
-export default function PeriodicTable({ onSelect, selectedSymbol }: PeriodicTableProps) {
+export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: PeriodicTableProps) {
   const [activeSymbol, setActiveSymbol] = useState('H')
+  const [picked, setPicked] = useState<Element | null>(null)
   const tileRefs = useRef(new Map<string, HTMLButtonElement>())
 
   const layout = useMemo(() => {
@@ -73,6 +75,23 @@ export default function PeriodicTable({ onSelect, selectedSymbol }: PeriodicTabl
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, element: Element) {
+    // Keyboard pickup: Space picks, Enter drops into the workbench, Escape cancels.
+    if (event.key === ' ' || event.key === 'Spacebar') {
+      event.preventDefault()
+      setPicked(element)
+      return
+    }
+    if (event.key === 'Enter' && picked) {
+      event.preventDefault()
+      onAdd?.(picked)
+      setPicked(null)
+      return
+    }
+    if (event.key === 'Escape') {
+      setPicked(null)
+      return
+    }
+
     const position = layout.positions.get(element.symbol)
     if (!position) return
 
@@ -154,12 +173,19 @@ export default function PeriodicTable({ onSelect, selectedSymbol }: PeriodicTabl
               }}
               type="button"
               tabIndex={isActive ? 0 : -1}
+              draggable
+              onDragStart={(event) => {
+                event.dataTransfer.setData('text/plain', element.symbol)
+                event.dataTransfer.effectAllowed = 'copy'
+              }}
               aria-label={`${element.name}, atomic number ${element.atomicNumber}, ${ELEMENT_CATEGORY_LABELS[element.category]}`}
               aria-current={isSelected ? 'true' : undefined}
               onClick={() => onSelect?.(element)}
               onFocus={() => setActiveSymbol(element.symbol)}
               onKeyDown={(event) => handleKeyDown(event, element)}
-              className="relative flex aspect-square min-w-0 flex-col items-center justify-center rounded-sm border p-0.5 text-center outline-none transition hover:brightness-125 focus-visible:ring-2 focus-visible:ring-white"
+              className={`relative flex aspect-square min-w-0 flex-col items-center justify-center rounded-sm border p-0.5 text-center outline-none transition hover:brightness-125 focus-visible:ring-2 focus-visible:ring-white ${
+                picked?.symbol === element.symbol ? 'ring-2 ring-amber-300' : ''
+              }`}
               style={{
                 gridRow: position.row,
                 gridColumn: position.column,
@@ -180,6 +206,12 @@ export default function PeriodicTable({ onSelect, selectedSymbol }: PeriodicTabl
           )
         })}
       </div>
+
+      <p aria-live="polite" className="sr-only">
+        {picked
+          ? `${picked.name} picked up. Press Enter to add it to the workbench or Escape to cancel.`
+          : ''}
+      </p>
 
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
         {ELEMENT_CATEGORIES.map((category) => (

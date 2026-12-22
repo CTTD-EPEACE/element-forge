@@ -30,4 +30,14 @@ describe('PeriodicTable', () => {
     fireEvent.click(screen.getByRole('button', { name: /Iron/ }))
     expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ symbol: 'Fe' }))
   })
+
+  it('adds a picked element with Space then Enter', () => {
+    const onAdd = vi.fn()
+    render(<PeriodicTable onAdd={onAdd} />)
+    const hydrogen = screen.getByRole('button', { name: /Hydrogen/ })
+    hydrogen.focus()
+    fireEvent.keyDown(hydrogen, { key: ' ' })
+    fireEvent.keyDown(hydrogen, { key: 'Enter' })
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ symbol: 'H' }))
+  })
 })

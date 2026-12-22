@@ -1,22 +1,18 @@
 import { Canvas } from '@react-three/fiber'
 import { useState } from 'react'
+import ElementDetailCard from './components/ElementDetailCard'
 import PeriodicTable from './components/PeriodicTable'
-import {
-  ELEMENT_CATEGORY_COLORS,
-  ELEMENT_CATEGORY_LABELS,
-} from './components/elementCategories'
+import Workbench from './components/Workbench'
 import type { Element } from './data/element'
 import { elementsBySymbol } from './data/elements'
 import AtomPreview from './scene/AtomPreview'
-
-function formatOxidationState(value: number): string {
-  return value > 0 ? `+${value}` : `${value}`
-}
+import { useWorkbench } from './store/workbench'
 
 export default function App() {
   const [selected, setSelected] = useState<Element | null>(
     () => elementsBySymbol.get('Fe') ?? null,
   )
+  const addToWorkbench = useWorkbench((state) => state.add)
 
   return (
     <div className="flex h-full flex-col">
@@ -38,50 +34,17 @@ export default function App() {
           >
             Periodic table
           </h2>
-          <PeriodicTable onSelect={setSelected} selectedSymbol={selected?.symbol} />
+          <PeriodicTable
+            onSelect={setSelected}
+            onAdd={(element) => addToWorkbench(element.symbol)}
+            selectedSymbol={selected?.symbol}
+          />
+          <Workbench />
         </section>
 
         <aside className="flex w-full shrink-0 flex-col gap-4 xl:w-80">
-          <section
-            className="rounded-lg border border-slate-800 bg-slate-900/60 p-4"
-            aria-live="polite"
-          >
-            {selected ? (
-              <>
-                <div className="flex items-baseline gap-3">
-                  <span className="text-3xl font-semibold text-slate-50">{selected.symbol}</span>
-                  <span className="text-sm text-slate-300">{selected.name}</span>
-                  <span className="ml-auto text-xs text-slate-500">Z={selected.atomicNumber}</span>
-                </div>
-                <div
-                  className="mt-1 text-xs"
-                  style={{ color: ELEMENT_CATEGORY_COLORS[selected.category] }}
-                >
-                  {ELEMENT_CATEGORY_LABELS[selected.category]}
-                </div>
-                <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
-                  <dt className="text-slate-500">Mass</dt>
-                  <dd className="text-right text-slate-300">{selected.atomicMassU} u</dd>
-                  <dt className="text-slate-500">Phase (STP)</dt>
-                  <dd className="text-right capitalize text-slate-300">{selected.phaseAtStp}</dd>
-                  <dt className="text-slate-500">Electronegativity</dt>
-                  <dd className="text-right text-slate-300">
-                    {selected.electronegativityPauling ?? 'unknown'}
-                  </dd>
-                  <dt className="text-slate-500">Oxidation states</dt>
-                  <dd className="text-right text-slate-300">
-                    {selected.oxidationStates
-                      .map((state) => formatOxidationState(state.value))
-                      .join(', ')}
-                  </dd>
-                </dl>
-              </>
-            ) : (
-              <p className="text-sm text-slate-400">Select an element to inspect it.</p>
-            )}
-          </section>
-
-          <div className="h-64 overflow-hidden rounded-lg border border-slate-800 xl:h-72">
+          <ElementDetailCard element={selected} onAdd={addToWorkbench} />
+          <div className="h-56 overflow-hidden rounded-lg border border-slate-800 xl:h-64">
             <Canvas camera={{ position: [0, 0, 6], fov: 45 }}>
               <AtomPreview color={selected?.cpkColor ?? '#38bdf8'} />
             </Canvas>
