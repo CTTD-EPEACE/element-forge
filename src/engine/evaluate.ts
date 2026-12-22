@@ -10,6 +10,7 @@ import { classifyBonds, type BondResult } from './bonding'
 import { formatMix, normalizeMix, type ElementMix } from './mix'
 import { assignOxidationStates, type OxidationResult } from './oxidation'
 import { scorePlausibility, type PlausibilityResult } from './plausibility'
+import { analyzeStructure, type StructuralResult } from './structure'
 import { computeThermodynamics, type ThermodynamicResult } from './thermodynamics'
 import type { EngineOptions, EngineWarning } from './types'
 
@@ -19,6 +20,7 @@ export interface EngineEvaluation {
   formula: string
   oxidation: OxidationResult
   bonding: BondResult
+  structure: StructuralResult
   thermodynamics: ThermodynamicResult
   plausibility: PlausibilityResult
   /** All warnings from every stage, in stage order. */
@@ -28,6 +30,7 @@ export interface EngineEvaluation {
 export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): EngineEvaluation {
   const oxidation = assignOxidationStates(mix, options.forcedOxidationStates)
   const bonding = classifyBonds(mix, oxidation.assignments)
+  const structure = analyzeStructure({ mix, oxidation, bonding })
   const thermodynamics = computeThermodynamics({ mix, oxidation, bonding })
   const plausibility = scorePlausibility({ mix, oxidation, bonding })
 
@@ -36,6 +39,7 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
     formula: formatMix(mix),
     oxidation,
     bonding,
+    structure,
     thermodynamics,
     plausibility,
     warnings: [
