@@ -72,6 +72,10 @@ never been observed in, the engine still produces output: the state is
 `exotic`, confidence drops to `speculative`, and a warning explains why and
 what changed.
 
+The search only chooses among observed states plus zero, so a compound that
+needs an unobserved state (e.g. peroxide's O⁻¹, absent from the current
+dataset) is found only when the user forces it.
+
 ## Plausibility
 
 A weighted sum of success factors in `[-1, 1]` (charge balance, octet
