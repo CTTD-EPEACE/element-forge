@@ -20,7 +20,7 @@ export default function Workbench() {
   }
 
   return (
-    <section className="mt-3 flex min-h-0 flex-col" aria-labelledby="workbench-heading">
+    <section className="mt-3 flex shrink-0 flex-col" aria-labelledby="workbench-heading">
       <div className="mb-2 flex items-center justify-between">
         <h2
           id="workbench-heading"
@@ -46,12 +46,15 @@ export default function Workbench() {
           event.dataTransfer.dropEffect = 'copy'
         }}
         onDrop={handleDrop}
-        className="max-h-[26vh] min-h-24 overflow-y-auto rounded-lg border border-dashed border-slate-700 bg-slate-900/40 p-3"
+        className="flex max-h-[24vh] min-h-28 flex-col overflow-y-auto rounded-lg border border-dashed border-slate-700 bg-slate-900/40 p-3"
       >
         {entries.length === 0 ? (
-          <p className="text-xs text-slate-500">
-            Drag elements here, or focus a tile and press Space, then Enter.
-          </p>
+          <div className="flex flex-1 flex-col items-center justify-center gap-1 py-3 text-center">
+            <p className="text-xs text-slate-400">Drag elements here</p>
+            <p className="text-[10px] text-slate-600">
+              or focus a tile, press Space, then Enter
+            </p>
+          </div>
         ) : (
           <>
             <div className="flex flex-wrap gap-2">
@@ -89,7 +92,7 @@ export default function Workbench() {
                 </span>
               ))}
             </div>
-            <p className="mt-3 text-[11px] text-slate-400">
+            <p className="mt-auto pt-3 text-[11px] text-slate-400">
               {formatMix(mix)} · {atomCount} atoms · {distinctElements(mix)} elements · ~
               {mass.toFixed(2)} u
             </p>

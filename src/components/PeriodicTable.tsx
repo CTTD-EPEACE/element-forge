@@ -125,7 +125,7 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
   }
 
   return (
-    <div className="min-w-0 max-w-4xl">
+    <div className="w-full min-w-0">
       <div
         role="group"
         aria-label="Periodic table of elements"
@@ -184,7 +184,7 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
               onClick={() => onSelect?.(element)}
               onFocus={() => setActiveSymbol(element.symbol)}
               onKeyDown={(event) => handleKeyDown(event, element)}
-              className={`relative flex h-[clamp(1.25rem,3.4vh,2.5rem)] min-w-0 flex-col items-center justify-center rounded-sm border p-0.5 text-center outline-none transition hover:brightness-125 focus-visible:ring-2 focus-visible:ring-white ${
+              className={`relative flex h-[clamp(1.5rem,4.2vh,3rem)] min-w-0 flex-col items-center justify-center rounded-sm border p-0.5 text-center outline-none transition hover:brightness-125 focus-visible:ring-2 focus-visible:ring-white ${
                 picked?.symbol === element.symbol ? 'ring-2 ring-amber-300' : ''
               }`}
               style={{
@@ -197,7 +197,7 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
               <span className="absolute left-0.5 top-0 text-[7px] leading-none text-slate-300 sm:text-[8px]">
                 {element.atomicNumber}
               </span>
-              <span className="text-[10px] font-semibold leading-none text-slate-50 sm:text-xs">
+              <span className="text-[11px] font-semibold leading-none text-slate-50 sm:text-sm">
                 {element.symbol}
               </span>
               <span className="mt-0.5 hidden w-full truncate text-[7px] leading-none text-slate-400 2xl:block">

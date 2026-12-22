@@ -51,7 +51,7 @@ export default function App() {
             <ElementDetailCard element={selected} onAdd={addToWorkbench} />
           </div>
           <div className="h-40 shrink-0 overflow-hidden rounded-lg border border-slate-800 xl:h-52">
-            <ScenePreview color={selected?.cpkColor ?? '#38bdf8'} />
+            <ScenePreview color={selected?.cpkColor ?? '#38bdf8'} symbol={selected?.symbol} />
           </div>
         </aside>
       </main>
