@@ -107,6 +107,10 @@ describe('element schema', () => {
     expect(result.success).toBe(false)
   })
 
+  it('allows unknown ionization energies as null', () => {
+    expect(elementSchema.safeParse({ ...hydrogen, ionizationEnergiesEv: null }).success).toBe(true)
+  })
+
   it('rejects a non-null-able negative radius', () => {
     expect(elementSchema.safeParse({ ...hydrogen, covalentRadiusPm: -1 }).success).toBe(false)
   })

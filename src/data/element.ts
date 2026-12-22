@@ -99,8 +99,8 @@ export const elementSchema = z.strictObject({
   valenceElectrons: z.number().int().min(0).max(18),
   /** Pauling electronegativity; null for elements where it is not defined. */
   electronegativityPauling: z.number().min(0).max(4).nullable(),
-  /** Successive ionization energies in eV (first, second, ...). */
-  ionizationEnergiesEv: z.array(z.number().positive()).min(1),
+  /** Successive ionization energies in eV (first, second, ...); null when unknown. */
+  ionizationEnergiesEv: z.array(z.number().positive()).nullable(),
   /** Electron affinity in eV; may be negative. Null when unknown. */
   electronAffinityEv: z.number().nullable(),
   covalentRadiusPm: z.number().positive().nullable(),
