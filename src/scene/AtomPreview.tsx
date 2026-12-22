@@ -7,7 +7,11 @@ import type { Group } from 'three'
  * Placeholder scene proving the 3D stack works.
  * Replaced by the real atom/bond renderer in M4.
  */
-export default function AtomPreview() {
+interface AtomPreviewProps {
+  color?: string
+}
+
+export default function AtomPreview({ color = '#38bdf8' }: AtomPreviewProps) {
   const group = useRef<Group>(null)
 
   useFrame((_, delta) => {
@@ -22,7 +26,7 @@ export default function AtomPreview() {
       <group ref={group}>
         <mesh>
           <sphereGeometry args={[1.1, 64, 64]} />
-          <meshStandardMaterial color="#38bdf8" roughness={0.25} metalness={0.1} />
+          <meshStandardMaterial color={color} roughness={0.25} metalness={0.1} />
         </mesh>
 
         <mesh rotation={[0.6, 0, 0.4]}>
