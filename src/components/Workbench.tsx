@@ -20,7 +20,7 @@ export default function Workbench() {
   }
 
   return (
-    <section className="mt-4" aria-labelledby="workbench-heading">
+    <section className="mt-3 flex min-h-0 flex-col" aria-labelledby="workbench-heading">
       <div className="mb-2 flex items-center justify-between">
         <h2
           id="workbench-heading"
@@ -46,7 +46,7 @@ export default function Workbench() {
           event.dataTransfer.dropEffect = 'copy'
         }}
         onDrop={handleDrop}
-        className="min-h-24 rounded-lg border border-dashed border-slate-700 bg-slate-900/40 p-3"
+        className="max-h-[26vh] min-h-24 overflow-y-auto rounded-lg border border-dashed border-slate-700 bg-slate-900/40 p-3"
       >
         {entries.length === 0 ? (
           <p className="text-xs text-slate-500">

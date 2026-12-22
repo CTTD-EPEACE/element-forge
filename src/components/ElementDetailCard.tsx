@@ -101,7 +101,9 @@ export default function ElementDetailCard({ element, onAdd }: ElementDetailCardP
           <div key={field} className="col-span-2 grid grid-cols-[auto_1fr_auto] items-center gap-2">
             <ConfidenceDot element={element} field={field} />
             <dt className="text-slate-500">{label}</dt>
-            <dd className="text-right text-slate-300">{value}</dd>
+            <dd className="max-w-[60%] truncate text-right text-slate-300" title={value}>
+              {value}
+            </dd>
           </div>
         ))}
       </dl>

@@ -179,11 +179,12 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
                 event.dataTransfer.effectAllowed = 'copy'
               }}
               aria-label={`${element.name}, atomic number ${element.atomicNumber}, ${ELEMENT_CATEGORY_LABELS[element.category]}`}
+              title={`${element.name} (${element.symbol})`}
               aria-current={isSelected ? 'true' : undefined}
               onClick={() => onSelect?.(element)}
               onFocus={() => setActiveSymbol(element.symbol)}
               onKeyDown={(event) => handleKeyDown(event, element)}
-              className={`relative flex aspect-square min-w-0 flex-col items-center justify-center rounded-sm border p-0.5 text-center outline-none transition hover:brightness-125 focus-visible:ring-2 focus-visible:ring-white ${
+              className={`relative flex h-[clamp(1.25rem,3.4vh,2.5rem)] min-w-0 flex-col items-center justify-center rounded-sm border p-0.5 text-center outline-none transition hover:brightness-125 focus-visible:ring-2 focus-visible:ring-white ${
                 picked?.symbol === element.symbol ? 'ring-2 ring-amber-300' : ''
               }`}
               style={{
@@ -199,7 +200,7 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
               <span className="text-[10px] font-semibold leading-none text-slate-50 sm:text-xs">
                 {element.symbol}
               </span>
-              <span className="mt-0.5 hidden w-full truncate text-[7px] leading-none text-slate-400 lg:block">
+              <span className="mt-0.5 hidden w-full truncate text-[7px] leading-none text-slate-400 2xl:block">
                 {element.name}
               </span>
             </button>
@@ -213,7 +214,7 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
           : ''}
       </p>
 
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
         {ELEMENT_CATEGORIES.map((category) => (
           <span key={category} className="flex items-center gap-1.5 text-[10px] text-slate-400">
             <span
