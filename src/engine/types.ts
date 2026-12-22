@@ -408,6 +408,71 @@ export interface HazardReport {
   disclaimer: string
 }
 
+/* -------------------------------------------------------------------------- */
+/* Confidence and provenance                                                  */
+/* -------------------------------------------------------------------------- */
+
+/** One metric contributing to the aggregate confidence. */
+export interface ConfidenceEntry {
+  id: string
+  label: string
+  confidence: Confidence
+  /** Whether this metric produced a value at all. */
+  known: boolean
+}
+
+export interface ConfidenceSummary {
+  /** Worst confidence among the known entries (the weakest link). */
+  weakest: Confidence
+  /** Fraction of entries that produced a value (0..1). */
+  coverage: number
+  /** Aggregate confidence after applying coverage penalties. */
+  aggregate: Confidence
+  /** Per-entry breakdown, in evaluation order. */
+  entries: ConfidenceEntry[]
+  /** Plain-language explanation of the aggregate. */
+  explanation: string
+}
+
+/** One property compared against a reference compound. */
+export interface AnalogProperty {
+  property: string
+  query: number
+  candidate: number
+  /** Absolute difference after normalisation (0 = identical). */
+  delta: number
+}
+
+/** Nearest known compound in property space. */
+export interface NearestAnalog {
+  id: string
+  label: string
+  /** Normalised Euclidean distance; lower is closer. */
+  distance: number
+  /** Shared properties, closest first. */
+  properties: AnalogProperty[]
+}
+
+export interface ProvenanceEntry {
+  id: string
+  label: string
+  kind: 'dataset' | 'rule' | 'model' | 'interpolation'
+  detail: string
+}
+
+export interface ProvenanceReport {
+  engineVersion: string
+  datasetVersion: string
+  entries: ProvenanceEntry[]
+}
+
+/** Aggregate confidence, nearest analog and provenance for one result. */
+export interface ConfidenceReport {
+  summary: ConfidenceSummary
+  nearestAnalog: NearestAnalog | null
+  provenance: ProvenanceReport
+}
+
 export interface ElementSummary {
   symbol: string
   name: string
@@ -458,6 +523,8 @@ export interface CombinationResult {
   warnings: EngineWarning[]
   /** Informational hazard flags with severity and a permanent disclaimer (EF-23). */
   hazards: HazardReport
+  /** Aggregate confidence, nearest known analog and provenance (EF-24). */
+  confidence: ConfidenceReport
 }
 
 /** Options accepted by the engine entry point. */
