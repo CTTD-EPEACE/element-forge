@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { elementDatasetSchema } from './element'
 import { elementDataset, elements, elementsByAtomicNumber, elementsBySymbol } from './elements'
 
 describe('element dataset', () => {
@@ -83,5 +84,105 @@ describe('element dataset', () => {
 
   it('carries a dataset version', () => {
     expect(elementDataset.version).toMatch(/^\d+\.\d+\.\d+$/)
+  })
+})
+
+describe('dataset cross-field consistency', () => {
+  const PERIOD_RANGES: Record<number, readonly [number, number]> = {
+    1: [1, 2],
+    2: [3, 10],
+    3: [11, 18],
+    4: [19, 36],
+    5: [37, 54],
+    6: [55, 86],
+    7: [87, 118],
+  }
+
+  it('assigns periods consistent with atomic-number ranges', () => {
+    for (const element of elements) {
+      const [min, max] = PERIOD_RANGES[element.period]
+      expect(element.atomicNumber, element.symbol).toBeGreaterThanOrEqual(min)
+      expect(element.atomicNumber, element.symbol).toBeLessThanOrEqual(max)
+    }
+  })
+
+  it('keeps block and group consistent', () => {
+    for (const element of elements) {
+      if (element.symbol === 'He') {
+        expect(element.group).toBe(18)
+        continue
+      }
+      if (element.group === null) {
+        expect(element.block, element.symbol).toBe('f')
+        continue
+      }
+      switch (element.block) {
+        case 's':
+          expect([1, 2], element.symbol).toContain(element.group)
+          break
+        case 'p':
+          expect(element.group, element.symbol).toBeGreaterThanOrEqual(13)
+          break
+        case 'd':
+          expect(element.group, element.symbol).toBeGreaterThanOrEqual(3)
+          expect(element.group, element.symbol).toBeLessThanOrEqual(12)
+          break
+        case 'f':
+          expect(element.group, element.symbol).toBe(3)
+          break
+      }
+    }
+  })
+
+  it('places lanthanides and actinides in their Z ranges', () => {
+    for (const element of elements) {
+      if (element.category === 'lanthanide') {
+        expect(element.atomicNumber, element.symbol).toBeGreaterThanOrEqual(57)
+        expect(element.atomicNumber, element.symbol).toBeLessThanOrEqual(71)
+      }
+      if (element.category === 'actinide') {
+        expect(element.atomicNumber, element.symbol).toBeGreaterThanOrEqual(89)
+        expect(element.atomicNumber, element.symbol).toBeLessThanOrEqual(103)
+      }
+    }
+    expect(elements.filter((element) => element.atomicNumber >= 57 && element.atomicNumber <= 71)).toHaveLength(15)
+    expect(elements.filter((element) => element.atomicNumber >= 89 && element.atomicNumber <= 103)).toHaveLength(15)
+  })
+
+  it('keeps noble gases in group 18 and halogens in group 17', () => {
+    expect(elementsBySymbol.get('He')?.group).toBe(18)
+    for (const element of elements) {
+      if (element.category === 'noble-gas') expect(element.group, element.symbol).toBe(18)
+      if (element.group === 17) expect(element.category, element.symbol).toBe('halogen')
+    }
+  })
+
+  it('keeps phase at STP consistent with melting/boiling points when known', () => {
+    const STP = 298.15
+    for (const element of elements) {
+      if (element.phaseAtStp === 'solid' && element.boilingPointK !== null) {
+        expect(element.boilingPointK, element.symbol).toBeGreaterThan(STP)
+      }
+      if (element.phaseAtStp === 'gas' && element.meltingPointK !== null) {
+        expect(element.meltingPointK, element.symbol).toBeLessThan(STP)
+      }
+      if (element.phaseAtStp === 'liquid') {
+        if (element.meltingPointK !== null) {
+          expect(element.meltingPointK, element.symbol).toBeLessThan(STP)
+        }
+        if (element.boilingPointK !== null) {
+          expect(element.boilingPointK, element.symbol).toBeGreaterThan(STP)
+        }
+      }
+    }
+  })
+
+  it('rejects a malformed element added to the real dataset', () => {
+    const [first, ...rest] = elements
+    const result = elementDatasetSchema.safeParse({
+      version: elementDataset.version,
+      elements: [{ ...first, atomicMassU: -1 }, ...rest],
+    })
+    expect(result.success).toBe(false)
   })
 })
