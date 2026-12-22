@@ -98,10 +98,13 @@ export default function ElementDetailCard({ element, onAdd }: ElementDetailCardP
 
       <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
         {rows.map(([label, field, value]) => (
-          <div key={field} className="col-span-2 grid grid-cols-[auto_1fr_auto] items-center gap-2">
+          <div
+            key={field}
+            className="col-span-2 grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-2"
+          >
             <ConfidenceDot element={element} field={field} />
             <dt className="text-slate-500">{label}</dt>
-            <dd className="max-w-[60%] truncate text-right text-slate-300" title={value}>
+            <dd className="min-w-0 break-words text-right text-slate-300" title={value}>
               {value}
             </dd>
           </div>
