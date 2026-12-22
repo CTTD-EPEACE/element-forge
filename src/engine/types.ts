@@ -55,6 +55,8 @@ export interface BondEstimate {
   /** Element symbols in canonical order, e.g. ["Na", "Cl"]. */
   pair: [string, string]
   type: BondType
+  /** Secondary interactions held alongside the primary bond (e.g. hydrogen). */
+  secondaryTypes?: BondType[]
   /** Pauling electronegativity difference. */
   electronegativityDelta: Metric
   /** Molecular-orbital bond order (N_b - N_a) / 2. May be negative. */
@@ -65,6 +67,7 @@ export interface BondEstimate {
   lengthPm: Metric
   /** Estimated bond dissociation energy in kJ/mol. */
   energyKjMol: Metric
+  note?: string
 }
 
 /* -------------------------------------------------------------------------- */
