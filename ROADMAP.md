@@ -2,7 +2,7 @@
 
 > Generated from `scripts/roadmap.mjs`. Edit the data there, then run `node scripts/render-roadmap.mjs`.
 
-**10 milestones · 62 tasks.** Each task is a GitHub issue assigned to its milestone and tracked on the project board.
+**11 milestones · 67 tasks.** Each task is a GitHub issue assigned to its milestone and tracked on the project board.
 
 | Milestone | Focus | Tasks |
 | --- | --- | --- |
@@ -10,6 +10,7 @@
 | M1 | Element Data & Periodic Table UI | 7 |
 | M2 | Chemistry Engine Core | 7 |
 | M3 | Output Metrics Engine | 8 |
+| M3B | Reality & Feasibility Layer | 5 |
 | M4 | 3D Visualization | 8 |
 | M5 | Negative & Exotic Bonding Diff Mode | 5 |
 | M6 | Experiment Runner & Explanation | 6 |
@@ -69,6 +70,18 @@ Exit criteria: every result exposes a complete metric set with provenance, and t
 - [ ] **EF-23** – Safety and hazard flags module · `engine` `research`
 - [ ] **EF-24** – Confidence model and unknown-combination fallback · `engine`
 - [ ] **EF-25** – Result ranking, dedupe and top-N selection · `engine`
+
+## M3B – Reality & Feasibility Layer
+
+Checks a virtual result against the real world: element abundance on Earth, required conditions, resources, cost, circumstance triggers and a weighted success/failure visualization.
+
+Exit criteria: every result gets a reality verdict with reasons, and the app can show "works in silico, fails in practice".
+
+- [ ] **EF-63** – Earth-abundance, natural occurrence and isotope availability data · `data`
+- [ ] **EF-64** – Reality-check metrics: natural occurrence, synthesis feasibility, conditions · `engine`
+- [ ] **EF-65** – Reaction circumstance triggers (water, air, acid, heat, ...) · `engine`
+- [ ] **EF-66** – Weighted success/failure visualization (where it falls) · `3d` `ui`
+- [ ] **EF-67** – Virtual-vs-reality verdict panel · `ui` `engine`
 
 ## M4 – 3D Visualization
 

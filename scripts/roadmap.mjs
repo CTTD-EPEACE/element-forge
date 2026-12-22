@@ -520,6 +520,112 @@ Exit criteria: every result exposes a complete metric set with provenance, and t
   },
 
   {
+    id: 'M3B',
+    title: 'M3B – Reality & Feasibility Layer',
+    description: `Checks a virtual result against the real world: element abundance on Earth, required conditions, resources, cost, circumstance triggers and a weighted success/failure visualization.
+Exit criteria: every result gets a reality verdict with reasons, and the app can show "works in silico, fails in practice".`,
+    issues: [
+      {
+        id: 'EF-63',
+        title: 'Earth-abundance, natural occurrence and isotope availability data',
+        labels: ['data'],
+        body: `**Goal:** Distinguish elements that are common on Earth from those that exist only in reactors or accelerators.
+
+**Scope**
+- Populate crust / ocean / atmosphere abundance (ppm) with source + confidence
+- Natural-occurrence and synthetic flags; isotope availability summary (extend the schema if needed)
+- Commodity availability hint (USGS-style, optional and clearly dated)
+- Data-quality report: rarest and most abundant elements
+
+**Acceptance criteria**
+- Every element has an abundance value or an explicit null with a confidence
+- Synthetic elements have zero natural abundance
+- Tests cover known values (O, Si, Au) within tolerance
+
+**Depends on:** EF-05`,
+      },
+      {
+        id: 'EF-64',
+        title: 'Reality-check metrics: natural occurrence, synthesis feasibility, conditions',
+        labels: ['engine'],
+        body: `**Goal:** For each combination, estimate whether it could exist in nature or be made, and what it would take.
+
+**Scope**
+- Natural-occurrence likelihood from element abundance and known-compound heuristics
+- Synthesis-feasibility score (0..1): availability, activation energy, required T/P, catalyst
+- Required conditions: temperature, pressure, atmosphere, energy input
+- Resource and cost estimate (abundance-weighted)
+- Weighted factors: scarcity, energy, condition severity
+- Verdict: naturally occurring / lab-synthesizable / extreme conditions only / theoretical
+
+**Acceptance criteria**
+- H2O and NaCl are naturally occurring; an exotic heavy-element mix is theoretical
+- Every verdict carries reasons, weights and confidence
+- Deterministic for the same manifest
+
+**Depends on:** EF-18, EF-24, EF-63`,
+      },
+      {
+        id: 'EF-65',
+        title: 'Reaction circumstance triggers (water, air, acid, heat, ...)',
+        labels: ['engine'],
+        body: `**Goal:** State when and under which circumstances a combination reacts.
+
+**Scope**
+- Triggers: water, air/oxygen, moisture, acid, base, heat, light, pressure, catalyst, inert atmosphere, electric current
+- Kinetic notes: spontaneous vs needs activation
+- Flammable / explosive range hints
+- Severity and the rule that produced each trigger
+
+**Acceptance criteria**
+- Alkali metal + water triggers; noble gases have no trigger
+- Each trigger has severity, confidence and an explanation
+- Framed as information, never as instructions (disclaimer linked)
+
+**Depends on:** EF-22, EF-23`,
+      },
+      {
+        id: 'EF-66',
+        title: 'Weighted success/failure visualization (where it falls)',
+        labels: ['3d', 'ui'],
+        body: `**Goal:** Show where a combination succeeds or falls, weighted by what limits it.
+
+**Scope**
+- Radial / stacked gauges per factor: energy, resources, conditions, stability, safety
+- Highlight the limiting factor ("falls here")
+- High/low combination heatmap (elements x outcome)
+- Animation: factors fill, the limiting one collapses with an explanation
+
+**Acceptance criteria**
+- Works for any number of factors
+- Color-blind-safe and with a text alternative
+- Values come from engine metrics, nothing hard-coded
+
+**Depends on:** EF-29, EF-31`,
+      },
+      {
+        id: 'EF-67',
+        title: 'Virtual-vs-reality verdict panel',
+        labels: ['ui', 'engine'],
+        body: `**Goal:** Reconcile "succeeds in silico" with "fails in practice".
+
+**Scope**
+- Compare the chemistry verdict with the reality-check verdict (EF-64)
+- Reasons: resource scarcity, extreme conditions, cost, natural occurrence
+- Narrative, e.g. "Virtual: stable and exothermic. Reality: needs 3000 K and 10 GPa; the element is ~1 ppm in the crust."
+- Include the verdict in exports and reports
+
+**Acceptance criteria**
+- Every mismatch lists at least one concrete reason
+- No mismatch without explanation
+- Included in the JSON export
+
+**Depends on:** EF-42, EF-64`,
+      },
+    ],
+  },
+
+  {
     id: 'M4',
     title: 'M4 – 3D Visualization',
     description: `Interactive 3D atoms, bonds, lattices and formation animations with performance guards and a 2D fallback.
