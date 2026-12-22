@@ -135,6 +135,12 @@ function stateOf(symbol: string, assignments: Map<string, number>): number {
   return assignments.get(symbol) ?? 0
 }
 
+export interface BondResult {
+  bonds: BondEstimate[]
+  primary: BondType
+  warnings: EngineWarning[]
+}
+
 /**
  * Classify every pair in the mix. Self-pairs are included when an element
  * appears at least twice (so O2 has an O-O bond). There is no cap on pairs.
@@ -142,7 +148,7 @@ function stateOf(symbol: string, assignments: Map<string, number>): number {
 export function classifyBonds(
   mix: ElementMix,
   oxidation: OxidationAssignment[] = [],
-): { bonds: BondEstimate[]; primary: BondType; warnings: EngineWarning[] } {
+): BondResult {
   const entries = normalizeMix(mix).entries
   const states = new Map(oxidation.map((assignment) => [assignment.symbol, assignment.state]))
   const bonds: BondEstimate[] = []
