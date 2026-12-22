@@ -12,7 +12,7 @@ npm run dev
 
 ## Workflow
 
-1. Pick an issue from the [project board](https://github.com/cegcuserbhupesh/element-forge/projects)
+1. Pick an issue from the [Element Forge Roadmap board](https://github.com/users/cegcuserbhupesh/projects/6)
    or the milestone list in [ROADMAP.md](ROADMAP.md).
 2. Create a branch: `feat/<task-id>-short-name` (e.g. `feat/ef-07-periodic-grid`).
 3. Make the change, keep the engine pure and deterministic.
