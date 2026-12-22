@@ -73,14 +73,6 @@ function roleOf(category: ElementCategory): Role {
   }
 }
 
-/** 0 when the sign fits the element's role, 1 for neutral, 2 when it opposes. */
-function signPenalty(role: Role, state: number): number {
-  if (state === 0) return 1
-  if (role === 'amphoteric') return 1
-  const cationLike = state > 0
-  return (role === 'metal') === cationLike ? 0 : 2
-}
-
 const OCCURRENCE_RANK = { common: 0, uncommon: 1, exotic: 2 } as const
 
 function originFor(occurrence: keyof typeof OCCURRENCE_RANK): OxidationOrigin {
@@ -89,8 +81,38 @@ function originFor(occurrence: keyof typeof OCCURRENCE_RANK): OxidationOrigin {
   return 'dataset-exotic'
 }
 
-function candidatesFor(element: Element, forced?: number): Candidate[] {
-  const role = roleOf(element.category)
+/** 0 when the sign fits the expected one, 1 for neutral, 2 when it opposes. */
+function signPenalty(expected: number, state: number): number {
+  if (state === 0) return 1
+  if (expected === 0) return 1
+  return Math.sign(state) === expected ? 0 : 2
+}
+
+/**
+ * Expected sign of an element's oxidation state inside a mix: the most
+ * electronegative element prefers a negative state, the least prefers a
+ * positive one, everything in between prefers neutral. Elements without a
+ * Pauling value fall back to their metal/nonmetal role.
+ */
+function expectedSign(element: Element, peers: Element[]): number {
+  const fallback = roleOf(element.category) === 'metal' ? 1 : -1
+  if (element.electronegativityPauling === null) return fallback
+
+  const values = peers
+    .map((peer) => peer.electronegativityPauling)
+    .filter((value): value is number => value !== null)
+  if (values.length < 2) return 0
+
+  const min = Math.min(...values)
+  const max = Math.max(...values)
+  if (max === min) return 0
+  if (element.electronegativityPauling === max) return -1
+  if (element.electronegativityPauling === min) return 1
+  return 0
+}
+
+function candidatesFor(element: Element, peers: Element[], forced?: number): Candidate[] {
+  const expected = expectedSign(element, peers)
   const observed = new Map(element.oxidationStates.map((s) => [s.value, s.occurrence]))
 
   if (forced !== undefined) {
@@ -113,7 +135,7 @@ function candidatesFor(element: Element, forced?: number): Candidate[] {
     state: value,
     origin: originFor(occurrence),
     confidence: occurrence === 'exotic' ? 'speculative' : 'derived',
-    score: OCCURRENCE_RANK[occurrence] * 100 + signPenalty(role, value) * 10 + Math.abs(value),
+    score: OCCURRENCE_RANK[occurrence] * 100 + signPenalty(expected, value) * 10 + Math.abs(value),
     note:
       occurrence === 'exotic'
         ? 'exotic state'
@@ -127,7 +149,7 @@ function candidatesFor(element: Element, forced?: number): Candidate[] {
       state: 0,
       origin: 'charge-balance',
       confidence: 'derived',
-      score: 100 + signPenalty(role, 0) * 10,
+      score: 100 + signPenalty(expected, 0) * 10,
       note: 'zero-valent',
     })
   }
@@ -266,7 +288,7 @@ export function assignOxidationStates(
   forced: Record<string, number> = {},
 ): OxidationResult {
   const warnings: EngineWarning[] = []
-  const entries: Entry[] = []
+  const resolved: { symbol: string; count: number; element: Element }[] = []
 
   for (const { symbol, count } of normalizeMix(mix).entries) {
     const element = elementsBySymbol.get(symbol)
@@ -281,8 +303,16 @@ export function assignOxidationStates(
       })
       continue
     }
-    entries.push({ symbol, count, element, candidates: candidatesFor(element, forced[symbol]) })
+    resolved.push({ symbol, count, element })
   }
+
+  // All peers are known before ranking, so an element can be compared with
+  // the whole mix (the most electronegative atom prefers a negative state).
+  const peers = resolved.map((entry) => entry.element)
+  const entries: Entry[] = resolved.map((entry) => ({
+    ...entry,
+    candidates: candidatesFor(entry.element, peers, forced[entry.symbol]),
+  }))
 
   if (entries.length === 0) {
     return { assignments: [], netCharge: 0, warnings }

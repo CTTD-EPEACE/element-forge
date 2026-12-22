@@ -27,7 +27,7 @@ describe('classifyBondType', () => {
     expect(classifyBondType(element('Fe'), element('Fe'), 0)).toBe('metallic')
     expect(classifyBondType(element('H'), element('O'), 1.24)).toBe('polar-covalent')
     expect(classifyBondType(element('C'), element('H'), 0.35)).toBe('covalent')
-    expect(classifyBondType(element('H'), element('F'), 1.78)).toBe('ionic')
+    expect(classifyBondType(element('H'), element('F'), 1.78)).toBe('polar-covalent')
     expect(classifyBondType(element('Na'), element('Cl'), null)).toBe('ionic')
   })
 })

@@ -20,9 +20,9 @@ electronegativity difference ΔEN:
 | --- | --- |
 | metal + nonmetal | ionic |
 | metal + metal | metallic |
-| nonmetal + nonmetal, ΔEN ≥ 1.7 | ionic (polar, high ionic character) |
-| nonmetal + nonmetal, 0.4 ≤ ΔEN < 1.7 | polar covalent |
+| nonmetal + nonmetal, ΔEN ≥ 0.4 | polar covalent |
 | nonmetal + nonmetal, ΔEN < 0.4 | nonpolar covalent |
+| metal + nonmetal, ΔEN < 1.7 | metallic or polar covalent (ΔEN ≥ 0.4) |
 | H bonded to N, O, F | hydrogen bond (secondary, kept alongside the primary bond) |
 
 ΔEN uses the dataset's `electronegativityPauling`; when either value is

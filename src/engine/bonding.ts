@@ -59,9 +59,9 @@ export function classifyBondType(a: Element, b: Element, deltaEN: number | null)
     (roleB === 'nonmetal' || roleB === 'metalloid')
 
   if (bothNonmetalLike) {
-    // Nonmetal + nonmetal: the ΔEN ladder decides ionic vs covalent.
+    // Nonmetal + nonmetal: only covalent character is possible, even at a
+    // large ΔEN (HF is polar covalent, not ionic).
     if (deltaEN === null) return 'covalent'
-    if (deltaEN >= 1.7) return 'ionic'
     return deltaEN >= 0.4 ? 'polar-covalent' : 'covalent'
   }
 
