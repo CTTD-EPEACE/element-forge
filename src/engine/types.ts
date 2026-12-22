@@ -321,6 +321,56 @@ export interface ElectronicProperties {
   piezoelectric: CategoricalMetric<HintLevel>
 }
 
+/* -------------------------------------------------------------------------- */
+/* Reactivity                                                                 */
+/* -------------------------------------------------------------------------- */
+
+export const ACID_BASE_CHARACTERS = [
+  'acidic',
+  'basic',
+  'amphoteric',
+  'neutral',
+  'unknown',
+] as const
+export type AcidBaseCharacter = (typeof ACID_BASE_CHARACTERS)[number]
+
+export const REDOX_CHARACTERS = [
+  'strong-oxidizer',
+  'oxidizer',
+  'redox-active',
+  'reducer',
+  'strong-reducer',
+  'inert',
+  'unknown',
+] as const
+export type RedoxCharacter = (typeof REDOX_CHARACTERS)[number]
+
+/** One "this reacts with that" hint, always with its rule and confidence. */
+export interface IncompatibilityHint {
+  id: string
+  /** What it reacts with, e.g. "water", "air", "halogen". */
+  trigger: string
+  severity: WarningSeverity
+  message: string
+  /** Rule that produced the hint. */
+  source: string
+  confidence: Confidence
+}
+
+/** Chemical behaviour: reactivity, redox, acid/base, catalysis, corrosion (EF-22). */
+export interface ReactivityProperties {
+  /** 0..1 - how readily the combination reacts (0 inert, 1 violent). */
+  reactivityIndex: Metric
+  redox: CategoricalMetric<RedoxCharacter>
+  acidBase: CategoricalMetric<AcidBaseCharacter>
+  /** 0..1 - likelihood of catalysing a reaction. */
+  catalyticPotential: Metric
+  /** 0..1 - resistance to oxidation / corrosion. */
+  corrosionResistance: Metric
+  /** Known hostile pairings inside the mix. */
+  incompatibilities: IncompatibilityHint[]
+}
+
 export interface ElementSummary {
   symbol: string
   name: string
@@ -357,6 +407,8 @@ export interface CombinationResult {
   material: MaterialClassification
   /** Electronic, magnetic and optical estimates (EF-21). */
   electronic: ElectronicProperties
+  /** Chemical behaviour estimates (EF-22). */
+  reactivity: ReactivityProperties
   oxidation: OxidationAssignment[]
   bonds: BondEstimate[]
   geometry: MolecularGeometry
