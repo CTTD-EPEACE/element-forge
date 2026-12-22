@@ -61,38 +61,42 @@ export default function Workbench() {
               {entries.map((entry) => (
                 <span
                   key={entry.symbol}
-                  className="flex items-center gap-1 rounded-full border border-slate-700 bg-slate-800 px-2 py-1 text-xs text-slate-200"
+                  className="flex items-center gap-1 rounded-full border border-slate-700 bg-slate-800 py-1 pl-2.5 pr-1.5 text-xs text-slate-200"
                 >
-                  <span className="font-semibold">{entry.symbol}</span>
-                  <span className="text-slate-400">×{entry.count}</span>
-                  <button
-                    type="button"
-                    aria-label={`Remove one ${entry.symbol}`}
-                    onClick={() => decrement(entry.symbol)}
-                    className="rounded-full px-1 text-slate-400 hover:text-slate-100"
-                  >
-                    −
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={`Add one ${entry.symbol}`}
-                    onClick={() => increment(entry.symbol)}
-                    className="rounded-full px-1 text-slate-400 hover:text-slate-100"
-                  >
-                    +
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={`Remove all ${entry.symbol}`}
-                    onClick={() => remove(entry.symbol)}
-                    className="rounded-full px-1 text-slate-500 hover:text-rose-300"
-                  >
-                    ×
-                  </button>
+                  <span className="w-6 text-left font-semibold">{entry.symbol}</span>
+                  <span className="w-7 text-right tabular-nums text-slate-400">
+                    ×{entry.count}
+                  </span>
+                  <span className="ml-0.5 flex items-center gap-0.5">
+                    <button
+                      type="button"
+                      aria-label={`Remove one ${entry.symbol}`}
+                      onClick={() => decrement(entry.symbol)}
+                      className="flex h-4 w-4 items-center justify-center rounded-full text-slate-400 hover:bg-slate-700 hover:text-slate-100"
+                    >
+                      −
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`Add one ${entry.symbol}`}
+                      onClick={() => increment(entry.symbol)}
+                      className="flex h-4 w-4 items-center justify-center rounded-full text-slate-400 hover:bg-slate-700 hover:text-slate-100"
+                    >
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`Remove all ${entry.symbol}`}
+                      onClick={() => remove(entry.symbol)}
+                      className="flex h-4 w-4 items-center justify-center rounded-full text-slate-500 hover:bg-slate-700 hover:text-rose-300"
+                    >
+                      ×
+                    </button>
+                  </span>
                 </span>
               ))}
             </div>
-            <p className="mt-auto pt-3 text-[11px] text-slate-400">
+            <p className="mt-auto break-words pt-3 text-[11px] text-slate-400">
               {formatMix(mix)} · {atomCount} atoms · {distinctElements(mix)} elements · ~
               {mass.toFixed(2)} u
             </p>
