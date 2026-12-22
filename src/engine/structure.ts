@@ -81,16 +81,15 @@ function centralAtom(
   // The atom present in the smallest number is usually the centre (H2O -> O,
   // CO2 -> C, CH4 -> C). Ties go to the most electronegative element.
   let best: Element | undefined
+  let bestCount = Number.POSITIVE_INFINITY
   for (const entry of entries) {
     const element = elementsBySymbol.get(entry.symbol)
     if (!element) continue
-    if (
-      !best ||
-      entry.count < (entries.find((e) => e.symbol === best!.symbol)?.count ?? 0) ||
-      (entry.count === (entries.find((e) => e.symbol === best.symbol)?.count ?? 0) &&
-        (element.electronegativityPauling ?? 0) > (best.electronegativityPauling ?? 0))
-    ) {
+    const moreElectronegative =
+      (element.electronegativityPauling ?? 0) > (best?.electronegativityPauling ?? 0)
+    if (!best || entry.count < bestCount || (entry.count === bestCount && moreElectronegative)) {
       best = element
+      bestCount = entry.count
     }
   }
   return bonding.bonds.length > 0 ? best : undefined
