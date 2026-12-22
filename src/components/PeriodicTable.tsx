@@ -125,11 +125,11 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
   }
 
   return (
-    <div className="min-w-0">
+    <div className="min-w-0 max-w-4xl">
       <div
         role="group"
         aria-label="Periodic table of elements"
-        className="grid gap-1"
+        className="grid gap-0.5 sm:gap-1"
         style={{ gridTemplateColumns: '1.25rem repeat(18, minmax(0, 1fr))' }}
       >
         {Array.from({ length: 18 }, (_, index) => (
