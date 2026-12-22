@@ -371,6 +371,43 @@ export interface ReactivityProperties {
   incompatibilities: IncompatibilityHint[]
 }
 
+/* -------------------------------------------------------------------------- */
+/* Hazards                                                                    */
+/* -------------------------------------------------------------------------- */
+
+export const HAZARD_SEVERITIES = ['info', 'caution', 'danger', 'extreme'] as const
+export type HazardSeverity = (typeof HAZARD_SEVERITIES)[number]
+
+/** Compound-level risks that go beyond the per-element dataset hazards. */
+export const COMPOUND_RISKS = [
+  'incompatible',
+  'fire-risk',
+  'asphyxiation',
+  'unstable-mixture',
+] as const
+export type CompoundRisk = (typeof COMPOUND_RISKS)[number]
+export type HazardKind = Hazard | CompoundRisk
+
+/** One informational hazard marker. Never a safety assessment. */
+export interface HazardFlag {
+  id: string
+  kind: HazardKind
+  label: string
+  severity: HazardSeverity
+  /** Elements or rules that raised the flag. */
+  sources: string[]
+  confidence: Confidence
+  message: string
+}
+
+export interface HazardReport {
+  flags: HazardFlag[]
+  /** Worst severity across the flags; "info" when there are none. */
+  overallSeverity: HazardSeverity
+  /** Always present: flags are informational, never safety advice. */
+  disclaimer: string
+}
+
 export interface ElementSummary {
   symbol: string
   name: string
@@ -419,8 +456,8 @@ export interface CombinationResult {
   circumstances: ReactionCircumstances
   realityCheck: RealityCheck
   warnings: EngineWarning[]
-  /** Informational hazard markers inherited from the inputs. */
-  hazards: Hazard[]
+  /** Informational hazard flags with severity and a permanent disclaimer (EF-23). */
+  hazards: HazardReport
 }
 
 /** Options accepted by the engine entry point. */

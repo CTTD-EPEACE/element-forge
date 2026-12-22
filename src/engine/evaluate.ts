@@ -8,6 +8,7 @@
 
 import { classifyBonds, type BondResult } from './bonding'
 import { classifyElectronic, type ElectronicResult } from './electronic'
+import { collectHazards } from './hazards'
 import { classifyMaterial, type MaterialResult } from './material'
 import { formatMix, normalizeMix, type ElementMix } from './mix'
 import { assignOxidationStates, type OxidationResult } from './oxidation'
@@ -15,7 +16,7 @@ import { scorePlausibility, type PlausibilityResult } from './plausibility'
 import { analyzeReactivity, type ReactivityResult } from './reactivity'
 import { analyzeStructure, type StructuralResult } from './structure'
 import { computeThermodynamics, type ThermodynamicResult } from './thermodynamics'
-import type { EngineOptions, EngineWarning } from './types'
+import type { EngineOptions, EngineWarning, HazardReport } from './types'
 
 export interface EngineEvaluation {
   mix: ElementMix
@@ -29,6 +30,8 @@ export interface EngineEvaluation {
   reactivity: ReactivityResult
   thermodynamics: ThermodynamicResult
   plausibility: PlausibilityResult
+  /** Informational hazard flags with severity and the permanent disclaimer (EF-23). */
+  hazards: HazardReport
   /** All warnings from every stage, in stage order. */
   warnings: EngineWarning[]
 }
@@ -42,6 +45,7 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
   const reactivity = analyzeReactivity({ mix, oxidation, bonding, material })
   const thermodynamics = computeThermodynamics({ mix, oxidation, bonding })
   const plausibility = scorePlausibility({ mix, oxidation, bonding })
+  const hazards = collectHazards({ mix, material, reactivity })
 
   return {
     mix: normalizeMix(mix),
@@ -54,6 +58,7 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
     reactivity,
     thermodynamics,
     plausibility,
+    hazards,
     warnings: [
       ...oxidation.warnings,
       ...bonding.warnings,
