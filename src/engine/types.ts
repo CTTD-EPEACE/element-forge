@@ -1,0 +1,284 @@
+/**
+ * Engine contracts (EF-11).
+ *
+ * These types are the boundary between the rule engine, the Web Worker and
+ * the UI. Everything here is JSON-serialisable and every numeric metric
+ * carries its own confidence and source, so the UI can always explain where a
+ * number came from.
+ *
+ * Conventions:
+ * - `value: null` means unknown. It never means zero.
+ * - No combination is rejected. Exotic inputs still produce a result, with
+ *   warnings attached.
+ * - Ranges are [min, max] pairs, inclusive.
+ */
+
+import type { Confidence, ElementCategory, Hazard, PhaseAtStp } from '../data/element'
+import type { ElementMix } from './mix'
+
+/** A scalar estimate with provenance. `null` means unknown, never zero. */
+export interface Metric {
+  value: number | null
+  /** Unit of `value`, e.g. "eV", "kJ/mol", "pm", "Debye", "K". Empty for ratios. */
+  unit: string
+  confidence: Confidence
+  /** Human-readable source, e.g. "Pauling EN (dataset)" or "VSEPR rule". */
+  source: string
+  /** Optional explanation, e.g. why a value is unknown. */
+  note?: string
+}
+
+/** A categorical estimate with provenance. */
+export interface CategoricalMetric<T extends string> {
+  value: T
+  confidence: Confidence
+  source: string
+  note?: string
+}
+
+/* -------------------------------------------------------------------------- */
+/* Bonding                                                                    */
+/* -------------------------------------------------------------------------- */
+
+export const BOND_TYPES = [
+  'ionic',
+  'polar-covalent',
+  'covalent',
+  'metallic',
+  'coordinate',
+  'hydrogen',
+  'unknown',
+] as const
+export type BondType = (typeof BOND_TYPES)[number]
+
+export interface BondEstimate {
+  /** Element symbols in canonical order, e.g. ["Na", "Cl"]. */
+  pair: [string, string]
+  type: BondType
+  /** Pauling electronegativity difference. */
+  electronegativityDelta: Metric
+  /** Molecular-orbital bond order (N_b - N_a) / 2. May be negative. */
+  bondOrder: Metric
+  /** Percent ionic character from the dipole ratio. */
+  ionicCharacter: Metric
+  /** Estimated bond length in pm. */
+  lengthPm: Metric
+  /** Estimated bond dissociation energy in kJ/mol. */
+  energyKjMol: Metric
+}
+
+/* -------------------------------------------------------------------------- */
+/* Oxidation                                                                  */
+/* -------------------------------------------------------------------------- */
+
+export type OxidationOrigin =
+  | 'dataset-common'
+  | 'dataset-uncommon'
+  | 'dataset-exotic'
+  | 'charge-balance'
+  | 'forced'
+
+export interface OxidationAssignment {
+  symbol: string
+  /** Signed state, e.g. +2, -3, 0. */
+  state: number
+  origin: OxidationOrigin
+  confidence: Confidence
+  note?: string
+}
+
+/* -------------------------------------------------------------------------- */
+/* Geometry                                                                   */
+/* -------------------------------------------------------------------------- */
+
+export const VSEPR_GEOMETRIES = [
+  'linear',
+  'trigonal-planar',
+  'tetrahedral',
+  'trigonal-bipyramidal',
+  'octahedral',
+  'pentagonal-bipyramidal',
+  'unknown',
+] as const
+export type VseprGeometry = (typeof VSEPR_GEOMETRIES)[number]
+
+export const MOLECULAR_SHAPES = [
+  'linear',
+  'bent',
+  'trigonal-planar',
+  'trigonal-pyramidal',
+  'tetrahedral',
+  'see-saw',
+  't-shaped',
+  'trigonal-bipyramidal',
+  'square-planar',
+  'square-pyramidal',
+  'octahedral',
+  'unknown',
+] as const
+export type MolecularShape = (typeof MOLECULAR_SHAPES)[number]
+
+export interface MolecularGeometry {
+  /** Electron-domain geometry from the steric number. */
+  vsepr: VseprGeometry
+  /** Actual shape after removing lone pairs. */
+  shape: MolecularShape
+  /** e.g. "sp", "sp2", "sp3", "sp3d", "sp3d2". */
+  hybridisation: string
+  stericNumber: number
+  bondPairs: number
+  lonePairs: number
+  /** Ideal bond angle in degrees; null when the geometry has several. */
+  idealAngleDeg: number | null
+  confidence: Confidence
+  source: string
+}
+
+/* -------------------------------------------------------------------------- */
+/* Warnings and diffs                                                         */
+/* -------------------------------------------------------------------------- */
+
+export const WARNING_CODES = [
+  'exotic-oxidation-state',
+  'negative-bond-order',
+  'charge-imbalance',
+  'octet-violation',
+  'electron-deficient',
+  'noble-gas-reactivity',
+  'radioactive-input',
+  'synthetic-only',
+  'missing-electronegativity',
+  'missing-property',
+  'high-stoichiometry',
+] as const
+export type WarningCode = (typeof WARNING_CODES)[number]
+
+export type WarningSeverity = 'info' | 'caution' | 'exotic'
+
+/** One before/after pair, used to drive the 3D diff animation. */
+export interface WarningChange {
+  /** Dotted path into the result, e.g. "bonds[0].bondOrder". */
+  path: string
+  label: string
+  before: number | null
+  after: number | null
+}
+
+export interface EngineWarning {
+  code: WarningCode
+  severity: WarningSeverity
+  title: string
+  message: string
+  /** Why the rule fired, in plain language. */
+  why: string
+  /** What changed because of it - the animation diffs these. */
+  changes: WarningChange[]
+}
+
+/* -------------------------------------------------------------------------- */
+/* Scoring, circumstances, reality check                                       */
+/* -------------------------------------------------------------------------- */
+
+export interface SuccessFactor {
+  id: string
+  label: string
+  /** -1 (counts against) .. +1 (counts for). */
+  weight: number
+  /** weight * normalised input, summed into the plausibility score. */
+  contribution: number
+  detail: string
+}
+
+export interface ReactionCircumstances {
+  temperatureK: Metric
+  pressureKPa: Metric
+  /** Catalyst or "none"; null when unknown. */
+  catalyst: string | null
+  /** e.g. "inert atmosphere", "aqueous"; null when unknown. */
+  environment: string | null
+  note: string
+}
+
+export const REALITY_VERDICTS = ['plausible', 'conditional', 'virtual-only'] as const
+export type RealityVerdict = (typeof REALITY_VERDICTS)[number]
+
+export interface RealityCheck {
+  /** 0..1 - how available the input elements are on Earth. */
+  resourceAvailability: Metric
+  /** Symbols that are scarce, synthetic or radioactive. */
+  limitingElements: string[]
+  verdict: RealityVerdict
+  explanation: string
+}
+
+/* -------------------------------------------------------------------------- */
+/* Aggregates                                                                 */
+/* -------------------------------------------------------------------------- */
+
+export const MATERIAL_CLASSES = [
+  'ionic-solid',
+  'covalent-molecule',
+  'metallic-alloy',
+  'network-solid',
+  'polymer',
+  'unknown',
+] as const
+export type MaterialClass = (typeof MATERIAL_CLASSES)[number]
+
+export interface ElementSummary {
+  symbol: string
+  name: string
+  category: ElementCategory
+  atomicNumber: number
+}
+
+export interface CombinationMetrics {
+  /** Net formal charge of the proposed formula; 0 is neutral. */
+  netCharge: Metric
+  /** Total electronic energy estimate in eV. */
+  totalEnergyEv: Metric
+  /** Reaction enthalpy estimate in kJ/mol (negative = exothermic). */
+  enthalpyKjMol: Metric
+  /** Gibbs free energy estimate in kJ/mol. */
+  gibbsKjMol: Metric
+  /** Entropy estimate in J/(mol*K). */
+  entropyJmolK: Metric
+  /** Heat released / absorbed estimate in kJ. */
+  heatKj: Metric
+}
+
+/**
+ * The full output for one element combination. Every field is required so
+ * consumers never guess; unknown data is an explicit `null` metric.
+ */
+export interface CombinationResult {
+  mix: ElementMix
+  /** Hill-style formula string, e.g. "H2O", "C2H6O". */
+  formula: string
+  elements: ElementSummary[]
+  bondType: CategoricalMetric<BondType>
+  materialClass: CategoricalMetric<MaterialClass>
+  phase: CategoricalMetric<PhaseAtStp>
+  oxidation: OxidationAssignment[]
+  bonds: BondEstimate[]
+  geometry: MolecularGeometry
+  metrics: CombinationMetrics
+  /** 0..1 ranking score, not a probability. */
+  plausibility: Metric
+  successFactors: SuccessFactor[]
+  circumstances: ReactionCircumstances
+  realityCheck: RealityCheck
+  warnings: EngineWarning[]
+  /** Informational hazard markers inherited from the inputs. */
+  hazards: Hazard[]
+}
+
+/** Options accepted by the engine entry point. */
+export interface EngineOptions {
+  /** Seed for deterministic tie-breaking; same seed -> same result. */
+  seed?: number
+  /** Force specific oxidation states, e.g. { Fe: 6 }. Always evaluated. */
+  forcedOxidationStates?: Record<string, number>
+  /** Cap on generated candidate structures; undefined = unbounded. */
+  candidateLimit?: number
+}

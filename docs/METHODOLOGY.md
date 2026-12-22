@@ -30,6 +30,9 @@ A combination is never rejected because of low confidence. Exotic inputs (for
 example forcing an element into an unusual negative oxidation state) are
 allowed, computed, and flagged with warnings - the user asked to see them.
 
+The exact rules (bond typing, VSEPR, formal charge, bond order, ...) are in
+[CHEMISTRY_MODEL.md](CHEMISTRY_MODEL.md).
+
 ## Calibration
 
 The engine is regression-tested against known compounds and materials
