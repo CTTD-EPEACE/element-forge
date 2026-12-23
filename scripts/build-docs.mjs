@@ -33,6 +33,7 @@ const PAGES = [
   ['TRADEMARK.md', 'Name & trademark'],
   ['DEPENDENCIES.md', 'Dependency licenses'],
   ['SCAMSHIELD.md', 'ScamShield-AI integration'],
+  ['COMMERCIAL_MODEL.md', 'Commercial model'],
   ['PRIVACY.md', 'Privacy'],
   ['TERMS.md', 'Terms of use'],
   ['CREDITS.md', 'Credits'],
