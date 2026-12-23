@@ -13,6 +13,7 @@ import LatticePreview from '../scene/LatticePreview'
 import ReactionProgress from '../scene/ReactionProgress'
 import StructurePreview from '../scene/StructurePreview'
 import DiffPlayer from '../scene/DiffPlayer'
+import ExportPanel from '../scene/ExportPanel'
 import VerdictPanel from '../scene/VerdictPanel'
 import WarningBadges from '../scene/WarningBadges'
 import WarningPanel from '../scene/WarningPanel'
@@ -20,7 +21,7 @@ import ExperimentConfig from './ExperimentConfig'
 import { useWorkbench, type WorkbenchEntry } from '../store/workbench'
 
 export default function Workbench() {
-  const { entries, add, increment, decrement, remove, clear } = useWorkbench()
+  const { entries, add, increment, decrement, remove, clear, setEntries } = useWorkbench()
   const [previewMode, setPreviewMode] = useState<
     | 'structure'
     | 'lattice'
@@ -30,6 +31,7 @@ export default function Workbench() {
     | 'diff'
     | 'progress'
     | 'compare'
+    | 'export'
   >('structure')
   const [baselineEntries, setBaselineEntries] = useState<WorkbenchEntry[] | null>(null)
   const [conditions, setConditions] = useState<ExperimentConditions>({ ...DEFAULT_CONDITIONS })
@@ -167,6 +169,7 @@ export default function Workbench() {
                 ['verdict', 'Verdict'],
                 ['diff', 'Diff'],
                 ['compare', 'Compare'],
+                ['export', 'Export'],
               ] as const
             ).map(([mode, label]) => (
               <button
@@ -244,6 +247,14 @@ export default function Workbench() {
                 onMove={(runId, direction) => setPins((current) => movePin(current, runId, direction))}
               />
             </div>
+          ) : previewMode === 'export' ? (
+            <ExportPanel
+              evaluation={evaluation}
+              onRestore={(manifest) => {
+                setEntries(manifest.inputs.entries)
+                setConditions(manifest.conditions)
+              }}
+            />
           ) : (
             <StructurePreview
               graph={graph}

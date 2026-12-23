@@ -12,6 +12,8 @@ interface WorkbenchState {
   increment: (symbol: string) => void
   decrement: (symbol: string) => void
   remove: (symbol: string) => void
+  /** Replace the whole mix, e.g. when restoring a run from history. */
+  setEntries: (entries: WorkbenchEntry[]) => void
   clear: () => void
 }
 
@@ -43,5 +45,6 @@ export const useWorkbench = create<WorkbenchState>((set) => ({
       }),
     })),
   remove: (symbol) => set((state) => ({ entries: state.entries.filter((entry) => entry.symbol !== symbol) })),
+  setEntries: (entries) => set({ entries: entries.map((entry) => ({ ...entry })) }),
   clear: () => set({ entries: [] }),
 }))
