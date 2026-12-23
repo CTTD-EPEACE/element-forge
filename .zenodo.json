@@ -2,6 +2,7 @@
   "title": "Element Forge",
   "description": "A browser-based research tool for exploring elemental combinations with heuristic chemistry metrics and interactive 3D scenes. Heuristic estimates, not a simulation; not synthesis instructions.",
   "upload_type": "software",
+  "license": "other-nc",
   "creators": [
     {
       "name": "CTTD EPEACE PRIVATE LIMITED"

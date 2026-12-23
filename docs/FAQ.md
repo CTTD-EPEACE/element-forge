@@ -59,6 +59,6 @@ Machine-readable metadata: `CITATION.cff`. Release and DOI steps:
 
 ## License
 
-Released under the PolyForm Noncommercial 1.0.0 during the research preview;
-commercial licensing is being explored. See the LICENSE file for the current
-terms.
+**PolyForm Noncommercial 1.0.0 (current)** - free for research, education and
+personal use. A commercial license is planned for later. See the LICENSE file
+for the terms.

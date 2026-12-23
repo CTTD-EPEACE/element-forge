@@ -95,10 +95,10 @@ steps are in [docs/RELEASING.md](docs/RELEASING.md).
 
 ## License
 
-Released under the [PolyForm Noncommercial 1.0.0](LICENSE) during the research
-preview; commercial licensing is being explored. See the license text for the
-current terms. The name and logo are covered by the
-[name and trademark policy](docs/TRADEMARK.md).
+**PolyForm Noncommercial 1.0.0 (current)** - free for research, education and
+personal use. A commercial license is planned for later; commercial licensing
+is being explored. See [LICENSE](LICENSE) for the terms and the
+[name and trademark policy](docs/TRADEMARK.md) for the name.
 
 - Commercial licensing: contact info@cttdepeace.com
 - Third-party licenses: [dependency audit](docs/DEPENDENCIES.md)
