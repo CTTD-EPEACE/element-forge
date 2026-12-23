@@ -8,6 +8,7 @@ import { buildSceneGraph } from '../scene/graph'
 import FactorDashboard from '../scene/FactorDashboard'
 import FormationPlayer from '../scene/FormationPlayer'
 import LatticePreview from '../scene/LatticePreview'
+import ReactionProgress from '../scene/ReactionProgress'
 import StructurePreview from '../scene/StructurePreview'
 import DiffPlayer from '../scene/DiffPlayer'
 import VerdictPanel from '../scene/VerdictPanel'
@@ -19,7 +20,7 @@ import { useWorkbench, type WorkbenchEntry } from '../store/workbench'
 export default function Workbench() {
   const { entries, add, increment, decrement, remove, clear } = useWorkbench()
   const [previewMode, setPreviewMode] = useState<
-    'structure' | 'lattice' | 'formation' | 'factors' | 'verdict' | 'diff'
+    'structure' | 'lattice' | 'formation' | 'factors' | 'verdict' | 'diff' | 'progress'
   >('structure')
   const [baselineEntries, setBaselineEntries] = useState<WorkbenchEntry[] | null>(null)
   const [conditions, setConditions] = useState<ExperimentConditions>({ ...DEFAULT_CONDITIONS })
@@ -151,6 +152,7 @@ export default function Workbench() {
                 ['structure', 'Molecular'],
                 ['lattice', 'Lattice'],
                 ['formation', 'Formation'],
+                ['progress', 'Progress'],
                 ['factors', 'Factors'],
                 ['verdict', 'Verdict'],
                 ['diff', 'Diff'],
@@ -180,6 +182,8 @@ export default function Workbench() {
               graph={graph}
               enthalpyKjMol={evaluation.thermodynamics.metrics.enthalpyKjMol.value}
             />
+          ) : previewMode === 'progress' ? (
+            <ReactionProgress evaluation={evaluation} />
           ) : previewMode === 'factors' ? (
             <FactorDashboard evaluation={evaluation} />
           ) : previewMode === 'verdict' ? (

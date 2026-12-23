@@ -1,0 +1,193 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { EngineEvaluation } from '../engine/evaluate'
+import { buildReactionProfile, TRANSITION_AT } from '../engine/progress'
+import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+
+const WIDTH = 320
+const HEIGHT = 120
+const PADDING = 14
+
+function energyAt(
+  curve: { progress: number; energyKjMol: number }[],
+  progress: number,
+): number {
+  if (curve.length === 0) return 0
+  const index = Math.min(
+    curve.length - 1,
+    Math.max(0, Math.round(progress * (curve.length - 1))),
+  )
+  return curve[index].energyKjMol
+}
+
+interface ReactionProgressProps {
+  evaluation: EngineEvaluation
+}
+
+/** Energy-path animation with stage readouts, scrubber and reduced-motion mode (EF-40). */
+export default function ReactionProgress({ evaluation }: ReactionProgressProps) {
+  const profile = useMemo(() => buildReactionProfile(evaluation), [evaluation])
+  const reducedMotion = usePrefersReducedMotion()
+  const [progress, setProgress] = useState(reducedMotion ? 1 : 0)
+  const [playing, setPlaying] = useState(false)
+  const progressRef = useRef(progress)
+
+  useEffect(() => {
+    progressRef.current = progress
+  }, [progress])
+
+  useEffect(() => {
+    if (!playing || reducedMotion) return
+    let raf = 0
+    let last = performance.now()
+    const tick = (now: number) => {
+      const delta = (now - last) / 1000
+      last = now
+      const next = Math.min(1, progressRef.current + delta / profile.durationS)
+      progressRef.current = next
+      setProgress(next)
+      if (next < 1) raf = requestAnimationFrame(tick)
+      else setPlaying(false)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [playing, reducedMotion, profile.durationS])
+
+  const energies = profile.curve.map((point) => point.energyKjMol)
+  const minEnergy = Math.min(...energies, 0)
+  const maxEnergy = Math.max(...energies, 1)
+  const span = Math.max(maxEnergy - minEnergy, 1)
+
+  const toX = (value: number) => PADDING + value * (WIDTH - 2 * PADDING)
+  const toY = (energy: number) =>
+    PADDING + (1 - (energy - minEnergy) / span) * (HEIGHT - 2 * PADDING)
+
+  const path = profile.curve
+    .map(
+      (point, index) =>
+        `${index === 0 ? 'M' : 'L'}${toX(point.progress).toFixed(1)},${toY(point.energyKjMol).toFixed(1)}`,
+    )
+    .join(' ')
+
+  const currentEnergy = energyAt(profile.curve, progress)
+  const stage =
+    progress >= 1
+      ? profile.stages[2]
+      : progress >= TRANSITION_AT
+        ? profile.stages[1]
+        : profile.stages[0]
+
+  return (
+    <section
+      aria-label="Reaction progress"
+      className="rounded-lg border border-slate-800 bg-slate-900/40 p-2"
+    >
+      <div className="mb-1 flex items-baseline justify-between gap-2">
+        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+          Reaction progress
+        </h3>
+        <span className="text-[10px] text-slate-500">
+          {profile.endothermic ? 'endothermic' : 'exothermic'} · barrier{' '}
+          {profile.activationKjMol} kJ/mol · {profile.durationS}s
+        </span>
+      </div>
+
+      <svg
+        role="img"
+        aria-label={`Energy path: reactants 0, barrier ${profile.activationKjMol}, products ${profile.enthalpyKjMol} kJ/mol`}
+        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        className="w-full rounded-md bg-slate-950/60"
+      >
+        <line
+          x1={PADDING}
+          y1={toY(0)}
+          x2={WIDTH - PADDING}
+          y2={toY(0)}
+          stroke="#1e293b"
+          strokeDasharray="3 3"
+        />
+        <path d={path} fill="none" stroke="#38bdf8" strokeWidth={2} />
+        {profile.stages.map((item) => (
+          <g key={item.id}>
+            <circle
+              cx={toX(item.progress)}
+              cy={toY(item.energyKjMol)}
+              r={3}
+              fill={item.id === stage.id ? '#facc15' : '#64748b'}
+            />
+            <text
+              x={toX(item.progress)}
+              y={HEIGHT - 2}
+              textAnchor="middle"
+              fontSize={8}
+              fill="#94a3b8"
+            >
+              {item.label}
+            </text>
+          </g>
+        ))}
+        <circle cx={toX(progress)} cy={toY(currentEnergy)} r={5} fill="#facc15" />
+      </svg>
+
+      <div className="mt-1 flex items-center gap-1">
+        <button
+          type="button"
+          aria-label={playing ? 'Pause progress' : 'Play progress'}
+          onClick={() => setPlaying((value) => !value)}
+          disabled={reducedMotion}
+          className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500 disabled:opacity-40"
+        >
+          {playing ? 'Pause' : 'Play'}
+        </button>
+        <input
+          type="range"
+          aria-label="Reaction timeline"
+          min={0}
+          max={1}
+          step={0.01}
+          value={progress}
+          onChange={(event) => {
+            setPlaying(false)
+            setProgress(Number(event.target.value))
+          }}
+          className="w-full accent-sky-500"
+        />
+      </div>
+
+      <div className="mt-1 flex flex-wrap gap-1">
+        {profile.stages.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={stage.id === item.id}
+            onClick={() => {
+              setPlaying(false)
+              setProgress(item.progress)
+            }}
+            className={`rounded-full border px-2 py-0.5 text-[10px] ${
+              stage.id === item.id
+                ? 'border-sky-500/50 bg-sky-500/10 text-sky-300'
+                : 'border-slate-700 text-slate-400 hover:border-slate-500'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <div aria-live="polite" className="mt-1 text-[10px] text-slate-400">
+        <p className="text-slate-300">
+          {stage.label}: energy {currentEnergy} kJ/mol
+        </p>
+        <p>
+          ΔH {stage.enthalpyKjMol} kJ/mol · ΔG {stage.gibbsKjMol} kJ/mol ·{' '}
+          {stage.note}
+        </p>
+        {reducedMotion && (
+          <p className="text-slate-500">
+            Reduced motion: the curve is static; use the timeline to step through the stages.
+          </p>
+        )}
+      </div>
+    </section>
+  )
+}
