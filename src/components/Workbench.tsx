@@ -1,6 +1,10 @@
 import type { DragEvent } from 'react'
+import { useMemo } from 'react'
 import { elementsBySymbol } from '../data/elements'
+import { evaluateMix } from '../engine/evaluate'
 import { distinctElements, formatMix, totalAtoms } from '../engine/mix'
+import { buildSceneGraph } from '../scene/graph'
+import StructurePreview from '../scene/StructurePreview'
 import { useWorkbench } from '../store/workbench'
 
 export default function Workbench() {
@@ -12,6 +16,11 @@ export default function Workbench() {
     (sum, entry) => sum + (elementsBySymbol.get(entry.symbol)?.atomicMassU ?? 0) * entry.count,
     0,
   )
+
+  const graph = useMemo(() => {
+    if (entries.length === 0) return null
+    return buildSceneGraph(evaluateMix({ entries }))
+  }, [entries])
 
   function handleDrop(event: DragEvent<HTMLDivElement>) {
     event.preventDefault()
@@ -103,6 +112,14 @@ export default function Workbench() {
           </>
         )}
       </div>
+
+      {graph && (
+        <StructurePreview
+          graph={graph}
+          title={`${formatMix(mix)} structure`}
+          className="mt-3"
+        />
+      )}
     </section>
   )
 }

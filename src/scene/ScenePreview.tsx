@@ -4,16 +4,7 @@ import type { ReactNode } from 'react'
 import type { Element } from '../data/element'
 import Atom2D from './Atom2D'
 import AtomPreview from './AtomPreview'
-
-/** Best-effort WebGL availability check (Edge/VM setups can disable it). */
-function supportsWebGL(): boolean {
-  try {
-    const canvas = document.createElement('canvas')
-    return Boolean(canvas.getContext('webgl2') ?? canvas.getContext('webgl'))
-  } catch {
-    return false
-  }
-}
+import { supportsWebGL } from './webgl'
 
 interface BoundaryProps {
   children: ReactNode
