@@ -7,9 +7,10 @@ describe('Footer', () => {
     render(<Footer />)
     const nav = screen.getByRole('navigation', { name: 'Our applications' })
     const links = within(nav).getAllByRole('link')
-    expect(links).toHaveLength(FOOTER_LINKS.length)
+    expect(links).toHaveLength(FOOTER_LINKS.length + 1)
 
     expect(nav.querySelector('ul')?.className).toContain('justify-center')
+    expect(within(nav).getByRole('link', { name: 'Docs' })).toHaveAttribute('href', '/docs/')
     expect(within(nav).getByRole('link', { name: 'Games' })).toHaveAttribute(
       'href',
       'https://games.cttdepeace.com',
@@ -22,7 +23,9 @@ describe('Footer', () => {
       'href',
       'https://scamshield.epeace.in/app',
     )
-    for (const link of links) expect(link).toHaveAttribute('target', '_blank')
+    for (const link of links.filter((link) => link.textContent !== 'Docs')) {
+      expect(link).toHaveAttribute('target', '_blank')
+    }
   })
 
   it('puts the copyright left and the powered-by right on the same row', () => {

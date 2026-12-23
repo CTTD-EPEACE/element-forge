@@ -1,10 +1,10 @@
-﻿FROM node:22-bookworm-slim AS build
+FROM node:22-bookworm-slim AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
 # Build for local root serving (overrides vite.config.ts production base=/element-forge/)
-RUN npm run build -- --base=/
+RUN npm run build -- --base=/ && node scripts/build-docs.mjs
 
 FROM nginx:alpine
 COPY --from=build /app/dist /usr/share/nginx/html

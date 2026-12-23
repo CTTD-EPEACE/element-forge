@@ -11,6 +11,7 @@
     "test": "vitest",
     "test:run": "vitest run",
     "bench:scene": "vitest run src/scene/performance.test.ts",
+    "docs:build": "node scripts/build-docs.mjs",
     "data:build": "node scripts/build-elements.mjs",
     "data:report": "node scripts/element-report.mjs"
   },

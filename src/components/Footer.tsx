@@ -17,6 +17,11 @@ export default function Footer() {
     <footer className="border-t border-slate-300 bg-white px-4 py-4 sm:px-5">
       <nav aria-label="Our applications">
         <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+          <li>
+            <a href="/docs/" className="text-[11px] text-sky-700 hover:underline">
+              Docs
+            </a>
+          </li>
           {FOOTER_LINKS.map((link) => (
             <li key={link.href}>
               <a
