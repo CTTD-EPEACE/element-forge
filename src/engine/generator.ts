@@ -126,8 +126,12 @@ export function* generateCombinations({
   seed = 0,
   filter = {},
 }: GeneratorOptions): Generator<ElementMix> {
+  if (pool.length === 0) return
   const order = seededShuffle(pool, seed)
-  for (let size = 1; ; size++) {
+  // A maxAtoms filter also bounds the enumeration: stop growing instead of
+  // looping forever on a filter that can never pass again.
+  const maxSize = filter.maxAtoms ?? Number.POSITIVE_INFINITY
+  for (let size = 1; size <= maxSize; size++) {
     for (const indices of indexMultisets(order.length, size)) {
       const mix = toMix(order, indices)
       if (passes(mix, filter)) yield mix

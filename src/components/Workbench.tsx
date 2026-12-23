@@ -5,6 +5,8 @@ import { DEFAULT_CONDITIONS, type ExperimentConditions } from '../engine/conditi
 import { MAX_COMPARE, addPin, movePin, removePin } from '../engine/compare'
 import { evaluateMix } from '../engine/evaluate'
 import { distinctElements, formatMix, totalAtoms } from '../engine/mix'
+import type { RankedResult } from '../engine/ranking'
+import { buildResultSet } from '../engine/resultSet'
 import { track } from '../lib/analytics'
 import { buildSceneGraph } from '../scene/graph'
 import CompareTray from '../scene/CompareTray'
@@ -13,6 +15,7 @@ import FormationPlayer from '../scene/FormationPlayer'
 import LatticePreview from '../scene/LatticePreview'
 import MatterStatePanel from '../scene/MatterStatePanel'
 import ReactionProgress from '../scene/ReactionProgress'
+import ResultBrowser from '../scene/ResultBrowser'
 import StructurePreview from '../scene/StructurePreview'
 import DiffPlayer from '../scene/DiffPlayer'
 import ExportPanel from '../scene/ExportPanel'
@@ -37,11 +40,14 @@ export default function Workbench() {
     | 'export'
     | 'history'
     | 'states'
+    | 'browser'
   >('structure')
   const [baselineEntries, setBaselineEntries] = useState<WorkbenchEntry[] | null>(null)
   const [conditions, setConditions] = useState<ExperimentConditions>({ ...DEFAULT_CONDITIONS })
   const [pins, setPins] = useState<ReturnType<typeof evaluateMix>[]>([])
   const [hoveredSymbol, setHoveredSymbol] = useState<string | null>(null)
+  const [resultSet, setResultSet] = useState<RankedResult[]>([])
+  const [selectedResult, setSelectedResult] = useState<RankedResult | null>(null)
 
   const mix = { entries }
   const atomCount = totalAtoms(mix)
@@ -215,6 +221,7 @@ export default function Workbench() {
                 ['export', 'Export'],
                 ['history', 'History'],
                 ['states', 'States'],
+                ['browser', 'Browser'],
               ] as const
             ).map(([mode, label]) => (
               <button
@@ -325,6 +332,44 @@ export default function Workbench() {
                 setConditions((current) => ({ ...current, ...patch }))
               }
             />
+          ) : previewMode === 'browser' ? (
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const set = buildResultSet({
+                      pool: entries.map((entry) => entry.symbol),
+                      count: 50,
+                      seed: 42,
+                      options: { conditions },
+                    })
+                    setResultSet(set)
+                    setSelectedResult(set[0] ?? null)
+                  }}
+                  className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
+                >
+                  Generate 50 results
+                </button>
+                <span className="text-[11px] text-slate-500">
+                  {resultSet.length} results · ranked with EF-25
+                </span>
+              </div>
+
+              <ResultBrowser
+                results={resultSet}
+                selectedCanonical={selectedResult?.canonical ?? null}
+                onSelect={setSelectedResult}
+              />
+
+              {selectedResult && (
+                <StructurePreview
+                  graph={buildSceneGraph(selectedResult.evaluation)}
+                  title={`#${selectedResult.rank} ${selectedResult.formula}`}
+                  warnings={selectedResult.evaluation.warnings}
+                />
+              )}
+            </div>
           ) : (
             <StructurePreview
               graph={graph}
