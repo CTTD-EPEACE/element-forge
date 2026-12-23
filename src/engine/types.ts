@@ -258,6 +258,23 @@ export interface RealityCheck {
   explanation: string
 }
 
+/** Chemistry verdict reconciled with the reality check (EF-67). */
+export interface VerdictReconciliation {
+  /** Chemistry-side label, e.g. "stable and plausible". */
+  chemistry: string
+  chemistryPositive: boolean
+  /** Reality-side verdict from EF-64. */
+  reality: RealityVerdict
+  realityPositive: boolean
+  /** True when the two stories disagree. */
+  mismatch: boolean
+  /** Concrete reasons behind the reality verdict. */
+  reasons: string[]
+  /** Ready-to-display one-paragraph narrative. */
+  narrative: string
+  confidence: Confidence
+}
+
 /* -------------------------------------------------------------------------- */
 /* Aggregates                                                                 */
 /* -------------------------------------------------------------------------- */
@@ -608,6 +625,8 @@ export interface CombinationResult {
   successFactors: SuccessFactor[]
   /** Reality-check verdict, feasibility, resources and required conditions (EF-64). */
   reality: RealityCheck
+  /** Chemistry verdict reconciled with reality (EF-67). */
+  verdict: VerdictReconciliation
   warnings: EngineWarning[]
   /** Informational hazard flags with severity and a permanent disclaimer (EF-23). */
   hazards: HazardReport

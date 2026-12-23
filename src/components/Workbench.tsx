@@ -8,12 +8,13 @@ import FactorDashboard from '../scene/FactorDashboard'
 import FormationPlayer from '../scene/FormationPlayer'
 import LatticePreview from '../scene/LatticePreview'
 import StructurePreview from '../scene/StructurePreview'
+import VerdictPanel from '../scene/VerdictPanel'
 import { useWorkbench } from '../store/workbench'
 
 export default function Workbench() {
   const { entries, add, increment, decrement, remove, clear } = useWorkbench()
   const [previewMode, setPreviewMode] = useState<
-    'structure' | 'lattice' | 'formation' | 'factors'
+    'structure' | 'lattice' | 'formation' | 'factors' | 'verdict'
   >('structure')
 
   const mix = { entries }
@@ -128,13 +129,14 @@ export default function Workbench() {
 
       {graph && evaluation && (
         <div className="mt-3">
-          <div role="group" aria-label="Preview mode" className="mb-1 flex gap-1">
+          <div role="group" aria-label="Preview mode" className="mb-1 flex flex-wrap gap-1">
             {(
               [
                 ['structure', 'Molecular'],
                 ['lattice', 'Lattice'],
                 ['formation', 'Formation'],
                 ['factors', 'Factors'],
+                ['verdict', 'Verdict'],
               ] as const
             ).map(([mode, label]) => (
               <button
@@ -163,6 +165,8 @@ export default function Workbench() {
             />
           ) : previewMode === 'factors' ? (
             <FactorDashboard evaluation={evaluation} />
+          ) : previewMode === 'verdict' ? (
+            <VerdictPanel evaluation={evaluation} />
           ) : (
             <StructurePreview graph={graph} title={`${formatMix(mix)} structure`} />
           )}

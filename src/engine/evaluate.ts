@@ -19,7 +19,14 @@ import { assessReality, type RealityResult } from './reality'
 import { analyzeStructure, type StructuralResult } from './structure'
 import { computeThermodynamics, type ThermodynamicResult } from './thermodynamics'
 import { findTriggers, type TriggerResult } from './triggers'
-import type { ConfidenceReport, EngineOptions, EngineWarning, HazardReport } from './types'
+import { buildVerdict } from './verdict'
+import type {
+  ConfidenceReport,
+  EngineOptions,
+  EngineWarning,
+  HazardReport,
+  VerdictReconciliation,
+} from './types'
 
 export interface EngineEvaluation {
   mix: ElementMix
@@ -41,6 +48,8 @@ export interface EngineEvaluation {
   confidence: ConfidenceReport
   /** Reality-check verdict, resources and required conditions (EF-64). */
   reality: RealityResult
+  /** Chemistry verdict reconciled with reality (EF-67). */
+  verdict: VerdictReconciliation
   /** All warnings from every stage, in stage order. */
   warnings: EngineWarning[]
 }
@@ -77,6 +86,7 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
     plausibility,
     confidence,
   })
+  const verdict = buildVerdict({ plausibility, thermodynamics, reality, material })
 
   return {
     mix: normalizeMix(mix),
@@ -93,6 +103,7 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
     triggers,
     confidence,
     reality,
+    verdict,
     warnings: [
       ...oxidation.warnings,
       ...bonding.warnings,
