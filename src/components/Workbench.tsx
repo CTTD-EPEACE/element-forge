@@ -5,6 +5,7 @@ import { DEFAULT_CONDITIONS, type ExperimentConditions } from '../engine/conditi
 import { MAX_COMPARE, addPin, movePin, removePin } from '../engine/compare'
 import { evaluateMix } from '../engine/evaluate'
 import { distinctElements, formatMix, totalAtoms } from '../engine/mix'
+import { track } from '../lib/analytics'
 import { buildSceneGraph } from '../scene/graph'
 import CompareTray from '../scene/CompareTray'
 import FactorDashboard from '../scene/FactorDashboard'
@@ -71,7 +72,10 @@ export default function Workbench() {
   function handleDrop(event: DragEvent<HTMLDivElement>) {
     event.preventDefault()
     const symbol = event.dataTransfer.getData('text/plain')
-    if (symbol) add(symbol)
+    if (symbol) {
+      add(symbol)
+      track('element_added', { symbol, via: 'drop' })
+    }
   }
 
   return (
@@ -218,7 +222,10 @@ export default function Workbench() {
                 type="button"
                 aria-pressed={previewMode === mode}
                 disabled={mode === 'lattice' && !canShowLattice}
-                onClick={() => setPreviewMode(mode)}
+                onClick={() => {
+                  setPreviewMode(mode)
+                  track('preview_mode_changed', { mode })
+                }}
                 className={`rounded-full border px-2 py-0.5 text-[11px] transition disabled:cursor-not-allowed disabled:opacity-40 ${
                   previewMode === mode
                     ? 'border-sky-400 bg-sky-50 text-sky-700'

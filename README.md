@@ -48,6 +48,20 @@ npm run lint     # lint
 npm run test     # unit tests (watch mode)
 ```
 
+### Analytics configuration
+
+Mixpanel is optional and configured only through the environment:
+
+```bash
+cp .env.example .env
+# then fill in:
+# VITE_MIXPANEL_TOKEN=<your Mixpanel project token>
+# VITE_MIXPANEL_HOST=https://api-eu.mixpanel.com
+```
+
+`.env` is gitignored. With no token the app loads no analytics SDK and sends
+nothing.
+
 ## Documentation
 
 - [ROADMAP.md](ROADMAP.md) - milestones, tasks and acceptance criteria

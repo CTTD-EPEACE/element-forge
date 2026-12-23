@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import DonateDialog from './components/DonateDialog'
 import ElementDetailCard from './components/ElementDetailCard'
 import Footer from './components/Footer'
@@ -6,6 +6,7 @@ import PeriodicTable from './components/PeriodicTable'
 import Workbench from './components/Workbench'
 import type { Element } from './data/element'
 import { elementsBySymbol } from './data/elements'
+import { track } from './lib/analytics'
 import ScenePreview from './scene/ScenePreview'
 import { useWorkbench } from './store/workbench'
 
@@ -15,6 +16,15 @@ export default function App() {
   )
   const [donateOpen, setDonateOpen] = useState(false)
   const addToWorkbench = useWorkbench((state) => state.add)
+
+  useEffect(() => {
+    track('app_opened', { path: window.location.pathname })
+  }, [])
+
+  function addElement(symbol: string) {
+    addToWorkbench(symbol)
+    track('element_added', { symbol })
+  }
 
   return (
     <div className="flex min-h-dvh flex-col bg-slate-100 text-slate-900">
@@ -28,7 +38,10 @@ export default function App() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => setDonateOpen(true)}
+            onClick={() => {
+              setDonateOpen(true)
+              track('donate_opened')
+            }}
             className="rounded-full border border-rose-300 bg-rose-50 px-3 py-1 text-xs font-medium text-rose-700 transition hover:border-rose-400 hover:bg-rose-100"
           >
             ♥ Donate
@@ -52,7 +65,7 @@ export default function App() {
           </h2>
           <PeriodicTable
             onSelect={setSelected}
-            onAdd={(element) => addToWorkbench(element.symbol)}
+            onAdd={(element) => addElement(element.symbol)}
             selectedSymbol={selected?.symbol}
           />
           <Workbench />
@@ -60,7 +73,7 @@ export default function App() {
 
         <aside className="flex w-full shrink-0 flex-col gap-3 xl:w-80">
           <div>
-            <ElementDetailCard element={selected} onAdd={addToWorkbench} />
+            <ElementDetailCard element={selected} onAdd={addElement} />
           </div>
           <div className="h-36 shrink-0 overflow-hidden rounded-lg border border-slate-300 sm:h-44 xl:h-52">
             <ScenePreview element={selected} />
