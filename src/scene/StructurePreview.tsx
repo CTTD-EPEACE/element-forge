@@ -1,7 +1,15 @@
 import { Canvas } from '@react-three/fiber'
 import { useMemo, useState } from 'react'
 import type { SceneGraph } from './graph'
+import {
+  buildMetricLabels,
+  filterLabels,
+  LABEL_GROUPS,
+  LABEL_GROUP_LABELS,
+  type LabelGroup,
+} from './labels'
 import { forceLayout } from './layout'
+import MetricLabelList from './MetricLabelList'
 import { colorForElement, type PaletteId } from './palettes'
 import SceneLegend from './SceneLegend'
 import StructureScene from './StructureScene'
@@ -20,8 +28,21 @@ export default function StructurePreview({
   className = '',
 }: StructurePreviewProps) {
   const [palette, setPalette] = useState<PaletteId>('cpk')
+  const [groups, setGroups] = useState<LabelGroup[]>([...LABEL_GROUPS])
+  const [zoomLevel, setZoomLevel] = useState(1)
   const webgl = useMemo(() => supportsWebGL(), [])
   const laidOut = useMemo(() => forceLayout(graph, { seed: 1 }), [graph])
+  const labels = useMemo(() => buildMetricLabels(laidOut), [laidOut])
+  const visibleLabels = useMemo(
+    () => filterLabels(labels, { groups, zoomLevel }),
+    [labels, groups, zoomLevel],
+  )
+
+  function toggleGroup(group: LabelGroup) {
+    setGroups((current) =>
+      current.includes(group) ? current.filter((item) => item !== group) : [...current, group],
+    )
+  }
 
   return (
     <div className={`rounded-lg border border-slate-800 bg-slate-900/40 p-2 ${className}`}>
@@ -37,7 +58,12 @@ export default function StructurePreview({
       <div className="h-44 overflow-hidden rounded-md bg-slate-950/60">
         {webgl ? (
           <Canvas camera={{ position: [0, 2, 8], fov: 45 }} dpr={[1, 2]}>
-            <StructureScene graph={laidOut} palette={palette} />
+            <StructureScene
+              graph={laidOut}
+              palette={palette}
+              labels={visibleLabels}
+              onZoomChange={setZoomLevel}
+            />
           </Canvas>
         ) : (
           <StructureFallback graph={laidOut} palette={palette} />
@@ -45,6 +71,26 @@ export default function StructurePreview({
       </div>
 
       <SceneLegend graph={laidOut} palette={palette} onPaletteChange={setPalette} />
+
+      <div role="group" aria-label="Label groups" className="mt-1 flex gap-1">
+        {LABEL_GROUPS.map((group) => (
+          <button
+            key={group}
+            type="button"
+            aria-pressed={groups.includes(group)}
+            onClick={() => toggleGroup(group)}
+            className={`rounded-full border px-2 py-0.5 text-[10px] transition ${
+              groups.includes(group)
+                ? 'border-sky-500/50 bg-sky-500/10 text-sky-300'
+                : 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200'
+            }`}
+          >
+            {LABEL_GROUP_LABELS[group]}
+          </button>
+        ))}
+      </div>
+
+      <MetricLabelList labels={visibleLabels} />
     </div>
   )
 }

@@ -58,8 +58,8 @@ describe('bondSegments', () => {
   it('splits dashed bonds into several segments', () => {
     const graph: SceneGraph = {
       atoms: [
-        { id: 'O-0', symbol: 'O', element: {} as never, position: [0, 0, 0], radius: 0.5, oxidationState: null },
-        { id: 'H-0', symbol: 'H', element: {} as never, position: [2, 0, 0], radius: 0.3, oxidationState: null },
+        { id: 'O-0', symbol: 'O', element: {} as never, position: [0, 0, 0], radius: 0.5, oxidationState: null, partialCharge: { value: null, unit: 'e', confidence: 'unknown', source: 'test' } },
+        { id: 'H-0', symbol: 'H', element: {} as never, position: [2, 0, 0], radius: 0.3, oxidationState: null, partialCharge: { value: null, unit: 'e', confidence: 'unknown', source: 'test' } },
       ],
       bonds: [{ id: 'b', from: 'H-0', to: 'O-0', order: 1, type: 'coordinate', dashed: true }],
     }

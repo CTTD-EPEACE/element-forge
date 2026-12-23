@@ -1,9 +1,12 @@
 import { OrbitControls } from '@react-three/drei'
-import { useMemo } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import { useMemo, useRef } from 'react'
 import AtomInstances from './AtomInstances'
 import BondInstances from './BondInstances'
 import type { SceneGraph } from './graph'
 import { atomInstances, bondSegments } from './instancing'
+import type { MetricLabel } from './labels'
+import MetricLabels from './MetricLabels'
 import type { PaletteId } from './palettes'
 
 export interface StructureSceneProps {
@@ -13,6 +16,25 @@ export interface StructureSceneProps {
   lod?: 'high' | 'low'
   autoRotate?: boolean
   controls?: boolean
+  /** Metric labels to billboard over the atoms. */
+  labels?: MetricLabel[]
+  /** Reports camera zoom (1 = default) so the UI can declutter labels. */
+  onZoomChange?: (zoomLevel: number) => void
+}
+
+/** Throttled camera-distance watcher feeding the label declutter logic. */
+function ZoomWatcher({ onChange }: { onChange: (zoomLevel: number) => void }) {
+  const camera = useThree((state) => state.camera)
+  const last = useRef(1)
+  useFrame(() => {
+    const distance = Math.max(camera.position.length(), 0.001)
+    const level = Math.max(0, Math.min(2, 8 / distance))
+    if (Math.abs(level - last.current) > 0.1) {
+      last.current = level
+      onChange(level)
+    }
+  })
+  return null
 }
 
 /** The r3f content for one structure: lights, instanced atoms and bonds. */
@@ -22,6 +44,8 @@ export default function StructureScene({
   lod = 'high',
   autoRotate = true,
   controls = true,
+  labels = [],
+  onZoomChange,
 }: StructureSceneProps) {
   const atoms = useMemo(() => atomInstances(graph, palette), [graph, palette])
   const bonds = useMemo(() => bondSegments(graph), [graph])
@@ -34,6 +58,9 @@ export default function StructureScene({
 
       <AtomInstances atoms={atoms} segments={lod === 'low' ? 12 : 24} outline={lod === 'high'} />
       <BondInstances bonds={bonds} radialSegments={lod === 'low' ? 8 : 12} />
+
+      <MetricLabels labels={labels} />
+      {onZoomChange && <ZoomWatcher onChange={onZoomChange} />}
 
       {controls && (
         <OrbitControls enablePan={false} autoRotate={autoRotate} autoRotateSpeed={0.6} />

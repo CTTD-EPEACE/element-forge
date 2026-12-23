@@ -12,7 +12,8 @@
 import type { Element } from '../data/element'
 import { elementsBySymbol } from '../data/elements'
 import type { EngineEvaluation } from '../engine/evaluate'
-import type { BondEstimate, BondType } from '../engine/types'
+import { metric, unknownMetric } from '../engine/metric'
+import type { BondEstimate, BondType, Metric } from '../engine/types'
 
 export type Vec3 = [number, number, number]
 
@@ -24,6 +25,8 @@ export interface SceneAtom {
   /** Display radius in scene units (not a physical radius). */
   radius: number
   oxidationState: number | null
+  /** Estimated partial charge with provenance. */
+  partialCharge: Metric
 }
 
 export interface SceneBond {
@@ -80,6 +83,14 @@ export function buildSceneGraph(
 ): SceneGraph {
   const atoms: SceneAtom[] = []
   const counts = new Map<string, number>()
+  const ionicBySymbol = new Map<string, number>()
+  for (const bond of evaluation.bonding.bonds) {
+    const character = bond.ionicCharacter.value
+    if (character === null) continue
+    for (const symbol of bond.pair) {
+      ionicBySymbol.set(symbol, Math.max(ionicBySymbol.get(symbol) ?? 0, character))
+    }
+  }
 
   for (const entry of evaluation.mix.entries) {
     const element = elementsBySymbol.get(entry.symbol)
@@ -88,6 +99,16 @@ export function buildSceneGraph(
     const state =
       evaluation.oxidation.assignments.find((assignment) => assignment.symbol === entry.symbol)
         ?.state ?? null
+    const ionic = ionicBySymbol.get(entry.symbol) ?? 0
+    const partialCharge: Metric =
+      state === null
+        ? unknownMetric('e', 'partial charge', 'no oxidation state assigned')
+        : metric(
+            Number((state * (0.2 + (0.8 * ionic) / 100)).toFixed(3)),
+            'e',
+            'speculative',
+            'oxidation state scaled by bond ionic character',
+          )
     for (let index = 0; index < entry.count && atoms.length < maxAtoms; index++) {
       atoms.push({
         id: `${entry.symbol}-${index}`,
@@ -96,6 +117,7 @@ export function buildSceneGraph(
         position: [0, 0, 0],
         radius: displayRadius(element),
         oxidationState: state,
+        partialCharge,
       })
     }
   }
