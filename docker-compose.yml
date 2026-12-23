@@ -1,0 +1,9 @@
+﻿services:
+  element-forge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: element-forge-local
+    ports:
+      - "127.0.0.1:16871:80"
+    restart: unless-stopped

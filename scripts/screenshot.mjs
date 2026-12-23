@@ -5,12 +5,16 @@
  * Usage:
  *   node scripts/screenshot.mjs [url] [width] [height] [output]
  *
- * Defaults: the live demo, 390x844 (mobile), D:/dev/Temp/opencode/element-forge.png
+ * Defaults: local docker dev (port 16871), 390x844 (mobile), D:/dev/Temp/opencode/element-forge.png
  * Set CHROME_PATH to override the browser executable.
+ * Set ELEMENT_FORGE_URL to override the target URL (e.g. a deployed preview).
  */
 import { chromium } from 'playwright-core'
 
-const url = process.argv[2] ?? 'https://cttd-epeace.github.io/element-forge/'
+const url =
+  process.argv[2] ??
+  process.env.ELEMENT_FORGE_URL ??
+  'http://127.0.0.1:16871/'
 const width = Number(process.argv[3] ?? 390)
 const height = Number(process.argv[4] ?? 844)
 const output = process.argv[5] ?? 'D:/dev/Temp/opencode/element-forge.png'

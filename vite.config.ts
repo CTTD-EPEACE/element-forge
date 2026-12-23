@@ -3,9 +3,9 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => ({
-  // GitHub Pages project site is served from /element-forge/.
-  base: mode === 'production' ? '/element-forge/' : '/',
+export default defineConfig(() => ({
+  // Served from the site root (local docker dev); no public Pages deployment.
+  base: '/',
   plugins: [react(), tailwindcss()],
   test: {
     environment: 'jsdom',
