@@ -10,9 +10,11 @@ import {
 } from './labels'
 import { forceLayout } from './layout'
 import MetricLabelList from './MetricLabelList'
-import { colorForElement, type PaletteId } from './palettes'
+import MoleculeSvg from './MoleculeSvg'
+import type { PaletteId } from './palettes'
 import SceneLegend from './SceneLegend'
 import StructureScene from './StructureScene'
+import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 import { supportsWebGL } from './webgl'
 
 interface StructurePreviewProps {
@@ -21,7 +23,10 @@ interface StructurePreviewProps {
   className?: string
 }
 
-/** 3D structure preview with a DOM fallback when WebGL is unavailable. */
+/**
+ * 3D structure preview. Falls back to the 2D SVG view when WebGL is
+ * unavailable or the user asked for reduced motion.
+ */
 export default function StructurePreview({
   graph,
   title = 'Structure preview',
@@ -31,6 +36,7 @@ export default function StructurePreview({
   const [groups, setGroups] = useState<LabelGroup[]>([...LABEL_GROUPS])
   const [zoomLevel, setZoomLevel] = useState(1)
   const webgl = useMemo(() => supportsWebGL(), [])
+  const reducedMotion = usePrefersReducedMotion()
   const laidOut = useMemo(() => forceLayout(graph, { seed: 1 }), [graph])
   const labels = useMemo(() => buildMetricLabels(laidOut), [laidOut])
   const visibleLabels = useMemo(
@@ -56,7 +62,7 @@ export default function StructurePreview({
       </div>
 
       <div className="h-44 overflow-hidden rounded-md bg-slate-950/60">
-        {webgl ? (
+        {webgl && !reducedMotion ? (
           <Canvas camera={{ position: [0, 2, 8], fov: 45 }} dpr={[1, 2]}>
             <StructureScene
               graph={laidOut}
@@ -66,7 +72,7 @@ export default function StructurePreview({
             />
           </Canvas>
         ) : (
-          <StructureFallback graph={laidOut} palette={palette} />
+          <MoleculeSvg graph={laidOut} palette={palette} title={`${title} diagram`} />
         )}
       </div>
 
@@ -91,49 +97,6 @@ export default function StructurePreview({
       </div>
 
       <MetricLabelList labels={visibleLabels} />
-    </div>
-  )
-}
-
-/** Accessible text version of the scene, used without WebGL. */
-function StructureFallback({ graph, palette }: { graph: SceneGraph; palette: PaletteId }) {
-  const atoms = new Map<string, { count: number; color: string }>()
-  for (const atom of graph.atoms) {
-    const current = atoms.get(atom.symbol) ?? {
-      count: 0,
-      color: colorForElement(atom.element, palette),
-    }
-    atoms.set(atom.symbol, { ...current, count: current.count + 1 })
-  }
-
-  return (
-    <div
-      role="img"
-      aria-label="2D structure summary"
-      className="flex h-full flex-col justify-center gap-1 overflow-y-auto p-3 text-[11px]"
-    >
-      <p className="text-slate-400">WebGL unavailable - text preview</p>
-      <ul className="flex flex-wrap gap-x-3 gap-y-1">
-        {[...atoms.entries()].map(([symbol, { count, color }]) => (
-          <li key={symbol} className="flex items-center gap-1 text-slate-300">
-            <span
-              aria-hidden
-              className="h-2.5 w-2.5 rounded-full border border-slate-700"
-              style={{ backgroundColor: color }}
-            />
-            {symbol} ×{count}
-          </li>
-        ))}
-      </ul>
-      <ul className="text-slate-500">
-        {graph.bonds.slice(0, 6).map((bond) => (
-          <li key={bond.id}>
-            {bond.from.split('-')[0]}–{bond.to.split('-')[0]} · order {bond.order}
-            {bond.dashed ? ' · dashed' : ''}
-          </li>
-        ))}
-        {graph.bonds.length > 6 && <li>… {graph.bonds.length - 6} more bonds</li>}
-      </ul>
     </div>
   )
 }
