@@ -58,8 +58,15 @@ export default function ReactionProgress({ evaluation }: ReactionProgressProps) 
   const span = Math.max(maxEnergy - minEnergy, 1)
 
   const toX = (value: number) => PADDING + value * (WIDTH - 2 * PADDING)
+  const chartBottom = HEIGHT - 42
   const toY = (energy: number) =>
-    PADDING + (1 - (energy - minEnergy) / span) * (HEIGHT - 2 * PADDING)
+    PADDING + (1 - (energy - minEnergy) / span) * (chartBottom - PADDING)
+
+  const energyTicks = Array.from(
+    { length: 4 },
+    (_, index) => minEnergy + (span * index) / 3,
+  )
+  const progressTicks = [0, 0.25, 0.5, 0.75, 1]
 
   const path = profile.curve
     .map(
@@ -97,6 +104,54 @@ export default function ReactionProgress({ evaluation }: ReactionProgressProps) 
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         className="mx-auto w-full max-w-2xl rounded-md bg-slate-50"
       >
+        <text x={PADDING - 6} y={PADDING - 8} textAnchor="end" fontSize={10} fill="#94a3b8">
+          kJ/mol
+        </text>
+
+        {energyTicks.map((value) => (
+          <g key={value}>
+            <line
+              x1={PADDING}
+              y1={toY(value)}
+              x2={WIDTH - PADDING}
+              y2={toY(value)}
+              stroke="#e2e8f0"
+              strokeWidth={0.5}
+            />
+            <text
+              x={PADDING - 6}
+              y={toY(value) + 3}
+              textAnchor="end"
+              fontSize={9}
+              fill="#94a3b8"
+            >
+              {value.toFixed(0)}
+            </text>
+          </g>
+        ))}
+
+        {progressTicks.map((value) => (
+          <g key={value}>
+            <line
+              x1={toX(value)}
+              y1={PADDING}
+              x2={toX(value)}
+              y2={chartBottom}
+              stroke="#e2e8f0"
+              strokeWidth={0.5}
+            />
+            <text
+              x={toX(value)}
+              y={chartBottom + 14}
+              textAnchor="middle"
+              fontSize={9}
+              fill="#94a3b8"
+            >
+              {Math.round(value * 100)}%
+            </text>
+          </g>
+        ))}
+
         <line
           x1={PADDING}
           y1={toY(0)}
@@ -115,8 +170,8 @@ export default function ReactionProgress({ evaluation }: ReactionProgressProps) 
               fill={item.id === stage.id ? '#d97706' : '#64748b'}
             />
             <text
-              x={Math.min(WIDTH - 30, Math.max(30, toX(item.progress)))}
-              y={HEIGHT - 3}
+              x={Math.min(WIDTH - 40, Math.max(40, toX(item.progress)))}
+              y={HEIGHT - 5}
               textAnchor="middle"
               fontSize={12}
               fill="#475569"
@@ -126,6 +181,14 @@ export default function ReactionProgress({ evaluation }: ReactionProgressProps) 
           </g>
         ))}
         <circle cx={toX(progress)} cy={toY(currentEnergy)} r={5} fill="#d97706" />
+        <text
+          x={Math.min(WIDTH - 70, toX(progress) + 10)}
+          y={Math.max(12, toY(currentEnergy) - 8)}
+          fontSize={10}
+          fill="#334155"
+        >
+          {currentEnergy.toFixed(0)} kJ/mol · {(progress * 100).toFixed(0)}%
+        </text>
       </svg>
 
       <div className="mt-1 flex items-center gap-1">

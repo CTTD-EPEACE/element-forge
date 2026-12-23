@@ -28,4 +28,16 @@ describe('Workbench', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Remove all Na' }))
     expect(useWorkbench.getState().entries).toEqual([])
   })
+
+  it('shows the element mass in a tooltip on hover', () => {
+    useWorkbench.getState().add('H')
+    render(<Workbench />)
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+
+    fireEvent.mouseEnter(screen.getByTestId('chip-H'))
+    expect(screen.getByRole('tooltip')).toHaveTextContent(/Hydrogen \(H\) · atomic mass 1\.008 u/)
+
+    fireEvent.mouseLeave(screen.getByTestId('chip-H'))
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+  })
 })

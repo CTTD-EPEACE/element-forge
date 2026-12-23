@@ -38,6 +38,7 @@ export default function Workbench() {
   const [baselineEntries, setBaselineEntries] = useState<WorkbenchEntry[] | null>(null)
   const [conditions, setConditions] = useState<ExperimentConditions>({ ...DEFAULT_CONDITIONS })
   const [pins, setPins] = useState<ReturnType<typeof evaluateMix>[]>([])
+  const [hoveredSymbol, setHoveredSymbol] = useState<string | null>(null)
 
   const mix = { entries }
   const atomCount = totalAtoms(mix)
@@ -110,15 +111,33 @@ export default function Workbench() {
         ) : (
           <>
             <div className="flex flex-wrap gap-2">
-              {entries.map((entry) => (
-                <span
-                  key={entry.symbol}
-                  className="flex items-center gap-1 rounded-full border border-slate-300 bg-slate-200 py-1 pl-2.5 pr-1.5 text-xs text-slate-800"
-                >
-                  <span className="w-6 text-left font-semibold">{entry.symbol}</span>
-                  <span className="w-7 text-right tabular-nums text-slate-500">
-                    ×{entry.count}
-                  </span>
+              {entries.map((entry) => {
+                const element = elementsBySymbol.get(entry.symbol)
+                return (
+                  <span
+                    key={entry.symbol}
+                    data-testid={`chip-${entry.symbol}`}
+                    title={
+                      element
+                        ? `${element.name} (${entry.symbol}) · ${element.atomicMassU} u`
+                        : entry.symbol
+                    }
+                    aria-label={
+                      element
+                        ? `${element.name}, ${entry.symbol}, ${element.atomicMassU} atomic mass units, ${entry.count} in the mix`
+                        : entry.symbol
+                    }
+                    onMouseEnter={() => setHoveredSymbol(entry.symbol)}
+                    onMouseLeave={() => setHoveredSymbol(null)}
+                    onFocus={() => setHoveredSymbol(entry.symbol)}
+                    onBlur={() => setHoveredSymbol(null)}
+                    tabIndex={0}
+                    className="flex items-center gap-1 rounded-full border border-slate-300 bg-slate-200 py-1 pl-2.5 pr-1.5 text-xs text-slate-800"
+                  >
+                    <span className="w-6 text-left font-semibold">{entry.symbol}</span>
+                    <span className="w-7 text-right tabular-nums text-slate-500">
+                      ×{entry.count}
+                    </span>
                   <span className="ml-0.5 flex items-center gap-0.5">
                     <button
                       type="button"
@@ -146,8 +165,24 @@ export default function Workbench() {
                     </button>
                   </span>
                 </span>
-              ))}
+                )
+              })}
             </div>
+
+            {hoveredSymbol && (
+              <p
+                role="tooltip"
+                className="mt-2 rounded border border-slate-300 bg-white px-2 py-1 text-[11px] text-slate-700"
+              >
+                {(() => {
+                  const element = elementsBySymbol.get(hoveredSymbol)
+                  return element
+                    ? `${element.name} (${element.symbol}) · atomic mass ${element.atomicMassU} u`
+                    : hoveredSymbol
+                })()}
+              </p>
+            )}
+
             <p className="mt-auto break-words pt-3 text-[11px] text-slate-500">
               {formatMix(mix)} · {atomCount} atoms · {distinctElements(mix)} elements · ~
               {mass.toFixed(2)} u

@@ -30,9 +30,14 @@ export interface FactorGauge {
   contribution: number
   confidence: Confidence
   detail: string
+  /** True when a researcher overrode the engine value at runtime. */
+  overridden: boolean
   /** True for the single factor with the largest weighted shortfall. */
   limiting: boolean
 }
+
+/** Weighted score at or above this counts as a success. */
+export const SUCCESS_THRESHOLD = 0.5
 
 const FACTOR_WEIGHTS: Record<FactorId, number> = {
   energy: 0.25,
@@ -64,7 +69,7 @@ export function buildFactorGauges(evaluation: EngineEvaluation): FactorGauge[] {
   const stability = clamp01(0.6 * energy + 0.4 * corrosion)
   const safety = SAFETY_SCORE[evaluation.hazards.overallSeverity]
 
-  const raw: Omit<FactorGauge, 'contribution' | 'limiting'>[] = [
+  const raw: Omit<FactorGauge, 'contribution' | 'limiting' | 'overridden'>[] = [
     {
       id: 'energy',
       label: 'Energy',
@@ -112,15 +117,79 @@ export function buildFactorGauges(evaluation: EngineEvaluation): FactorGauge[] {
     },
   ]
 
-  const shortfalls = raw.map((factor) => factor.weight * (1 - factor.value))
+  return withLimiting(raw.map((factor) => ({ ...factor, overridden: false })))
+}
+
+/** Recompute contributions and the single limiting factor. */
+function withLimiting(
+  gauges: Omit<FactorGauge, 'limiting' | 'contribution'>[],
+): FactorGauge[] {
+  const shortfalls = gauges.map((gauge) => gauge.weight * (1 - gauge.value))
   let limitingIndex = 0
   shortfalls.forEach((shortfall, index) => {
     if (shortfall > shortfalls[limitingIndex]) limitingIndex = index
   })
 
-  return raw.map((factor, index) => ({
-    ...factor,
-    contribution: Number((factor.weight * factor.value).toFixed(3)),
+  return gauges.map((gauge, index) => ({
+    ...gauge,
+    contribution: Number((gauge.weight * gauge.value).toFixed(3)),
     limiting: index === limitingIndex,
   }))
+}
+
+/** Weighted mean of the factor values (0..1). */
+export function weightedFactorScore(gauges: FactorGauge[]): number {
+  const totalWeight = gauges.reduce((sum, gauge) => sum + gauge.weight, 0)
+  if (totalWeight === 0) return 0
+  return gauges.reduce((sum, gauge) => sum + gauge.weight * gauge.value, 0) / totalWeight
+}
+
+export function verdictFor(
+  score: number,
+  threshold = SUCCESS_THRESHOLD,
+): 'succeeds' | 'falls' {
+  return score >= threshold ? 'succeeds' : 'falls'
+}
+
+/**
+ * Apply runtime overrides and recompute contributions, the limiting factor and
+ * the overridden markers.
+ */
+export function applyFactorOverrides(
+  gauges: FactorGauge[],
+  overrides: Partial<Record<FactorId, number>>,
+): FactorGauge[] {
+  return withLimiting(
+    gauges.map((gauge) => {
+      const override = overrides[gauge.id]
+      return {
+        ...gauge,
+        value: override === undefined ? gauge.value : Math.max(0, Math.min(1, override)),
+        overridden: override !== undefined,
+      }
+    }),
+  )
+}
+
+/**
+ * The exact value of one factor at which the weighted score reaches the
+ * threshold, with every other factor held at its current value. `null` when
+ * the factor cannot reach it even at 1.
+ */
+export function flipThreshold(
+  gauges: FactorGauge[],
+  factorId: FactorId,
+  threshold = SUCCESS_THRESHOLD,
+): number | null {
+  const target = gauges.find((gauge) => gauge.id === factorId)
+  if (!target || target.weight === 0) return null
+
+  const totalWeight = gauges.reduce((sum, gauge) => sum + gauge.weight, 0)
+  const others = gauges
+    .filter((gauge) => gauge.id !== factorId)
+    .reduce((sum, gauge) => sum + gauge.weight * gauge.value, 0)
+  const required = (threshold * totalWeight - others) / target.weight
+
+  if (required > 1 + 1e-9) return null
+  return Number(Math.max(0, required).toFixed(3))
 }

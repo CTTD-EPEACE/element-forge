@@ -21,6 +21,14 @@ describe('ReactionProgress', () => {
     expect(screen.getByText(/Reactants: energy 0 kJ\/mol/)).toBeInTheDocument()
   })
 
+  it('shows interval values on the axes', () => {
+    render(<ReactionProgress evaluation={evaluation} />)
+    for (const label of ['0%', '25%', '50%', '75%', '100%']) {
+      expect(screen.getByText(label)).toBeInTheDocument()
+    }
+    expect(screen.getByText('kJ/mol')).toBeInTheDocument()
+  })
+
   it('steps to a stage', () => {
     render(<ReactionProgress evaluation={evaluation} />)
     fireEvent.click(screen.getByRole('button', { name: 'Transition state' }))

@@ -11,6 +11,7 @@ const gauge = (overrides: Partial<FactorGauge>): FactorGauge => ({
   contribution: 0.4,
   confidence: 'derived',
   detail: 'ΔG = -120 kJ/mol',
+  overridden: false,
   limiting: false,
   ...overrides,
 })
