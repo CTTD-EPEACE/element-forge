@@ -28,6 +28,12 @@ export default function App() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-slate-100 text-slate-900">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-1 focus:text-sm focus:text-slate-900"
+      >
+        Skip to main content
+      </a>
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-300 bg-white px-4 py-3 sm:px-5">
         <div className="flex items-baseline gap-3">
           <h1 className="text-lg font-semibold tracking-tight text-slate-900">Element Forge</h1>
@@ -52,7 +58,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="flex flex-1 flex-col gap-3 p-3 xl:flex-row xl:items-start">
+      <main id="main-content" className="flex flex-1 flex-col gap-3 p-3 xl:flex-row xl:items-start">
         <section
           className="flex min-w-0 flex-col xl:flex-1"
           aria-labelledby="table-heading"

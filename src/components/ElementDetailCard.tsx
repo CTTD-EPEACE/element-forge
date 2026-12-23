@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import type { Element } from '../data/element'
 import { ELEMENT_CATEGORY_COLORS, ELEMENT_CATEGORY_LABELS } from './elementCategories'
 
@@ -18,6 +19,7 @@ function ConfidenceDot({ element, field }: { element: Element; field: string }) 
 
   return (
     <span
+      role="img"
       title={title}
       aria-label={`Source: ${title}`}
       className="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
@@ -96,18 +98,17 @@ export default function ElementDetailCard({ element, onAdd }: ElementDetailCardP
         {ELEMENT_CATEGORY_LABELS[element.category]}
       </div>
 
-      <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
+      <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 text-[11px]">
         {rows.map(([label, field, value]) => (
-          <div
-            key={field}
-            className="col-span-2 grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-2"
-          >
-            <ConfidenceDot element={element} field={field} />
-            <dt className="text-slate-500">{label}</dt>
+          <Fragment key={field}>
+            <dt className="flex items-center gap-2 text-slate-500">
+              <ConfidenceDot element={element} field={field} />
+              {label}
+            </dt>
             <dd className="min-w-0 break-words text-right text-slate-700" title={value}>
               {value}
             </dd>
-          </div>
+          </Fragment>
         ))}
       </dl>
 
