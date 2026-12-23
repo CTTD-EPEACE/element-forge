@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import type { EngineEvaluation } from '../engine/evaluate'
+import { SYNTHESIS_DISCLAIMER } from '../engine/disclaimers'
 import {
+  annotatePng,
   canvasToPngDataUrl,
   downloadText,
   exportToCsv,
@@ -52,7 +54,7 @@ export default function ExportPanel({ evaluation, onRestore }: ExportPanelProps)
     )
   }
 
-  function exportPng() {
+  async function exportPng() {
     const canvas =
       document.querySelector<HTMLCanvasElement>('[data-capture="structure"] canvas') ??
       document.querySelector<HTMLCanvasElement>('canvas')
@@ -61,11 +63,16 @@ export default function ExportPanel({ evaluation, onRestore }: ExportPanelProps)
       setMessage('No WebGL scene to capture in this environment.')
       return
     }
+    const annotated = await annotatePng(dataUrl, SYNTHESIS_DISCLAIMER)
     const anchor = document.createElement('a')
-    anchor.href = dataUrl
+    anchor.href = annotated
     anchor.download = `${base}.png`
     anchor.click()
-    setMessage('Scene captured as PNG.')
+    setMessage(
+      annotated === dataUrl
+        ? 'Scene captured as PNG (the disclaimer could not be drawn in).'
+        : 'Scene captured as PNG with the disclaimer.',
+    )
   }
 
   return (
@@ -100,7 +107,7 @@ export default function ExportPanel({ evaluation, onRestore }: ExportPanelProps)
         </button>
         <button
           type="button"
-          onClick={exportPng}
+          onClick={() => void exportPng()}
           className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
         >
           Capture PNG

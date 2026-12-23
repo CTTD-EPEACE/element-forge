@@ -19,6 +19,10 @@ describe('WarningPanel', () => {
     const list = screen.getByRole('list', { name: 'Grouped warnings' })
     expect(list.querySelectorAll('li').length).toBeGreaterThan(0)
     expect(screen.getAllByText(/Exotic/).length).toBeGreaterThan(0)
+    expect(screen.getByRole('link', { name: 'Read the safety notes' })).toHaveAttribute(
+      'href',
+      '/docs/FAQ.html',
+    )
   })
 
   it('offers severity filters', () => {

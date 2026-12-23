@@ -3,6 +3,7 @@ import DonateDialog from './components/DonateDialog'
 import ElementDetailCard from './components/ElementDetailCard'
 import Footer from './components/Footer'
 import PeriodicTable from './components/PeriodicTable'
+import ResearchNotice from './components/ResearchNotice'
 import Workbench from './components/Workbench'
 import type { Element } from './data/element'
 import { elementsBySymbol } from './data/elements'
@@ -63,6 +64,8 @@ export default function App() {
           </span>
         </div>
       </header>
+
+      <ResearchNotice />
 
       <main id="main-content" className="flex flex-1 flex-col gap-3 p-3 xl:flex-row xl:items-start">
         <section

@@ -13,6 +13,7 @@
 
 import type { RunManifest } from './manifest'
 import { hashManifest, manifestFromJson, stableStringify } from './manifest'
+import { FULL_DISCLAIMER, HAZARD_DISCLAIMER, ACCURACY_DISCLAIMER, SYNTHESIS_DISCLAIMER } from './disclaimers'
 import type { EngineEvaluation } from './evaluate'
 import type { Metric } from './types'
 
@@ -25,6 +26,8 @@ export interface RunExport {
   exportedAt: string
   runId: string
   manifest: RunManifest
+  /** Safety / accuracy caveats that must travel with the data. */
+  disclaimer: string
   evaluation: EngineEvaluation
 }
 
@@ -35,6 +38,7 @@ export function buildRunExport(evaluation: EngineEvaluation): RunExport {
     exportedAt: new Date().toISOString(),
     runId: evaluation.runId,
     manifest: evaluation.manifest,
+    disclaimer: FULL_DISCLAIMER,
     evaluation,
   }
 }
@@ -56,6 +60,7 @@ export function importFromJson(json: string): RunExport | null {
       exportedAt: value.exportedAt ?? '',
       runId: hashManifest(manifest),
       manifest,
+      disclaimer: typeof value.disclaimer === 'string' ? value.disclaimer : FULL_DISCLAIMER,
       evaluation: value.evaluation,
     }
   } catch {
@@ -105,6 +110,9 @@ export function exportToCsv(evaluation: EngineEvaluation): string {
     ['conditions.durationS', 'Duration', String(evaluation.conditions.durationS), 's', 'derived', 'experiment conditions'],
     ['conditions.catalyst', 'Catalyst', evaluation.conditions.catalyst ?? 'none', '', 'derived', 'experiment conditions'],
     ['conditions.environment', 'Environment', evaluation.conditions.environment, '', 'derived', 'experiment conditions'],
+    ['disclaimer.synthesis', 'Synthesis disclaimer', SYNTHESIS_DISCLAIMER, '', 'derived', 'EF-54'],
+    ['disclaimer.accuracy', 'Accuracy disclaimer', ACCURACY_DISCLAIMER, '', 'derived', 'EF-54'],
+    ['disclaimer.hazard', 'Hazard disclaimer', HAZARD_DISCLAIMER, '', 'derived', 'EF-54'],
   ]
 
   for (const { path, label, metric } of flattenMetrics(evaluation)) {
@@ -142,6 +150,42 @@ export function canvasToPngDataUrl(canvas: HTMLCanvasElement | null): string | n
     return canvas.toDataURL('image/png')
   } catch {
     return null
+  }
+}
+
+/**
+ * Draw the disclaimer strip under a captured PNG so the exported image carries
+ * the caveat too. Falls back to the original image when compositing is not
+ * possible (e.g. no 2D canvas in this environment).
+ */
+export async function annotatePng(dataUrl: string, text: string): Promise<string> {
+  if (typeof document === 'undefined' || typeof Image === 'undefined') return dataUrl
+  try {
+    // Without a 2D context (e.g. jsdom) there is nothing to composite onto.
+    if (!document.createElement('canvas').getContext('2d')) return dataUrl
+
+    const image = new Image()
+    image.src = dataUrl
+    await new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve()
+      image.onerror = () => reject(new Error('image load failed'))
+    })
+
+    const canvas = document.createElement('canvas')
+    canvas.width = image.naturalWidth
+    canvas.height = image.naturalHeight + 48
+    const context = canvas.getContext('2d')
+    if (!context) return dataUrl
+
+    context.fillStyle = '#ffffff'
+    context.fillRect(0, 0, canvas.width, canvas.height)
+    context.drawImage(image, 0, 0)
+    context.fillStyle = '#0f172a'
+    context.font = '14px sans-serif'
+    context.fillText(text.slice(0, 170), 12, image.naturalHeight + 28)
+    return canvas.toDataURL('image/png')
+  } catch {
+    return dataUrl
   }
 }
 

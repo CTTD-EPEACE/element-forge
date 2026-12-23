@@ -9,13 +9,12 @@
  * so the report matches the app exactly.
  */
 
-import { HAZARD_DISCLAIMER } from './hazards'
+import { ACCURACY_DISCLAIMER, HAZARD_DISCLAIMER, SYNTHESIS_DISCLAIMER } from './disclaimers'
 import type { EngineEvaluation } from './evaluate'
 import type { RunManifest } from './manifest'
 import type { EngineWarning, Explanation, Metric } from './types'
 
-export const ACCURACY_DISCLAIMER =
-  'Element Forge is a research and education tool built on heuristic estimates, not a simulation. It does not provide synthesis instructions, and hazard flags are informational only.'
+export { ACCURACY_DISCLAIMER }
 
 export interface ReportInput {
   /** Evaluations to report (already ranked or in the order to present). */
@@ -207,7 +206,16 @@ export function buildMarkdownReport({
     lines.push('## Scene', '', `![Scene snapshot](${sceneImage})`, '')
   }
 
-  lines.push('## Disclaimer', '', HAZARD_DISCLAIMER, '', ACCURACY_DISCLAIMER, '')
+  lines.push(
+    '## Disclaimer',
+    '',
+    SYNTHESIS_DISCLAIMER,
+    '',
+    ACCURACY_DISCLAIMER,
+    '',
+    HAZARD_DISCLAIMER,
+    '',
+  )
 
   return lines.join('\n')
 }

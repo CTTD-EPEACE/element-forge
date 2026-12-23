@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { evaluateMix } from './evaluate'
 import {
+  annotatePng,
   canvasToPngDataUrl,
   csvEscape,
   decodePermalink,
@@ -37,6 +38,17 @@ describe('JSON export', () => {
   it('rejects malformed JSON', () => {
     expect(importFromJson('nope')).toBeNull()
     expect(importFromJson('{"kind":"other"}')).toBeNull()
+  })
+
+  it('carries the disclaimer with the data', () => {
+    const imported = importFromJson(exportToJson(evaluation))!
+    expect(imported.disclaimer).toContain('does not provide synthesis instructions')
+    expect(imported.disclaimer).toContain('not a safety assessment')
+
+    const csv = exportToCsv(evaluation)
+    expect(csv).toContain('disclaimer.synthesis')
+    expect(csv).toContain('does not provide synthesis instructions')
+    expect(csv).toContain('disclaimer.hazard')
   })
 })
 
@@ -85,5 +97,10 @@ describe('permalink', () => {
 describe('PNG capture', () => {
   it('returns null without a canvas', () => {
     expect(canvasToPngDataUrl(null)).toBeNull()
+  })
+
+  it('falls back to the original image when it cannot annotate', async () => {
+    const input = 'data:image/png;base64,AAAA'
+    expect(await annotatePng(input, 'caveat')).toBe(input)
   })
 })

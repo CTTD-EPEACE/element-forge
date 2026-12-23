@@ -41,4 +41,13 @@ describe('Footer', () => {
     expect(row.className).toContain('justify-between')
     expect(powered.className).toContain('sm:text-right')
   })
+
+  it('keeps a permanent short disclaimer linking the limitations', () => {
+    render(<Footer />)
+    expect(screen.getByText(/Heuristic estimates, not laboratory results/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Read the limitations' })).toHaveAttribute(
+      'href',
+      '/docs/FAQ.html',
+    )
+  })
 })

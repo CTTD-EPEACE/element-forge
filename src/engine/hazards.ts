@@ -22,11 +22,9 @@ import type {
   HazardReport,
   HazardSeverity,
 } from './types'
+import { HAZARD_DISCLAIMER } from './disclaimers'
 
-export const HAZARD_DISCLAIMER =
-  'Hazard flags are informational only and are not safety advice. ' +
-  'Consult a qualified professional and the substance safety data sheet (SDS) ' +
-  'before handling, storing or disposing of any material.'
+export { HAZARD_DISCLAIMER }
 
 /** Documented severity for each dataset hazard marker. */
 export const DATASET_HAZARD_SEVERITY: Record<Hazard, HazardSeverity> = {

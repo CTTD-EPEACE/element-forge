@@ -37,6 +37,13 @@ export default function Footer() {
         </ul>
       </nav>
 
+      <p className="mt-2 text-center text-[11px] text-slate-500">
+        Heuristic estimates, not laboratory results - not synthesis instructions.{' '}
+        <a href="/docs/FAQ.html" className="text-sky-700 hover:underline">
+          Read the limitations
+        </a>
+      </p>
+
       <div className="mt-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[11px] text-slate-500">
           © {year} CTTD EPEACE PRIVATE LIMITED. All rights reserved.
