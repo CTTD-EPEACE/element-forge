@@ -1,0 +1,24 @@
+{
+  "title": "Element Forge",
+  "description": "A non-commercial, browser-based research tool for exploring elemental combinations with heuristic chemistry metrics and interactive 3D scenes. Heuristic estimates, not a simulation; not synthesis instructions.",
+  "upload_type": "software",
+  "license": "other-nc",
+  "creators": [
+    {
+      "name": "CTTD EPEACE PRIVATE LIMITED"
+    }
+  ],
+  "keywords": [
+    "chemistry",
+    "periodic table",
+    "visualization",
+    "research tool"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/CTTD-EPEACE/element-forge",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

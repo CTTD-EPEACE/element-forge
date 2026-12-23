@@ -1,5 +1,7 @@
 # Element Forge
 
+[![DOI](https://img.shields.io/badge/DOI-pending-lightgrey)](#citation)
+
 > Forge elements into combinations and explore the outputs in 3D.
 
 Element Forge is a **non-commercial, browser-based research tool** for exploring
@@ -8,8 +10,9 @@ workbench, generate every combination you can think of (the engine has no hard
 cap on elements per mix or bond count), and inspect heuristic output metrics -
 energy, heat, phase, material class, bonding, hazards - as interactive 3D scenes.
 
-> **Status: pre-alpha scaffold.** The stack and repo are set up; the engines and
-> UI described below are tracked in [ROADMAP.md](ROADMAP.md).
+> **Status: v1.0.0 research preview.** Live at
+> [eforge.cegcorp.org](https://eforge.cegcorp.org/). Remaining milestones are
+> tracked in [ROADMAP.md](ROADMAP.md).
 
 ## Why
 
@@ -69,7 +72,26 @@ nothing.
 - [docs/METHODOLOGY.md](docs/METHODOLOGY.md) - how metrics are estimated, and limits
 - [docs/CHEMISTRY_MODEL.md](docs/CHEMISTRY_MODEL.md) - the chemistry rules the engine reasons with
 - [docs/DATA_MODEL.md](docs/DATA_MODEL.md) - element fields, units and provenance
+- [docs/RELEASING.md](docs/RELEASING.md) - release and Zenodo DOI checklist
 - [CONTRIBUTING.md](CONTRIBUTING.md) - development workflow
+
+## Citation
+
+If you use Element Forge in research, cite the archived release (the DOI is added
+after the first Zenodo deposit):
+
+```bibtex
+@software{element_forge,
+  title  = {Element Forge},
+  author = {{CTTD EPEACE PRIVATE LIMITED}},
+  year   = {2026},
+  note   = {Non-commercial research tool},
+  url    = {https://github.com/CTTD-EPEACE/element-forge}
+}
+```
+
+Machine-readable metadata lives in [`CITATION.cff`](CITATION.cff); the release
+steps are in [docs/RELEASING.md](docs/RELEASING.md).
 
 ## License
 
