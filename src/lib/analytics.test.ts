@@ -16,6 +16,7 @@ describe('analyticsConfig', () => {
   afterEach(() => vi.unstubAllEnvs())
 
   it('is disabled without a token', () => {
+    vi.stubEnv('VITE_MIXPANEL_TOKEN', '')
     expect(analyticsConfig()).toEqual({ enabled: false, token: '', host: DEFAULT_MIXPANEL_HOST })
   })
 
