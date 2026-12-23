@@ -439,6 +439,50 @@ export interface HazardReport {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Circumstance triggers                                                      */
+/* -------------------------------------------------------------------------- */
+
+export const TRIGGER_KINDS = [
+  'water',
+  'moisture',
+  'air',
+  'acid',
+  'base',
+  'heat',
+  'light',
+  'pressure',
+  'catalyst',
+  'inert-atmosphere',
+  'electric-current',
+] as const
+export type TriggerKind = (typeof TRIGGER_KINDS)[number]
+
+export const KINETICS = ['spontaneous', 'needs-activation', 'inert'] as const
+export type Kinetics = (typeof KINETICS)[number]
+
+/** One circumstance under which the combination reacts. Information only. */
+export interface TriggerHint {
+  id: string
+  kind: TriggerKind
+  severity: HazardSeverity
+  kinetics: Kinetics
+  confidence: Confidence
+  /** Rule that produced the trigger. */
+  source: string
+  explanation: string
+  /** Flammable / explosive range hint, when relevant. */
+  range?: string
+}
+
+export interface TriggerReport {
+  triggers: TriggerHint[]
+  /** True when nothing in the combination is triggered (e.g. a noble gas). */
+  inert: boolean
+  /** Permanent information-only disclaimer, shared with the hazard flags. */
+  disclaimer: string
+}
+
+/* -------------------------------------------------------------------------- */
 /* Confidence and provenance                                                  */
 /* -------------------------------------------------------------------------- */
 
@@ -553,6 +597,8 @@ export interface CombinationResult {
   warnings: EngineWarning[]
   /** Informational hazard flags with severity and a permanent disclaimer (EF-23). */
   hazards: HazardReport
+  /** Circumstance triggers (water, air, heat, ...) with severity and kinetics (EF-65). */
+  triggers: TriggerReport
   /** Aggregate confidence, nearest known analog and provenance (EF-24). */
   confidence: ConfidenceReport
 }

@@ -18,6 +18,7 @@ import { analyzeReactivity, type ReactivityResult } from './reactivity'
 import { assessReality, type RealityResult } from './reality'
 import { analyzeStructure, type StructuralResult } from './structure'
 import { computeThermodynamics, type ThermodynamicResult } from './thermodynamics'
+import { findTriggers, type TriggerResult } from './triggers'
 import type { ConfidenceReport, EngineOptions, EngineWarning, HazardReport } from './types'
 
 export interface EngineEvaluation {
@@ -34,6 +35,8 @@ export interface EngineEvaluation {
   plausibility: PlausibilityResult
   /** Informational hazard flags with severity and the permanent disclaimer (EF-23). */
   hazards: HazardReport
+  /** Circumstance triggers (water, air, heat, ...) (EF-65). */
+  triggers: TriggerResult
   /** Aggregate confidence, nearest known analog and provenance (EF-24). */
   confidence: ConfidenceReport
   /** Reality-check verdict, resources and required conditions (EF-64). */
@@ -52,6 +55,7 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
   const thermodynamics = computeThermodynamics({ mix, oxidation, bonding })
   const plausibility = scorePlausibility({ mix, oxidation, bonding })
   const hazards = collectHazards({ mix, material, reactivity })
+  const triggers = findTriggers({ mix, reactivity, hazards, material })
   const confidence = buildConfidenceReport({
     mix,
     oxidation,
@@ -86,6 +90,7 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
     thermodynamics,
     plausibility,
     hazards,
+    triggers,
     confidence,
     reality,
     warnings: [
@@ -96,6 +101,7 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
       ...material.warnings,
       ...electronic.warnings,
       ...reactivity.warnings,
+      ...triggers.warnings,
       ...reality.warnings,
     ],
   }
