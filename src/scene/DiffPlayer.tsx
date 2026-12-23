@@ -2,6 +2,7 @@ import { Canvas } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { diffEvaluations } from '../engine/diff'
 import type { EngineEvaluation } from '../engine/evaluate'
+import { explainDiff, groupExplanations } from '../engine/explain'
 import { buildDiffNarrative, directionColor, directionGlyph, directionLabel } from './diffNarrative'
 import DiffScene from './DiffScene'
 import { buildSceneGraph } from './graph'
@@ -18,6 +19,10 @@ interface DiffPlayerProps {
 export default function DiffPlayer({ before, after, className = '' }: DiffPlayerProps) {
   const diff = useMemo(() => diffEvaluations(before, after), [before, after])
   const narrative = useMemo(() => buildDiffNarrative(diff), [diff])
+  const explanationGroups = useMemo(
+    () => groupExplanations(explainDiff(diff)),
+    [diff],
+  )
   const beforeGraph = useMemo(() => forceLayout(buildSceneGraph(before), { seed: 1 }), [before])
   const afterGraph = useMemo(() => forceLayout(buildSceneGraph(after), { seed: 1 }), [after])
   const webgl = useMemo(() => supportsWebGL(), [])
@@ -175,6 +180,28 @@ export default function DiffPlayer({ before, after, className = '' }: DiffPlayer
             </li>
           ))}
         </ol>
+      )}
+
+      {explanationGroups.length > 0 && (
+        <details className="mt-1 text-[10px] text-slate-400">
+          <summary className="cursor-pointer text-slate-500 hover:text-slate-300">
+            Rule explanations
+          </summary>
+          <div className="mt-1 space-y-1">
+            {explanationGroups.map((group) => (
+              <div key={group.category}>
+                <h4 className="uppercase tracking-widest text-slate-600">{group.category}</h4>
+                <ul className="list-disc pl-4">
+                  {group.explanations.map((explanation) => (
+                    <li key={explanation.id} className={explanation.hedged ? 'text-amber-200/80' : ''}>
+                      {explanation.text}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </details>
       )}
     </div>
   )

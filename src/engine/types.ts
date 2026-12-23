@@ -611,6 +611,42 @@ export interface ElectronShiftResult {
   exoticElements: string[]
 }
 
+/* -------------------------------------------------------------------------- */
+/* Explanations                                                               */
+/* -------------------------------------------------------------------------- */
+
+export const EXPLANATION_CATEGORIES = [
+  'bonding',
+  'oxidation',
+  'thermodynamics',
+  'structure',
+  'material',
+  'reactivity',
+  'safety',
+  'reality',
+  'confidence',
+  'general',
+] as const
+export type ExplanationCategory = (typeof EXPLANATION_CATEGORIES)[number]
+
+/** One plain-language explanation of a rule, warning or change. */
+export interface Explanation {
+  id: string
+  category: ExplanationCategory
+  /** Human-readable sentence(s). Never empty. */
+  text: string
+  confidence: Confidence
+  /** Rule / warning code / diff path that produced it. */
+  source: string
+  /** True when the language is deliberately hedged. */
+  hedged: boolean
+}
+
+export interface ExplanationGroup {
+  category: ExplanationCategory
+  explanations: Explanation[]
+}
+
 export interface ElementSummary {
   symbol: string
   name: string
@@ -671,6 +707,8 @@ export interface CombinationResult {
   triggers: TriggerReport
   /** Aggregate confidence, nearest known analog and provenance (EF-24). */
   confidence: ConfidenceReport
+  /** Rule, warning and metric explanations (EF-42). */
+  explanations: Explanation[]
 }
 
 /** Options accepted by the engine entry point. */

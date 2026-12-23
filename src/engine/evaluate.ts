@@ -11,6 +11,7 @@ import { buildConfidenceReport } from './confidence'
 import { resolveConditions, type ExperimentConditions } from './conditions'
 import { classifyElectronic, type ElectronicResult } from './electronic'
 import { analyzeElectronShifts, type ElectronShiftAnalysis } from './electronShift'
+import { buildExplanations } from './explain'
 import { collectHazards } from './hazards'
 import { createManifest, hashManifest, type RunManifest } from './manifest'
 import { classifyMaterial, type MaterialResult } from './material'
@@ -27,6 +28,7 @@ import type {
   ConfidenceReport,
   EngineOptions,
   EngineWarning,
+  Explanation,
   HazardReport,
   VerdictReconciliation,
 } from './types'
@@ -59,6 +61,8 @@ export interface EngineEvaluation {
   reality: RealityResult
   /** Chemistry verdict reconciled with reality (EF-67). */
   verdict: VerdictReconciliation
+  /** Rule, warning and metric explanations (EF-42). */
+  explanations: Explanation[]
   /** All warnings from every stage, in stage order. */
   warnings: EngineWarning[]
 }
@@ -110,6 +114,50 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
   const verdict = buildVerdict({ plausibility, thermodynamics, reality, material })
 
   const manifest = createManifest(mix, conditions, options)
+  const warnings: EngineWarning[] = [
+    ...oxidation.warnings,
+    ...bonding.warnings,
+    ...electronShifts.warnings,
+    ...thermodynamics.warnings,
+    ...plausibility.warnings,
+    ...material.warnings,
+    ...electronic.warnings,
+    ...reactivity.warnings,
+    ...triggers.warnings,
+    ...reality.warnings,
+  ]
+  const explanations = buildExplanations({
+    warnings,
+    materialRules: material.rules,
+    metrics: [
+      {
+        id: 'gibbs',
+        label: 'Gibbs energy',
+        metric: thermodynamics.metrics.gibbsKjMol,
+        category: 'thermodynamics',
+      },
+      { id: 'density', label: 'Density', metric: material.densityGcm3, category: 'material' },
+      { id: 'band-gap', label: 'Band gap', metric: electronic.bandGapEv, category: 'material' },
+      {
+        id: 'reactivity',
+        label: 'Reactivity index',
+        metric: reactivity.reactivityIndex,
+        category: 'reactivity',
+      },
+      {
+        id: 'resource-availability',
+        label: 'Resource availability',
+        metric: reality.resourceAvailability,
+        category: 'reality',
+      },
+      {
+        id: 'plausibility',
+        label: 'Plausibility',
+        metric: plausibility.plausibility,
+        category: 'confidence',
+      },
+    ],
+  })
 
   return {
     mix: normalizeMix(mix),
@@ -131,17 +179,7 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
     confidence,
     reality,
     verdict,
-    warnings: [
-      ...oxidation.warnings,
-      ...bonding.warnings,
-      ...electronShifts.warnings,
-      ...thermodynamics.warnings,
-      ...plausibility.warnings,
-      ...material.warnings,
-      ...electronic.warnings,
-      ...reactivity.warnings,
-      ...triggers.warnings,
-      ...reality.warnings,
-    ],
+    explanations,
+    warnings,
   }
 }
