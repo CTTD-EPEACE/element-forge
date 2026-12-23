@@ -11,8 +11,9 @@ cap on elements per mix or bond count), and inspect heuristic output metrics -
 energy, heat, phase, material class, bonding, hazards - as interactive 3D scenes.
 
 > **Status: v1.0.0 research preview.** Live at
-> [eforge.cegcorp.org](https://eforge.cegcorp.org/). Remaining milestones are
-> tracked in [ROADMAP.md](ROADMAP.md).
+> [eforge.cegcorp.org](https://eforge.cegcorp.org/) ·
+> [GitHub Pages demo](https://cttd-epeace.github.io/element-forge/). Remaining
+> milestones are tracked in [ROADMAP.md](ROADMAP.md).
 
 ## Why
 
