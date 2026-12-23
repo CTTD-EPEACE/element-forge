@@ -8,6 +8,7 @@ import Workbench from './components/Workbench'
 import type { Element } from './data/element'
 import { elementsBySymbol } from './data/elements'
 import { track } from './lib/analytics'
+import { docsUrl } from './lib/urls'
 import ScenePreview from './scene/ScenePreview'
 import { useWorkbench } from './store/workbench'
 
@@ -44,7 +45,7 @@ export default function App() {
         </div>
         <div className="flex items-center gap-2">
           <a
-            href="/docs/"
+            href={docsUrl()}
             className="rounded-full border border-sky-300 bg-sky-50 px-3 py-1 text-xs font-medium text-sky-700 transition hover:border-sky-400 hover:bg-sky-100"
           >
             Docs
