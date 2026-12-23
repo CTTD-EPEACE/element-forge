@@ -3,11 +3,21 @@ import { describe, expect, it } from 'vitest'
 import Footer, { FOOTER_LINKS } from './Footer'
 
 describe('Footer', () => {
-  it('lists the organisation applications', () => {
+  it('centres the application links', () => {
     render(<Footer />)
     const nav = screen.getByRole('navigation', { name: 'Our applications' })
     const links = within(nav).getAllByRole('link')
     expect(links).toHaveLength(FOOTER_LINKS.length)
+
+    expect(nav.querySelector('ul')?.className).toContain('justify-center')
+    expect(within(nav).getByRole('link', { name: 'Games' })).toHaveAttribute(
+      'href',
+      'https://games.cttdepeace.com',
+    )
+    expect(within(nav).getByRole('link', { name: 'Jobs' })).toHaveAttribute(
+      'href',
+      'https://apply.epeace.in',
+    )
     expect(within(nav).getByRole('link', { name: 'ScamShield-AI' })).toHaveAttribute(
       'href',
       'https://scamshield.epeace.in/app',
@@ -15,15 +25,17 @@ describe('Footer', () => {
     for (const link of links) expect(link).toHaveAttribute('target', '_blank')
   })
 
-  it('shows the copyright and the powering company', () => {
+  it('puts the copyright left and the powered-by right on the same row', () => {
     render(<Footer />)
     const year = new Date().getFullYear()
-    expect(
-      screen.getByText(
-        new RegExp(`© ${year} CTTD EPEACE PRIVATE LIMITED\\. All rights reserved\\.`),
-      ),
-    ).toBeInTheDocument()
-    expect(screen.getByText(/Powered by/)).toBeInTheDocument()
-    expect(screen.getAllByText('CTTD EPEACE PRIVATE LIMITED').length).toBeGreaterThan(0)
+    const copyright = screen.getByText(
+      new RegExp(`© ${year} CTTD EPEACE PRIVATE LIMITED\\. All rights reserved\\.`),
+    )
+    const powered = screen.getByText(/Powered by/)
+
+    expect(powered.parentElement).toBe(copyright.parentElement)
+    const row = copyright.parentElement!
+    expect(row.className).toContain('justify-between')
+    expect(powered.className).toContain('sm:text-right')
   })
 })
