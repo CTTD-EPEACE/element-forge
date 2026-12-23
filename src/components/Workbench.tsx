@@ -10,6 +10,7 @@ import CompareTray from '../scene/CompareTray'
 import FactorDashboard from '../scene/FactorDashboard'
 import FormationPlayer from '../scene/FormationPlayer'
 import LatticePreview from '../scene/LatticePreview'
+import MatterStatePanel from '../scene/MatterStatePanel'
 import ReactionProgress from '../scene/ReactionProgress'
 import StructurePreview from '../scene/StructurePreview'
 import DiffPlayer from '../scene/DiffPlayer'
@@ -34,6 +35,7 @@ export default function Workbench() {
     | 'compare'
     | 'export'
     | 'history'
+    | 'states'
   >('structure')
   const [baselineEntries, setBaselineEntries] = useState<WorkbenchEntry[] | null>(null)
   const [conditions, setConditions] = useState<ExperimentConditions>({ ...DEFAULT_CONDITIONS })
@@ -208,6 +210,7 @@ export default function Workbench() {
                 ['compare', 'Compare'],
                 ['export', 'Export'],
                 ['history', 'History'],
+                ['states', 'States'],
               ] as const
             ).map(([mode, label]) => (
               <button
@@ -307,6 +310,13 @@ export default function Workbench() {
                 setEntries(manifest.inputs.entries)
                 setConditions(manifest.conditions)
               }}
+            />
+          ) : previewMode === 'states' ? (
+            <MatterStatePanel
+              evaluation={evaluation}
+              onApplyConditions={(patch) =>
+                setConditions((current) => ({ ...current, ...patch }))
+              }
             />
           ) : (
             <StructurePreview

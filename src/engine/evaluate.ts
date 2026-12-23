@@ -15,6 +15,7 @@ import { buildExplanations } from './explain'
 import { collectHazards } from './hazards'
 import { createManifest, hashManifest, type RunManifest } from './manifest'
 import { classifyMaterial, type MaterialResult } from './material'
+import { stateBondingOverview } from './matterState'
 import { formatMix, normalizeMix, type ElementMix } from './mix'
 import { assignOxidationStates, type OxidationResult } from './oxidation'
 import { scorePlausibility, type PlausibilityResult } from './plausibility'
@@ -30,6 +31,7 @@ import type {
   EngineWarning,
   Explanation,
   HazardReport,
+  StateBondingOverview,
   VerdictReconciliation,
 } from './types'
 
@@ -47,6 +49,8 @@ export interface EngineEvaluation {
   electronShifts: ElectronShiftAnalysis
   structure: StructuralResult
   material: MaterialResult
+  /** Bonding in each state of matter (solid / liquid / gas / plasma). */
+  stateBonding: StateBondingOverview
   electronic: ElectronicResult
   reactivity: ReactivityResult
   thermodynamics: ThermodynamicResult
@@ -80,6 +84,7 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
     conditions: { temperatureK: conditions.temperatureK, pressureKPa: conditions.pressureKPa },
   })
   const electronic = classifyElectronic({ mix, bonding, material })
+  const stateBonding = stateBondingOverview({ material, bonding })
   const reactivity = analyzeReactivity({ mix, oxidation, bonding, material })
   const thermodynamics = computeThermodynamics({
     mix,
@@ -170,6 +175,7 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
     electronShifts,
     structure,
     material,
+    stateBonding,
     electronic,
     reactivity,
     thermodynamics,

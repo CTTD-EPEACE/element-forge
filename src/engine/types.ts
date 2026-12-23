@@ -333,6 +333,42 @@ export interface MaterialClassification {
 }
 
 /* -------------------------------------------------------------------------- */
+/* States of matter                                                           */
+/* -------------------------------------------------------------------------- */
+
+export const MATTER_STATES = ['solid', 'liquid', 'gas', 'plasma'] as const
+export type MatterState = (typeof MATTER_STATES)[number]
+
+export const BONDING_FORMS = [
+  'lattice',
+  'metallic',
+  'ionic-mobile',
+  'molecular',
+  'atomic',
+  'ionized',
+  'unknown',
+] as const
+export type BondingForm = (typeof BONDING_FORMS)[number]
+
+/** How the bonding looks in one state of matter. */
+export interface StateBonding {
+  state: MatterState
+  form: BondingForm
+  label: string
+  /** 0..1 - fraction of chemical bonds retained in this state. */
+  bondRetention: number
+  carriers: 'none' | 'ions' | 'electrons' | 'both' | 'molecules'
+  explanation: string
+  confidence: Confidence
+}
+
+export interface StateBondingOverview {
+  /** State implied by the current conditions. */
+  current: MatterState
+  states: StateBonding[]
+}
+
+/* -------------------------------------------------------------------------- */
 /* Electronic, magnetic and optical properties                                */
 /* -------------------------------------------------------------------------- */
 
@@ -683,6 +719,8 @@ export interface CombinationResult {
   bondType: CategoricalMetric<BondType>
   /** Material class, phase and physical estimates (EF-20). */
   material: MaterialClassification
+  /** Bonding in each state of matter (solid / liquid / gas / plasma). */
+  stateBonding: StateBondingOverview
   /** Electronic, magnetic and optical estimates (EF-21). */
   electronic: ElectronicProperties
   /** Chemical behaviour estimates (EF-22). */
@@ -720,5 +758,5 @@ export interface EngineOptions {
   /** Cap on generated candidate structures; undefined = unbounded. */
   candidateLimit?: number
   /** Experimental conditions - temperature, pressure, catalyst, ... (EF-39). */
-  conditions?: ExperimentConditions
+  conditions?: Partial<ExperimentConditions>
 }
