@@ -11,6 +11,7 @@ import { createServer } from 'node:http'
 import { createScamShieldProxy } from '../src/lib/scamshield.ts'
 
 const port = Number(process.env.PORT ?? 8788)
+const host = process.env.HOST ?? '127.0.0.1'
 const apiKey = process.env.SCAMSHIELD_API_KEY ?? ''
 const apiUrl = process.env.SCAMSHIELD_API_URL ?? 'https://scamshield.epeace.in'
 const maxTextLength = Number(process.env.SCAMSHIELD_MAX_TEXT ?? 4000)
@@ -52,6 +53,6 @@ const server = createServer(async (request, response) => {
   response.end(JSON.stringify(result.body))
 })
 
-server.listen(port, '127.0.0.1', () => {
-  console.log(`ScamShield proxy listening on http://127.0.0.1:${port} -> ${apiUrl}`)
+server.listen(port, host, () => {
+  console.log(`ScamShield proxy listening on http://${host}:${port} -> ${apiUrl}`)
 })
