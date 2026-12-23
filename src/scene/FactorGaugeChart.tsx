@@ -42,7 +42,7 @@ export default function FactorGaugeChart({
       {limiting && (
         <p
           role="status"
-          className="mt-1 rounded border border-rose-500/40 bg-rose-500/10 px-2 py-1 text-[10px] text-rose-200"
+          className="mt-1 rounded border border-rose-500/40 bg-rose-500/10 px-2 py-1 text-[11px] text-rose-200"
         >
           Falls here: <strong>{limiting.label}</strong> - {limiting.detail} (weighted shortfall{' '}
           {(limiting.weight * (1 - limiting.value)).toFixed(2)})
@@ -51,7 +51,7 @@ export default function FactorGaugeChart({
 
       <StackedBar gauges={gauges} />
 
-      <details className="mt-1 text-[10px] text-slate-400">
+      <details className="mt-1 text-[11px] text-slate-400">
         <summary>Text alternative</summary>
         <table className="mt-1 w-full text-left">
           <thead>
@@ -132,7 +132,7 @@ function RadialGauge({ gauge }: { gauge: FactorGauge }) {
           {percent}
         </text>
       </svg>
-      <figcaption className="text-center text-[10px] text-slate-400">
+      <figcaption className="text-center text-[11px] text-slate-400">
         {gauge.label}
         {gauge.limiting && <span className="block text-rose-300">limiting</span>}
       </figcaption>
@@ -162,7 +162,7 @@ function StackedBar({ gauges }: { gauges: FactorGauge[] }) {
           />
         ))}
       </div>
-      <p className="mt-1 text-[10px] text-slate-500">
+      <p className="mt-1 text-[11px] text-slate-500">
         Weighted score {(score * 100).toFixed(0)}% ·{' '}
         {gauges.map((gauge) => `${gauge.label} ${gauge.weight}`).join(', ')}
       </p>

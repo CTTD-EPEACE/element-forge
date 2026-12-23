@@ -28,7 +28,7 @@ export default function CompareTray({ pins, onRemove, onMove }: CompareTrayProps
 
   if (pins.length === 0) {
     return (
-      <p className="text-[10px] text-slate-500">
+      <p className="text-[11px] text-slate-500">
         Pin 2-4 results from the workbench to compare them here.
       </p>
     )
@@ -43,7 +43,7 @@ export default function CompareTray({ pins, onRemove, onMove }: CompareTrayProps
         <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
           Compare ({pins.length}/{MAX_COMPARE})
         </h3>
-        <label className="flex items-center gap-1 text-[10px] text-slate-400">
+        <label className="flex items-center gap-1 text-[11px] text-slate-400">
           <input
             type="checkbox"
             checked={sharedCamera}
@@ -57,7 +57,7 @@ export default function CompareTray({ pins, onRemove, onMove }: CompareTrayProps
         {pins.map((pin, index) => (
           <li
             key={pin.runId}
-            className="flex items-center gap-1 rounded-full border border-slate-700 bg-slate-800/60 py-0.5 pl-2 pr-1 text-[10px] text-slate-200"
+            className="flex items-center gap-1 rounded-full border border-slate-700 bg-slate-800/60 py-0.5 pl-2 pr-1 text-[11px] text-slate-200"
           >
             <span className="font-semibold">{pin.formula}</span>
             <span className="text-slate-500">#{pin.runId}</span>
@@ -96,7 +96,7 @@ export default function CompareTray({ pins, onRemove, onMove }: CompareTrayProps
           <div
             role="img"
             aria-label="Compare summary"
-            className="flex h-full flex-col justify-center gap-1 p-3 text-[10px] text-slate-400"
+            className="flex h-full flex-col justify-center gap-1 p-3 text-[11px] text-slate-400"
           >
             <p>WebGL unavailable - text summary</p>
             {pins.map((pin) => (
@@ -135,7 +135,7 @@ export default function CompareTray({ pins, onRemove, onMove }: CompareTrayProps
         )}
       </div>
 
-      <table className="mt-1 w-full border-collapse text-[10px]">
+      <table className="mt-1 w-full border-collapse text-[11px]">
         <caption className="sr-only">Metric comparison with per-pin deltas</caption>
         <thead>
           <tr>
@@ -168,10 +168,10 @@ export default function CompareTray({ pins, onRemove, onMove }: CompareTrayProps
                   }`}
                 >
                   {value ?? 'unknown'}
-                  {row.bestIndex === index && <span className="ml-1 text-[9px]">best</span>}
-                  {row.worstIndex === index && <span className="ml-1 text-[9px]">worst</span>}
+                  {row.bestIndex === index && <span className="ml-1 text-[11px]">best</span>}
+                  {row.worstIndex === index && <span className="ml-1 text-[11px]">worst</span>}
                   {row.deltas[index] !== null && row.deltas[index] !== 0 && (
-                    <span className="block text-[9px] text-slate-500">
+                    <span className="block text-[11px] text-slate-500">
                       Δ {row.deltas[index]! > 0 ? '+' : ''}
                       {row.deltas[index]}
                     </span>

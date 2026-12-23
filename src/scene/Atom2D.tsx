@@ -57,7 +57,7 @@ export default function Atom2D({
           {element.symbol}
         </text>
       </svg>
-      <p className="text-[10px] leading-snug text-slate-500">
+      <p className="text-[11px] leading-snug text-slate-500">
         2D shell preview - WebGL is disabled in this browser, so the 3D atom
         cannot render.
       </p>
@@ -65,7 +65,7 @@ export default function Atom2D({
         <button
           type="button"
           onClick={onRetry}
-          className="rounded-md border border-slate-700 px-2 py-0.5 text-[10px] text-slate-400 transition hover:border-sky-500 hover:text-sky-300"
+          className="rounded-md border border-slate-700 px-2 py-0.5 text-[11px] text-slate-400 transition hover:border-sky-500 hover:text-sky-300"
         >
           Try 3D anyway
         </button>

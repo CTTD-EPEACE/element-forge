@@ -112,7 +112,7 @@ export default function ElementDetailCard({ element, onAdd }: ElementDetailCardP
       </dl>
 
       <div className="mt-3">
-        <div className="mb-1 text-[10px] uppercase tracking-wider text-slate-500">Hazards</div>
+        <div className="mb-1 text-[11px] uppercase tracking-wider text-slate-500">Hazards</div>
         {element.hazards.length === 0 ? (
           <span className="text-[11px] text-slate-500">none recorded</span>
         ) : (
@@ -120,14 +120,14 @@ export default function ElementDetailCard({ element, onAdd }: ElementDetailCardP
             {element.hazards.map((hazard) => (
               <span
                 key={hazard}
-                className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] text-amber-300"
+                className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-300"
               >
                 {hazard}
               </span>
             ))}
           </div>
         )}
-        <p className="mt-1 text-[10px] leading-snug text-slate-600">
+        <p className="mt-1 text-[11px] leading-snug text-slate-600">
           Informational only - not a safety assessment.
         </p>
       </div>

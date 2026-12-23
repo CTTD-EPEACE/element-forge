@@ -20,7 +20,7 @@ export default function FactorHeatmap({ data, title = 'Elements x outcome' }: Fa
       <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
         {title}
       </h3>
-      <table className="mt-1 w-full border-collapse text-[10px]">
+      <table className="mt-1 w-full border-collapse text-[11px]">
         <thead>
           <tr>
             <th scope="col" className="px-1 py-0.5 text-left text-slate-400">

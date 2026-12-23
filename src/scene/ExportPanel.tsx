@@ -75,7 +75,7 @@ export default function ExportPanel({ evaluation, onRestore }: ExportPanelProps)
         <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
           Export run
         </h3>
-        <span className="text-[10px] text-slate-500">
+        <span className="text-[11px] text-slate-500">
           run {evaluation.runId} · engine {evaluation.manifest.engineVersion} · dataset{' '}
           {evaluation.manifest.datasetVersion}
         </span>
@@ -85,28 +85,28 @@ export default function ExportPanel({ evaluation, onRestore }: ExportPanelProps)
         <button
           type="button"
           onClick={() => downloadText(`${base}.json`, exportToJson(evaluation), 'application/json')}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
         >
           Export JSON
         </button>
         <button
           type="button"
           onClick={() => downloadText(`${base}.csv`, exportToCsv(evaluation), 'text/csv')}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
         >
           Export CSV
         </button>
         <button
           type="button"
           onClick={exportPng}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
         >
           Capture PNG
         </button>
         <button
           type="button"
           onClick={() => void generatePermalink()}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
         >
           Generate permalink
         </button>
@@ -118,13 +118,13 @@ export default function ExportPanel({ evaluation, onRestore }: ExportPanelProps)
             aria-label="Permalink"
             readOnly
             value={permalink}
-            className="w-full rounded border border-slate-700 bg-slate-950/60 px-1.5 py-0.5 text-[10px] text-slate-300"
+            className="w-full rounded border border-slate-700 bg-slate-950/60 px-1.5 py-0.5 text-[11px] text-slate-300"
             onFocus={(event) => event.target.select()}
           />
           <button
             type="button"
             onClick={() => void copyPermalink()}
-            className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500"
+            className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
           >
             Copy
           </button>
@@ -137,19 +137,19 @@ export default function ExportPanel({ evaluation, onRestore }: ExportPanelProps)
           placeholder="#run=..."
           value={importText}
           onChange={(event) => setImportText(event.target.value)}
-          className="w-full rounded border border-slate-700 bg-slate-950/60 px-1.5 py-0.5 text-[10px] text-slate-300"
+          className="w-full rounded border border-slate-700 bg-slate-950/60 px-1.5 py-0.5 text-[11px] text-slate-300"
         />
         <button
           type="button"
           onClick={() => void restore()}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
         >
           Restore run
         </button>
       </div>
 
       {message && (
-        <p aria-live="polite" className="mt-1 text-[10px] text-slate-400">
+        <p aria-live="polite" className="mt-1 text-[11px] text-slate-400">
           {message}
         </p>
       )}

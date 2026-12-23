@@ -44,7 +44,7 @@ export default function ResultCarousel({
         <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
           Top results
         </h3>
-        <label className="flex items-center gap-1 text-[10px] text-slate-400">
+        <label className="flex items-center gap-1 text-[11px] text-slate-400">
           <input
             type="checkbox"
             checked={sharedCamera}
@@ -78,7 +78,7 @@ export default function ResultCarousel({
               aria-selected={selected}
               data-testid={`mini-scene-${index}`}
               onClick={() => setActiveIndex(index)}
-              className={`w-24 shrink-0 cursor-pointer rounded border p-1 text-[10px] ${
+              className={`w-24 shrink-0 cursor-pointer rounded border p-1 text-[11px] ${
                 selected
                   ? 'border-sky-500/60 bg-sky-500/10 text-sky-200'
                   : 'border-slate-800 text-slate-400 hover:border-slate-600'
@@ -108,7 +108,7 @@ export default function ResultCarousel({
             title={`#${active.rank} ${active.formula}`}
             className="mt-2"
           />
-          <ul aria-label="Why this result ranks here" className="mt-1 space-y-0.5 text-[10px] text-slate-500">
+          <ul aria-label="Why this result ranks here" className="mt-1 space-y-0.5 text-[11px] text-slate-500">
             {active.explanation.map((reason) => (
               <li key={reason}>{reason}</li>
             ))}
@@ -139,7 +139,7 @@ function MiniScene({ result, palette, sharedCamera, offset, webgl }: MiniScenePr
     return (
       <div
         aria-hidden
-        className="my-1 flex h-10 items-center justify-center rounded bg-slate-950/60 text-[9px] text-slate-600"
+        className="my-1 flex h-10 items-center justify-center rounded bg-slate-950/60 text-[11px] text-slate-600"
       >
         {graph.atoms.length} atoms
       </div>

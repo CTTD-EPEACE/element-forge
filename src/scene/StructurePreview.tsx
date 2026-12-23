@@ -14,6 +14,7 @@ import { forceLayout } from './layout'
 import MetricLabelList from './MetricLabelList'
 import MoleculeSvg from './MoleculeSvg'
 import type { PaletteId } from './palettes'
+import type { QualityLevel } from './quality'
 import SceneLegend from './SceneLegend'
 import StructureScene from './StructureScene'
 import { usePrefersReducedMotion } from './usePrefersReducedMotion'
@@ -40,6 +41,12 @@ export default function StructurePreview({
   const [palette, setPalette] = useState<PaletteId>('cpk')
   const [groups, setGroups] = useState<LabelGroup[]>([...LABEL_GROUPS])
   const [zoomLevel, setZoomLevel] = useState(1)
+  const [stats, setStats] = useState<{
+    fps: number
+    atoms: number
+    bonds: number
+    quality: QualityLevel
+  } | null>(null)
   const webgl = useMemo(() => supportsWebGL(), [])
   const reducedMotion = usePrefersReducedMotion()
   const laidOut = useMemo(() => forceLayout(graph, { seed: 1 }), [graph])
@@ -61,7 +68,7 @@ export default function StructurePreview({
         <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
           {title}
         </h3>
-        <span className="text-[10px] text-slate-500">
+        <span className="text-[11px] text-slate-500">
           {graph.atoms.length} atoms · {graph.bonds.length} bonds
         </span>
       </div>
@@ -75,6 +82,7 @@ export default function StructurePreview({
               labels={visibleLabels}
               warnings={warnings}
               onZoomChange={setZoomLevel}
+              onStats={setStats}
             />
           </Canvas>
         ) : (
@@ -96,7 +104,7 @@ export default function StructurePreview({
             type="button"
             aria-pressed={groups.includes(group)}
             onClick={() => toggleGroup(group)}
-            className={`rounded-full border px-2 py-0.5 text-[10px] transition ${
+            className={`rounded-full border px-2 py-0.5 text-[11px] transition ${
               groups.includes(group)
                 ? 'border-sky-500/50 bg-sky-500/10 text-sky-300'
                 : 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200'
@@ -108,6 +116,12 @@ export default function StructurePreview({
       </div>
 
       <MetricLabelList labels={visibleLabels} />
+
+      {import.meta.env.DEV && stats && (
+        <p className="mt-1 font-mono text-[11px] text-slate-500">
+          {stats.fps} fps · {stats.atoms} atoms · {stats.bonds} bonds · {stats.quality}
+        </p>
+      )}
     </div>
   )
 }

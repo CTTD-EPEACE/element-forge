@@ -26,6 +26,13 @@ export interface StructureSceneProps {
   warnings?: EngineWarning[]
   /** Reports camera zoom (1 = default) so the UI can declutter labels. */
   onZoomChange?: (zoomLevel: number) => void
+  /** Receives dev FPS / instance stats once per second (DOM monitor). */
+  onStats?: (stats: {
+    fps: number
+    atoms: number
+    bonds: number
+    quality: QualityLevel
+  }) => void
 }
 
 /** Throttled camera-distance watcher feeding the label declutter logic. */
@@ -52,6 +59,7 @@ export default function StructureScene({
   labels = [],
   warnings = [],
   onZoomChange,
+  onStats,
 }: StructureSceneProps) {
   const [qualityOverride, setQualityOverride] = useState<QualityLevel | null>(null)
   const ceiling = qualityForAtomCount(graph.atoms.length)
@@ -102,7 +110,14 @@ export default function StructureScene({
         atomCount={graph.atoms.length}
         onQualityChange={setQualityOverride}
       />
-      <StatsMonitor quality={quality} atoms={shown.atoms.length} bonds={shown.bonds.length} />
+      {onStats && (
+        <StatsMonitor
+          quality={quality}
+          atoms={shown.atoms.length}
+          bonds={shown.bonds.length}
+          onStats={onStats}
+        />
+      )}
 
       {controls && (
         <OrbitControls enablePan={false} autoRotate={autoRotate} autoRotateSpeed={0.6} />

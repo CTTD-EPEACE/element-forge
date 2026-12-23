@@ -115,7 +115,7 @@ export default function MoleculeSvg({
                       y={(from[1] + to[1]) / 2 - 6}
                       textAnchor="middle"
                       fill="#cbd5e1"
-                      fontSize={9}
+                      fontSize={11}
                     >
                       {bond.order}
                     </text>
@@ -147,7 +147,7 @@ export default function MoleculeSvg({
                     x={point[0]}
                     y={point[1] + 3}
                     textAnchor="middle"
-                    fontSize={10}
+                    fontSize={11}
                     fontWeight={600}
                     fill={contrastText(color)}
                   >
@@ -158,7 +158,7 @@ export default function MoleculeSvg({
                       x={point[0] + radius * 0.8}
                       y={point[1] - radius * 0.8}
                       textAnchor="start"
-                      fontSize={9}
+                      fontSize={11}
                       fill="#e2e8f0"
                     >
                       {formatOxidationState(atom.oxidationState)}
@@ -174,7 +174,7 @@ export default function MoleculeSvg({
       {downloadable && (
         <button
           type="button"
-          className="mt-1 self-end rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-400 hover:border-slate-500 hover:text-slate-200"
+          className="mt-1 self-end rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-400 hover:border-slate-500 hover:text-slate-200"
           onClick={() => {
             if (!svgRef.current) return
             const markup = new XMLSerializer().serializeToString(svgRef.current)

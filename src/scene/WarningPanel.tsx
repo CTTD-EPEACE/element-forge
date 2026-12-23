@@ -58,7 +58,7 @@ export default function WarningPanel({ warnings, title = 'Warnings' }: WarningPa
               aria-pressed={active.includes(severity)}
               disabled={count === 0}
               onClick={() => toggle(severity)}
-              className={`rounded-full border px-2 py-0.5 text-[10px] transition disabled:opacity-40 ${
+              className={`rounded-full border px-2 py-0.5 text-[11px] transition disabled:opacity-40 ${
                 active.includes(severity)
                   ? SEVERITY_STYLES[severity]
                   : 'border-slate-700 text-slate-400 hover:border-slate-500'
@@ -71,13 +71,13 @@ export default function WarningPanel({ warnings, title = 'Warnings' }: WarningPa
       </div>
 
       {visible.length === 0 ? (
-        <p className="mt-1 text-[10px] text-slate-500">No warnings at this severity.</p>
+        <p className="mt-1 text-[11px] text-slate-500">No warnings at this severity.</p>
       ) : (
         <ul aria-label="Grouped warnings" className="mt-1 space-y-1">
           {visible.map((group) => (
             <li
               key={group.key}
-              className="rounded border border-slate-800 bg-slate-950/40 px-2 py-1 text-[10px]"
+              className="rounded border border-slate-800 bg-slate-950/40 px-2 py-1 text-[11px]"
             >
               <div className="flex items-baseline gap-2">
                 <span className={`rounded-full border px-1.5 py-0.5 ${SEVERITY_STYLES[group.severity]}`}>

@@ -14,7 +14,7 @@ export default function App() {
   const addToWorkbench = useWorkbench((state) => state.add)
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden">
+    <div className="flex min-h-dvh flex-col">
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3 sm:px-5">
         <div className="flex items-baseline gap-3">
           <h1 className="text-lg font-semibold tracking-tight text-slate-50">Element Forge</h1>
@@ -27,9 +27,9 @@ export default function App() {
         </span>
       </header>
 
-      <main className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-3 xl:flex-row xl:overflow-hidden">
+      <main className="flex flex-1 flex-col gap-3 p-3 xl:flex-row xl:items-start">
         <section
-          className="flex min-w-0 flex-col xl:min-h-0 xl:flex-1 xl:overflow-hidden"
+          className="flex min-w-0 flex-col xl:flex-1"
           aria-labelledby="table-heading"
         >
           <h2
@@ -46,8 +46,8 @@ export default function App() {
           <Workbench />
         </section>
 
-        <aside className="flex w-full shrink-0 flex-col gap-3 xl:min-h-0 xl:w-80">
-          <div className="min-h-0 xl:flex-1 xl:overflow-y-auto">
+        <aside className="flex w-full shrink-0 flex-col gap-3 xl:w-80">
+          <div>
             <ElementDetailCard element={selected} onAdd={addToWorkbench} />
           </div>
           <div className="h-36 shrink-0 overflow-hidden rounded-lg border border-slate-800 sm:h-44 xl:h-52">

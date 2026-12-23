@@ -21,7 +21,7 @@ export default function VerdictPanel({ evaluation }: { evaluation: EngineEvaluat
               : 'border-slate-700'
           }`}
         >
-          <h4 className="text-[10px] uppercase tracking-widest text-slate-500">Virtual</h4>
+          <h4 className="text-[11px] uppercase tracking-widest text-slate-500">Virtual</h4>
           <p className="font-semibold text-slate-200">{verdict.chemistry}</p>
           <p className="text-slate-400">
             plausibility {plausibility.plausibility.value?.toFixed(2) ?? 'unknown'}
@@ -36,7 +36,7 @@ export default function VerdictPanel({ evaluation }: { evaluation: EngineEvaluat
             verdict.realityPositive ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-slate-700'
           }`}
         >
-          <h4 className="text-[10px] uppercase tracking-widest text-slate-500">Reality</h4>
+          <h4 className="text-[11px] uppercase tracking-widest text-slate-500">Reality</h4>
           <p className="font-semibold text-slate-200">{reality.verdict.value}</p>
           <p className="text-slate-400">
             feasibility {reality.synthesisFeasibility.value?.toFixed(2) ?? 'unknown'}
@@ -64,7 +64,7 @@ export default function VerdictPanel({ evaluation }: { evaluation: EngineEvaluat
       {verdict.reasons.length > 0 && (
         <ul
           aria-label="Reconciliation reasons"
-          className="mt-1 list-disc pl-4 text-[10px] text-slate-400"
+          className="mt-1 list-disc pl-4 text-[11px] text-slate-400"
         >
           {verdict.reasons.map((reason) => (
             <li key={reason}>{reason}</li>
@@ -72,7 +72,7 @@ export default function VerdictPanel({ evaluation }: { evaluation: EngineEvaluat
         </ul>
       )}
 
-      <p className="mt-1 text-[10px] text-slate-600">
+      <p className="mt-1 text-[11px] text-slate-600">
         confidence: {verdict.confidence} · included in the JSON export
       </p>
     </section>

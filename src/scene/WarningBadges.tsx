@@ -12,7 +12,7 @@ const ORDER = ['exotic', 'caution', 'info'] as const
 /** Inline severity badges for the workbench / metrics panel (EF-35). */
 export default function WarningBadges({ warnings }: { warnings: EngineWarning[] }) {
   if (warnings.length === 0) {
-    return <p className="text-[10px] text-slate-500">No warnings.</p>
+    return <p className="text-[11px] text-slate-500">No warnings.</p>
   }
   const counts = countWarnings(warnings)
 
@@ -21,7 +21,7 @@ export default function WarningBadges({ warnings }: { warnings: EngineWarning[] 
       {ORDER.filter((severity) => counts[severity] > 0).map((severity) => (
         <li
           key={severity}
-          className={`rounded-full border px-2 py-0.5 text-[10px] ${SEVERITY_STYLES[severity]}`}
+          className={`rounded-full border px-2 py-0.5 text-[11px] ${SEVERITY_STYLES[severity]}`}
         >
           {WARNING_SEVERITY_LABELS[severity]} · {counts[severity]}
         </li>

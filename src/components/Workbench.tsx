@@ -103,7 +103,7 @@ export default function Workbench() {
         {entries.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-1 py-3 text-center">
             <p className="text-xs text-slate-400">Drag elements here</p>
-            <p className="text-[10px] text-slate-600">
+            <p className="text-[11px] text-slate-600">
               or focus a tile, press Space, then Enter
             </p>
           </div>
@@ -181,7 +181,7 @@ export default function Workbench() {
                 aria-pressed={previewMode === mode}
                 disabled={mode === 'lattice' && !canShowLattice}
                 onClick={() => setPreviewMode(mode)}
-                className={`rounded-full border px-2 py-0.5 text-[10px] transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                className={`rounded-full border px-2 py-0.5 text-[11px] transition disabled:cursor-not-allowed disabled:opacity-40 ${
                   previewMode === mode
                     ? 'border-sky-500/50 bg-sky-500/10 text-sky-300'
                     : 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200'
@@ -211,11 +211,11 @@ export default function Workbench() {
                 <button
                   type="button"
                   onClick={() => setBaselineEntries(entries.map((entry) => ({ ...entry })))}
-                  className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500"
+                  className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
                 >
                   Set baseline
                 </button>
-                <span className="text-[10px] text-slate-500">
+                <span className="text-[11px] text-slate-500">
                   {baselineEntries
                     ? `baseline: ${formatMix({ entries: baselineEntries })}`
                     : 'no baseline yet - set one, then change the mix'}
@@ -224,7 +224,7 @@ export default function Workbench() {
               {baselineEvaluation ? (
                 <DiffPlayer before={baselineEvaluation} after={evaluation} />
               ) : (
-                <p className="text-[10px] text-slate-500">
+                <p className="text-[11px] text-slate-500">
                   Add elements, set a baseline, then change the mix to see what changed.
                 </p>
               )}
@@ -236,11 +236,11 @@ export default function Workbench() {
                   type="button"
                   onClick={() => setPins((current) => addPin(current, evaluation))}
                   disabled={pins.length >= MAX_COMPARE}
-                  className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500 disabled:opacity-40"
+                  className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500 disabled:opacity-40"
                 >
                   Pin current result
                 </button>
-                <span className="text-[10px] text-slate-500">
+                <span className="text-[11px] text-slate-500">
                   {pins.length}/{MAX_COMPARE} pinned · pin 2-4 mixes, then compare
                 </span>
               </div>
@@ -279,7 +279,7 @@ export default function Workbench() {
           </div>
           {evaluation.warnings.length > 0 && (
             <details className="mt-1">
-              <summary className="cursor-pointer text-[10px] text-slate-500 hover:text-slate-300">
+              <summary className="cursor-pointer text-[11px] text-slate-500 hover:text-slate-300">
                 Warning details
               </summary>
               <div className="mt-1">

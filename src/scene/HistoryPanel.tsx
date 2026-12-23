@@ -52,7 +52,7 @@ export default function HistoryPanel({ evaluation, onRestore }: HistoryPanelProp
           <button
             type="button"
             onClick={record}
-            className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500"
+            className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
           >
             Record run
           </button>
@@ -60,7 +60,7 @@ export default function HistoryPanel({ evaluation, onRestore }: HistoryPanelProp
             type="button"
             onClick={exportAll}
             disabled={history.length === 0}
-            className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500 disabled:opacity-40"
+            className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500 disabled:opacity-40"
           >
             Export all
           </button>
@@ -68,7 +68,7 @@ export default function HistoryPanel({ evaluation, onRestore }: HistoryPanelProp
             type="button"
             onClick={clearAll}
             disabled={history.length === 0}
-            className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500 disabled:opacity-40"
+            className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500 disabled:opacity-40"
           >
             Clear all
           </button>
@@ -76,7 +76,7 @@ export default function HistoryPanel({ evaluation, onRestore }: HistoryPanelProp
       </div>
 
       {history.length === 0 ? (
-        <p className="mt-1 text-[10px] text-slate-500">
+        <p className="mt-1 text-[11px] text-slate-500">
           No runs recorded yet. Record the current run to keep it after a reload.
         </p>
       ) : (
@@ -91,7 +91,7 @@ export default function HistoryPanel({ evaluation, onRestore }: HistoryPanelProp
               )}
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[11px] text-slate-200">{entry.summary}</p>
-                <p className="text-[10px] text-slate-500">
+                <p className="text-[11px] text-slate-500">
                   #{entry.runId} · {entry.timestamp.replace('T', ' ').slice(0, 19)}
                 </p>
               </div>
@@ -102,7 +102,7 @@ export default function HistoryPanel({ evaluation, onRestore }: HistoryPanelProp
                   onRestore(entry.manifest)
                   setMessage(`Restored #${entry.runId}.`)
                 }}
-                className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500"
+                className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
               >
                 Restore
               </button>
@@ -112,7 +112,7 @@ export default function HistoryPanel({ evaluation, onRestore }: HistoryPanelProp
       )}
 
       {message && (
-        <p aria-live="polite" className="mt-1 text-[10px] text-slate-400">
+        <p aria-live="polite" className="mt-1 text-[11px] text-slate-400">
           {message}
         </p>
       )}

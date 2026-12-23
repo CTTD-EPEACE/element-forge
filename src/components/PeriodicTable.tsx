@@ -137,7 +137,7 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
           <div
             key={`group-${index + 1}`}
             style={{ gridRow: 1, gridColumn: index + 2 }}
-            className="text-center text-[9px] text-slate-500"
+            className="text-center text-[11px] text-slate-500"
           >
             {index + 1}
           </div>
@@ -147,7 +147,7 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
           <div
             key={`period-${index + 1}`}
             style={{ gridRow: index + 2, gridColumn: 1 }}
-            className="flex items-center justify-center text-[9px] text-slate-500"
+            className="flex items-center justify-center text-[11px] text-slate-500"
           >
             {index + 1}
           </div>
@@ -218,7 +218,7 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
 
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
         {ELEMENT_CATEGORIES.map((category) => (
-          <span key={category} className="flex items-center gap-1.5 text-[10px] text-slate-400">
+          <span key={category} className="flex items-center gap-1.5 text-[11px] text-slate-400">
             <span
               className="h-2.5 w-2.5 rounded-sm"
               style={{ backgroundColor: ELEMENT_CATEGORY_COLORS[category] }}

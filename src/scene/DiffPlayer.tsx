@@ -69,14 +69,18 @@ export default function DiffPlayer({ before, after, className = '' }: DiffPlayer
         <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
           Before / after
         </h3>
-        <span className="text-[10px] text-slate-500">
+        <span className="text-[11px] text-slate-500">
           {diff.empty ? 'no changes' : `${narrative.length} changes`}
         </span>
       </div>
 
+      <div className="mb-1 flex justify-between text-[11px] text-slate-400">
+        <span>Before: {before.formula}</span>
+        <span>After: {after.formula}</span>
+      </div>
+
       <div className="h-52 overflow-hidden rounded-md bg-slate-950/60">
-        {webgl ? (
-          <Canvas camera={{ position: [0, 1.5, 11], fov: 45 }} dpr={[1, 2]}>
+        {webgl ? (          <Canvas camera={{ position: [0, 1.5, 11], fov: 45 }} dpr={[1, 2]}>
             <DiffScene
               before={beforeGraph}
               after={afterGraph}
@@ -116,7 +120,7 @@ export default function DiffPlayer({ before, after, className = '' }: DiffPlayer
             setPlaying(false)
             setStep((value) => Math.max(0, value - 1))
           }}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
         >
           ◀
         </button>
@@ -124,7 +128,7 @@ export default function DiffPlayer({ before, after, className = '' }: DiffPlayer
           type="button"
           aria-label={playing ? 'Pause diff' : 'Play diff'}
           onClick={() => setPlaying((value) => !value)}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
         >
           {playing ? 'Pause' : 'Play'}
         </button>
@@ -135,7 +139,7 @@ export default function DiffPlayer({ before, after, className = '' }: DiffPlayer
             setPlaying(false)
             setStep((value) => Math.min(narrative.length, value + 1))
           }}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
         >
           ▶
         </button>
@@ -155,13 +159,13 @@ export default function DiffPlayer({ before, after, className = '' }: DiffPlayer
       </div>
 
       {narrative.length === 0 ? (
-        <p className="mt-1 text-[10px] text-slate-500">
+        <p className="mt-1 text-[11px] text-slate-500">
           No changes - the two runs are identical.
         </p>
       ) : (
         <ol
           aria-label="What changed and why (text alternative)"
-          className="mt-1 max-h-40 space-y-0.5 overflow-y-auto text-[10px]"
+          className="mt-1 max-h-40 space-y-0.5 overflow-y-auto text-[11px]"
         >
           {narrative.map((entry, index) => (
             <li
@@ -183,7 +187,7 @@ export default function DiffPlayer({ before, after, className = '' }: DiffPlayer
       )}
 
       {explanationGroups.length > 0 && (
-        <details className="mt-1 text-[10px] text-slate-400">
+        <details className="mt-1 text-[11px] text-slate-400">
           <summary className="cursor-pointer text-slate-500 hover:text-slate-300">
             Rule explanations
           </summary>

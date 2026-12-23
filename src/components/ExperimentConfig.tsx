@@ -52,7 +52,7 @@ export default function ExperimentConfig({ value, onChange }: ExperimentConfigPr
                 setErrors([])
                 onChange({ ...CONDITION_PRESETS[id] })
               }}
-              className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-400 transition hover:border-slate-500 hover:text-slate-200"
+              className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-400 transition hover:border-slate-500 hover:text-slate-200"
             >
               {PRESET_LABELS[id]}
             </button>
@@ -60,7 +60,7 @@ export default function ExperimentConfig({ value, onChange }: ExperimentConfigPr
         </div>
       </div>
 
-      <div className="mt-1 grid grid-cols-2 gap-1.5 text-[10px] text-slate-400 sm:grid-cols-3">
+      <div className="mt-1 grid grid-cols-2 gap-1.5 text-[11px] text-slate-400 sm:grid-cols-3">
         <label className="flex flex-col gap-0.5">
           Temperature (K)
           <input
@@ -130,14 +130,14 @@ export default function ExperimentConfig({ value, onChange }: ExperimentConfigPr
       </div>
 
       {errors.length > 0 && (
-        <ul role="alert" aria-label="Condition errors" className="mt-1 text-[10px] text-rose-300">
+        <ul role="alert" aria-label="Condition errors" className="mt-1 text-[11px] text-rose-300">
           {errors.map((error) => (
             <li key={error}>{error}</li>
           ))}
         </ul>
       )}
 
-      <p className="mt-1 text-[10px] text-slate-500">
+      <p className="mt-1 text-[11px] text-slate-500">
         {value.temperatureK} K · {value.pressureKPa} kPa · {value.environment} ·{' '}
         {value.durationS} s · catalyst {value.catalyst ?? 'none'}
       </p>

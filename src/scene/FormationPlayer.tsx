@@ -76,7 +76,7 @@ export default function FormationPlayer({
         <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
           Formation
         </h3>
-        <span className="text-[10px] text-slate-500">
+        <span className="text-[11px] text-slate-500">
           {enthalpy} · {frame.mood}
         </span>
       </div>
@@ -116,7 +116,7 @@ export default function FormationPlayer({
           type="button"
           aria-label={playing ? 'Pause formation' : 'Play formation'}
           onClick={togglePlay}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
         >
           {playing ? 'Pause' : 'Play'}
         </button>
@@ -124,7 +124,7 @@ export default function FormationPlayer({
           type="button"
           aria-label="Replay formation"
           onClick={replay}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
         >
           Replay
         </button>
@@ -143,7 +143,7 @@ export default function FormationPlayer({
         />
       </div>
 
-      <p aria-live="polite" className="mt-1 text-[10px] text-slate-500">
+      <p aria-live="polite" className="mt-1 text-[11px] text-slate-500">
         {Math.round(progress * 100)}% · bonds {frame.visibleBonds}/{graph.bonds.length} ·{' '}
         {enthalpy} · {frame.mood}
         {reducedMotion && ' · reduced motion: static final state'}

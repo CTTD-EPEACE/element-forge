@@ -1,46 +1,83 @@
-import { Html } from '@react-three/drei'
-import { useState } from 'react'
+import { useEffect, useMemo } from 'react'
+import { CanvasTexture, LinearFilter, SRGBColorSpace } from 'three'
 import type { MetricLabel } from './labels'
 
 interface MetricLabelsProps {
   labels: MetricLabel[]
 }
 
-/** Billboarded metric labels with a click-to-open tooltip (EF-30). */
+interface LabelSprite {
+  id: string
+  position: [number, number, number]
+  texture: CanvasTexture
+  aspect: number
+}
+
+/** Draw one label into a small canvas texture (rounded pill + text). */
+function createTexture(label: MetricLabel): { texture: CanvasTexture; aspect: number } | null {
+  if (typeof document === 'undefined') return null
+  const canvas = document.createElement('canvas')
+  const context = canvas.getContext('2d')
+  if (!context) return null
+
+  const text = `${label.symbol} ${label.text}`
+  const fontSize = 28
+  context.font = `600 ${fontSize}px sans-serif`
+  const width = Math.ceil(context.measureText(text).width) + 20
+  const height = fontSize + 16
+  canvas.width = width
+  canvas.height = height
+
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return null
+  ctx.font = `600 ${fontSize}px sans-serif`
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.88)'
+  ctx.strokeStyle = '#475569'
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.roundRect(1, 1, width - 2, height - 2, height / 2)
+  ctx.fill()
+  ctx.stroke()
+  ctx.fillStyle = '#e2e8f0'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(text, 10, height / 2)
+
+  const texture = new CanvasTexture(canvas)
+  texture.minFilter = LinearFilter
+  texture.colorSpace = SRGBColorSpace
+  return { texture, aspect: width / height }
+}
+
+/**
+ * Billboarded metric labels as textured sprites. Sprites need no DOM portal,
+ * so they are safe to unmount with the canvas. (Confidence and source for each
+ * label live in the accessible MetricLabelList.)
+ */
 export default function MetricLabels({ labels }: MetricLabelsProps) {
-  const [openId, setOpenId] = useState<string | null>(null)
+  const sprites = useMemo<LabelSprite[]>(
+    () =>
+      labels.flatMap((label) => {
+        const created = createTexture(label)
+        return created
+          ? [{ id: label.id, position: label.position, texture: created.texture, aspect: created.aspect }]
+          : []
+      }),
+    [labels],
+  )
+
+  useEffect(
+    () => () => {
+      for (const sprite of sprites) sprite.texture.dispose()
+    },
+    [sprites],
+  )
 
   return (
     <>
-      {labels.map((label) => (
-        <Html
-          key={label.id}
-          position={label.position}
-          center
-          distanceFactor={9}
-          zIndexRange={[20, 0]}
-        >
-          <button
-            type="button"
-            onClick={() => setOpenId((current) => (current === label.id ? null : label.id))}
-            className="relative rounded-full border border-slate-600/60 bg-slate-900/80 px-1.5 py-0.5 text-[10px] font-medium text-slate-100 shadow"
-          >
-            <span className="text-slate-400">{label.symbol}</span> {label.text}
-            {openId === label.id && (
-              <span
-                role="tooltip"
-                className="absolute left-1/2 top-full z-50 mt-1 w-48 -translate-x-1/2 rounded border border-slate-700 bg-slate-900 p-2 text-left text-[10px] font-normal leading-snug text-slate-300 shadow-xl"
-              >
-                <strong className="block text-slate-100">
-                  {label.symbol} · {label.group}
-                </strong>
-                <span className="block">value: {label.value}</span>
-                <span className="block">confidence: {label.confidence}</span>
-                <span className="block text-slate-500">source: {label.source}</span>
-              </span>
-            )}
-          </button>
-        </Html>
+      {sprites.map((sprite) => (
+        <sprite key={sprite.id} position={sprite.position} scale={[0.55 * sprite.aspect, 0.55, 1]}>
+          <spriteMaterial map={sprite.texture} transparent depthTest={false} />
+        </sprite>
       ))}
     </>
   )

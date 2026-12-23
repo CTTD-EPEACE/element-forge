@@ -85,7 +85,7 @@ export default function ReactionProgress({ evaluation }: ReactionProgressProps) 
         <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
           Reaction progress
         </h3>
-        <span className="text-[10px] text-slate-500">
+        <span className="text-[11px] text-slate-500">
           {profile.endothermic ? 'endothermic' : 'exothermic'} · barrier{' '}
           {profile.activationKjMol} kJ/mol · {profile.durationS}s
         </span>
@@ -118,7 +118,7 @@ export default function ReactionProgress({ evaluation }: ReactionProgressProps) 
               x={toX(item.progress)}
               y={HEIGHT - 2}
               textAnchor="middle"
-              fontSize={8}
+              fontSize={10}
               fill="#94a3b8"
             >
               {item.label}
@@ -134,7 +134,7 @@ export default function ReactionProgress({ evaluation }: ReactionProgressProps) 
           aria-label={playing ? 'Pause progress' : 'Play progress'}
           onClick={() => setPlaying((value) => !value)}
           disabled={reducedMotion}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500 disabled:opacity-40"
+          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500 disabled:opacity-40"
         >
           {playing ? 'Pause' : 'Play'}
         </button>
@@ -163,7 +163,7 @@ export default function ReactionProgress({ evaluation }: ReactionProgressProps) 
               setPlaying(false)
               setProgress(item.progress)
             }}
-            className={`rounded-full border px-2 py-0.5 text-[10px] ${
+            className={`rounded-full border px-2 py-0.5 text-[11px] ${
               stage.id === item.id
                 ? 'border-sky-500/50 bg-sky-500/10 text-sky-300'
                 : 'border-slate-700 text-slate-400 hover:border-slate-500'
@@ -174,7 +174,7 @@ export default function ReactionProgress({ evaluation }: ReactionProgressProps) 
         ))}
       </div>
 
-      <div aria-live="polite" className="mt-1 text-[10px] text-slate-400">
+      <div aria-live="polite" className="mt-1 text-[11px] text-slate-400">
         <p className="text-slate-300">
           {stage.label}: energy {currentEnergy} kJ/mol
         </p>
