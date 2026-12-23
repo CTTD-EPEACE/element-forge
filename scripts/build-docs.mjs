@@ -210,6 +210,8 @@ function page(title, currentFile, body) {
   .top { display: flex; align-items: baseline; gap: 10px; padding: 12px 18px; background: #fff; border-bottom: 1px solid #e2e8f0; }
   .top a { color: inherit; font-weight: 700; text-decoration: none; }
   .top span { color: #64748b; font-size: 12px; }
+  .top .back { margin-left: auto; align-self: center; padding: 3px 10px; border: 1px solid #bae6fd; border-radius: 999px; background: #f0f9ff; color: #0369a1; font-size: 12px; font-weight: 500; }
+  .top .back:hover { border-color: #38bdf8; background: #e0f2fe; }
   .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; padding: 20px 18px 48px; }
   nav[aria-label="Documentation"] ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
   nav[aria-label="Documentation"] a { display: block; padding: 4px 8px; border-radius: 7px; color: #334155; text-decoration: none; font-size: 13px; }
@@ -238,7 +240,7 @@ function page(title, currentFile, body) {
 </style>
 </head>
 <body>
-<div class="top"><a href="../">Element Forge</a><span>documentation</span></div>
+<div class="top"><a href="../">Element Forge</a><span>documentation</span><a class="back" href="../">← Back to App</a></div>
 <div class="layout">
 <nav aria-label="Documentation">
 <ul>
