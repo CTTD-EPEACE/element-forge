@@ -1,0 +1,56 @@
+name: Researcher feedback
+description: Report a problem or share feedback from research use of Element Forge
+title: "[Feedback]: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying Element Forge! Please keep reports free of hazardous
+        procedures and personal data. Estimates and limitations are documented
+        at https://eforge.cegcorp.org/docs/
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Periodic table / workbench
+        - Structure / 3D view
+        - Metrics (thermodynamics, material, electronic, reactivity)
+        - Conditions / experiment config
+        - Result browser / ranking
+        - Compare / diff
+        - Export / report / permalink
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the formula or the run id if you can (the Export panel shows it).
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: If a metric looks wrong, mention which one and why you expected a different value.
+
+  - type: input
+    id: run-id
+    attributes:
+      label: Run id (optional)
+      description: Shown in the app header of the Export / History panels, e.g. 1a2b3c4d.
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: This report contains no hazardous procedures or personal data.
+          required: true
