@@ -10,7 +10,7 @@
  */
 import { chromium } from 'playwright-core'
 
-const url = process.argv[2] ?? 'https://cegcuserbhupesh.github.io/element-forge/'
+const url = process.argv[2] ?? 'https://cttd-epeace.github.io/element-forge/'
 const width = Number(process.argv[3] ?? 390)
 const height = Number(process.argv[4] ?? 844)
 const output = process.argv[5] ?? 'D:/dev/Temp/opencode/element-forge.png'

@@ -6,8 +6,8 @@ abstract: >-
   combinations with heuristic chemistry metrics and interactive 3D scenes.
 type: software
 license: PolyForm-Noncommercial-1.0.0
-repository-code: "https://github.com/cegcuserbhupesh/element-forge"
-url: "https://github.com/cegcuserbhupesh/element-forge"
+repository-code: "https://github.com/CTTD-EPEACE/element-forge"
+url: "https://github.com/CTTD-EPEACE/element-forge"
 authors:
   # TODO(owner): replace with your legal name / ORCID before the first DOI release.
   - name: "Element Forge Contributors"
