@@ -202,15 +202,45 @@ export interface ReactionCircumstances {
   note: string
 }
 
-export const REALITY_VERDICTS = ['plausible', 'conditional', 'virtual-only'] as const
+export const REALITY_VERDICTS = [
+  'naturally-occurring',
+  'lab-synthesizable',
+  'extreme-conditions',
+  'theoretical',
+] as const
 export type RealityVerdict = (typeof REALITY_VERDICTS)[number]
 
+/** One weighted input to the synthesis-feasibility score. */
+export interface RealityFactor {
+  id: string
+  label: string
+  /** Weight in the feasibility score. */
+  weight: number
+  /** Normalised input in 0..1. */
+  value: number
+  /** weight * value. */
+  contribution: number
+  detail: string
+}
+
 export interface RealityCheck {
-  /** 0..1 - how available the input elements are on Earth. */
+  verdict: CategoricalMetric<RealityVerdict>
+  /** 0..1 - how plausible it is that this can be synthesised. */
+  synthesisFeasibility: Metric
+  /** 0..1 - how likely it occurs in nature. */
+  naturalOccurrence: Metric
+  /** 0..1 - abundance-weighted resource availability. */
   resourceAvailability: Metric
+  /** 0..1 - cost pressure (1 = very expensive inputs). */
+  costPressure: Metric
   /** Symbols that are scarce, synthetic or radioactive. */
   limitingElements: string[]
-  verdict: RealityVerdict
+  /** Conditions needed to make it. */
+  circumstances: ReactionCircumstances
+  /** Weighted factors behind the score. */
+  factors: RealityFactor[]
+  /** Plain-language reasons for the verdict. */
+  reasons: string[]
   explanation: string
 }
 
@@ -518,8 +548,8 @@ export interface CombinationResult {
   /** 0..1 ranking score, not a probability. */
   plausibility: Metric
   successFactors: SuccessFactor[]
-  circumstances: ReactionCircumstances
-  realityCheck: RealityCheck
+  /** Reality-check verdict, feasibility, resources and required conditions (EF-64). */
+  reality: RealityCheck
   warnings: EngineWarning[]
   /** Informational hazard flags with severity and a permanent disclaimer (EF-23). */
   hazards: HazardReport

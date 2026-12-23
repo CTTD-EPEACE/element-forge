@@ -15,6 +15,7 @@ import { formatMix, normalizeMix, type ElementMix } from './mix'
 import { assignOxidationStates, type OxidationResult } from './oxidation'
 import { scorePlausibility, type PlausibilityResult } from './plausibility'
 import { analyzeReactivity, type ReactivityResult } from './reactivity'
+import { assessReality, type RealityResult } from './reality'
 import { analyzeStructure, type StructuralResult } from './structure'
 import { computeThermodynamics, type ThermodynamicResult } from './thermodynamics'
 import type { ConfidenceReport, EngineOptions, EngineWarning, HazardReport } from './types'
@@ -35,6 +36,8 @@ export interface EngineEvaluation {
   hazards: HazardReport
   /** Aggregate confidence, nearest known analog and provenance (EF-24). */
   confidence: ConfidenceReport
+  /** Reality-check verdict, resources and required conditions (EF-64). */
+  reality: RealityResult
   /** All warnings from every stage, in stage order. */
   warnings: EngineWarning[]
 }
@@ -62,6 +65,14 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
     plausibility,
     forcedOxidationStates: options.forcedOxidationStates,
   })
+  const reality = assessReality({
+    mix,
+    material,
+    reactivity,
+    thermodynamics,
+    plausibility,
+    confidence,
+  })
 
   return {
     mix: normalizeMix(mix),
@@ -76,6 +87,7 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
     plausibility,
     hazards,
     confidence,
+    reality,
     warnings: [
       ...oxidation.warnings,
       ...bonding.warnings,
@@ -84,6 +96,7 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
       ...material.warnings,
       ...electronic.warnings,
       ...reactivity.warnings,
+      ...reality.warnings,
     ],
   }
 }
