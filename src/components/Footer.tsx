@@ -1,0 +1,53 @@
+const ORGANISATION_URL = 'https://www.cttdepeace.com'
+
+/** Applications and properties of the organisation, mirrored from the games site. */
+export const FOOTER_LINKS = [
+  { label: 'EPEACE', href: 'https://www.epeace.in' },
+  { label: 'Cutting Edge', href: 'https://www.cttdepeace.com' },
+  { label: 'MindBloom Games', href: 'https://games.cttdepeace.com' },
+  { label: 'Referral Portal', href: 'https://apply.epeace.in' },
+  { label: 'ScamShield-AI', href: 'https://scamshield.epeace.in/app' },
+  { label: 'Air Advisory', href: 'https://air.cegcorp.org' },
+] as const
+
+export default function Footer() {
+  const year = new Date().getFullYear()
+
+  return (
+    <footer className="border-t border-slate-300 bg-white px-4 py-4 sm:px-5">
+      <div className="flex flex-col gap-2">
+        <nav aria-label="Our applications">
+          <ul className="flex flex-wrap gap-x-4 gap-y-1">
+            {FOOTER_LINKS.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] text-sky-700 hover:underline"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <p className="text-[11px] text-slate-500">
+          © {year} CTTD EPEACE PRIVATE LIMITED. All rights reserved.
+        </p>
+        <p className="text-[11px] text-slate-500">
+          Powered by{' '}
+          <a
+            href={ORGANISATION_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sky-700 hover:underline"
+          >
+            CTTD EPEACE PRIVATE LIMITED
+          </a>
+        </p>
+      </div>
+    </footer>
+  )
+}

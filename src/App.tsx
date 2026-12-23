@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import DonateDialog from './components/DonateDialog'
 import ElementDetailCard from './components/ElementDetailCard'
+import Footer from './components/Footer'
 import PeriodicTable from './components/PeriodicTable'
 import Workbench from './components/Workbench'
 import type { Element } from './data/element'
@@ -11,6 +13,7 @@ export default function App() {
   const [selected, setSelected] = useState<Element | null>(
     () => elementsBySymbol.get('Fe') ?? null,
   )
+  const [donateOpen, setDonateOpen] = useState(false)
   const addToWorkbench = useWorkbench((state) => state.add)
 
   return (
@@ -22,9 +25,18 @@ export default function App() {
             periodic combinations explorer
           </span>
         </div>
-        <span className="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs text-amber-700">
-          v0.0.0 · research preview
-        </span>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setDonateOpen(true)}
+            className="rounded-full border border-rose-300 bg-rose-50 px-3 py-1 text-xs font-medium text-rose-700 transition hover:border-rose-400 hover:bg-rose-100"
+          >
+            ♥ Donate
+          </button>
+          <span className="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs text-amber-700">
+            v1.0.0 - research preview
+          </span>
+        </div>
       </header>
 
       <main className="flex flex-1 flex-col gap-3 p-3 xl:flex-row xl:items-start">
@@ -55,6 +67,9 @@ export default function App() {
           </div>
         </aside>
       </main>
+
+      <Footer />
+      <DonateDialog open={donateOpen} onClose={() => setDonateOpen(false)} />
     </div>
   )
 }
