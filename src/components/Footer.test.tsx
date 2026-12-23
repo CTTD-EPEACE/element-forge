@@ -7,10 +7,22 @@ describe('Footer', () => {
     render(<Footer />)
     const nav = screen.getByRole('navigation', { name: 'Our applications' })
     const links = within(nav).getAllByRole('link')
-    expect(links).toHaveLength(FOOTER_LINKS.length + 1)
+    expect(links).toHaveLength(FOOTER_LINKS.length + 4)
 
     expect(nav.querySelector('ul')?.className).toContain('justify-center')
     expect(within(nav).getByRole('link', { name: 'Docs' })).toHaveAttribute('href', '/docs/')
+    expect(within(nav).getByRole('link', { name: 'Privacy' })).toHaveAttribute(
+      'href',
+      '/docs/PRIVACY.html',
+    )
+    expect(within(nav).getByRole('link', { name: 'Terms' })).toHaveAttribute(
+      'href',
+      '/docs/TERMS.html',
+    )
+    expect(within(nav).getByRole('link', { name: 'Credits' })).toHaveAttribute(
+      'href',
+      '/docs/CREDITS.html',
+    )
     expect(within(nav).getByRole('link', { name: 'Games' })).toHaveAttribute(
       'href',
       'https://games.cttdepeace.com',
@@ -23,7 +35,8 @@ describe('Footer', () => {
       'href',
       'https://scamshield.epeace.in/app',
     )
-    for (const link of links.filter((link) => link.textContent !== 'Docs')) {
+    const internal = new Set(['Docs', 'Privacy', 'Terms', 'Credits'])
+    for (const link of links.filter((link) => !internal.has(link.textContent ?? ''))) {
       expect(link).toHaveAttribute('target', '_blank')
     }
   })

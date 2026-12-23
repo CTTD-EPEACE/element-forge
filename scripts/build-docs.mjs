@@ -33,6 +33,9 @@ const PAGES = [
   ['TRADEMARK.md', 'Name & trademark'],
   ['DEPENDENCIES.md', 'Dependency licenses'],
   ['SCAMSHIELD.md', 'ScamShield-AI integration'],
+  ['PRIVACY.md', 'Privacy'],
+  ['TERMS.md', 'Terms of use'],
+  ['CREDITS.md', 'Credits'],
 ]
 
 const escapeHtml = (text) =>
@@ -259,6 +262,9 @@ ${body}
 <ul>
 <li><a href="../">Element Forge</a></li>
 <li><a href="./index.html">Docs</a></li>
+<li><a href="./PRIVACY.html">Privacy</a></li>
+<li><a href="./TERMS.html">Terms</a></li>
+<li><a href="./CREDITS.html">Credits</a></li>
 <li><a href="https://www.epeace.in" target="_blank" rel="noopener">EPEACE</a></li>
 <li><a href="https://www.cttdepeace.com" target="_blank" rel="noopener">Cutting Edge</a></li>
 <li><a href="https://games.cttdepeace.com" target="_blank" rel="noopener">Games</a></li>

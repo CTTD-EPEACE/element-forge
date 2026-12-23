@@ -19,11 +19,18 @@ export default function Footer() {
     <footer className="border-t border-slate-300 bg-white px-4 py-4 sm:px-5">
       <nav aria-label="Our applications">
         <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1">
-          <li>
-            <a href={docsUrl()} className="text-[11px] text-sky-700 hover:underline">
-              Docs
-            </a>
-          </li>
+          {[
+            ['Docs', docsUrl()],
+            ['Privacy', docsUrl('PRIVACY.html')],
+            ['Terms', docsUrl('TERMS.html')],
+            ['Credits', docsUrl('CREDITS.html')],
+          ].map(([label, href]) => (
+            <li key={label}>
+              <a href={href} className="text-[11px] text-sky-700 hover:underline">
+                {label}
+              </a>
+            </li>
+          ))}
           {FOOTER_LINKS.map((link) => (
             <li key={link.href}>
               <a
