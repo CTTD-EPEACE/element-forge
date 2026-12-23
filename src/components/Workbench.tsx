@@ -16,6 +16,7 @@ import FormationPlayer from '../scene/FormationPlayer'
 import LatticePreview from '../scene/LatticePreview'
 import MatterStatePanel from '../scene/MatterStatePanel'
 import ReactionProgress from '../scene/ReactionProgress'
+import ReportPanel from '../scene/ReportPanel'
 import ResultBrowser from '../scene/ResultBrowser'
 import StructurePreview from '../scene/StructurePreview'
 import DiffPlayer from '../scene/DiffPlayer'
@@ -43,6 +44,7 @@ export default function Workbench() {
     | 'states'
     | 'browser'
     | 'collections'
+    | 'report'
   >('structure')
   const [baselineEntries, setBaselineEntries] = useState<WorkbenchEntry[] | null>(null)
   const [conditions, setConditions] = useState<ExperimentConditions>({ ...DEFAULT_CONDITIONS })
@@ -225,6 +227,7 @@ export default function Workbench() {
                 ['states', 'States'],
                 ['browser', 'Browser'],
                 ['collections', 'Collections'],
+                ['report', 'Report'],
               ] as const
             ).map(([mode, label]) => (
               <button
@@ -382,6 +385,22 @@ export default function Workbench() {
                 setConditions(manifest.conditions)
               }}
             />
+          ) : previewMode === 'report' ? (
+            <div className="space-y-2">
+              <StructurePreview
+                graph={graph}
+                title={`${formatMix(mix)} structure`}
+                warnings={evaluation.warnings}
+              />
+              <ReportPanel
+                evaluation={evaluation}
+                results={
+                  resultSet.length > 0
+                    ? resultSet.map((result) => result.evaluation)
+                    : undefined
+                }
+              />
+            </div>
           ) : (
             <StructurePreview
               graph={graph}
