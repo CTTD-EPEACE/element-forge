@@ -43,6 +43,10 @@ describe('element dataset', () => {
       'atmosphereAbundancePpm',
       'radioactive',
       'synthetic',
+      'isotopes.hasStableIsotope',
+      'isotopes.availability',
+      'isotopes.mostAbundant',
+      'commodity',
       'cpkColor',
       'hazards',
     ]
@@ -73,8 +77,69 @@ describe('element dataset', () => {
     expect(elementsBySymbol.get('Fe')?.radioactive).toBe(false)
   })
 
-  it('leaves Earth abundance unknown until EF-63', () => {
-    expect(elements.every((element) => element.crustAbundancePpm === null)).toBe(true)
+  it('populates Earth abundance with known values', () => {
+    const oxygen = elementsBySymbol.get('O')!
+    expect(oxygen.crustAbundancePpm!).toBeGreaterThan(400000)
+
+    const silicon = elementsBySymbol.get('Si')!
+    expect(silicon.crustAbundancePpm!).toBeGreaterThan(250000)
+    expect(silicon.crustAbundancePpm!).toBeLessThan(320000)
+
+    const gold = elementsBySymbol.get('Au')!
+    expect(gold.crustAbundancePpm!).toBeGreaterThan(0.001)
+    expect(gold.crustAbundancePpm!).toBeLessThan(0.02)
+
+    // Oxygen and silicon are the two most abundant crustal elements.
+    const crust = [...elements]
+      .filter((element) => element.crustAbundancePpm !== null)
+      .sort((a, b) => b.crustAbundancePpm! - a.crustAbundancePpm!)
+    expect(crust.slice(0, 2).map((element) => element.symbol).sort()).toEqual(['O', 'Si'])
+  })
+
+  it('gives synthetic elements zero natural abundance', () => {
+    for (const element of elements.filter((candidate) => candidate.synthetic)) {
+      expect(element.crustAbundancePpm, element.symbol).toBe(0)
+      expect(element.oceanAbundancePpm, element.symbol).toBe(0)
+      expect(element.atmosphereAbundancePpm, element.symbol).toBe(0)
+      expect(element.isotopes.availability, element.symbol).toBe('synthetic-only')
+    }
+  })
+
+  it('has an explicit confidence for every abundance field', () => {
+    for (const element of elements) {
+      for (const field of [
+        'crustAbundancePpm',
+        'oceanAbundancePpm',
+        'atmosphereAbundancePpm',
+      ] as const) {
+        const provenance = element.provenance[field]
+        expect(provenance, `${element.symbol}.${field}`).toBeDefined()
+        if (element[field] === null) {
+          expect(provenance.confidence, `${element.symbol}.${field}`).toBe('unknown')
+        } else {
+          expect(provenance.confidence, `${element.symbol}.${field}`).not.toBe('unknown')
+        }
+      }
+    }
+  })
+
+  it('summarises isotope availability consistently with radioactivity', () => {
+    for (const element of elements) {
+      expect(element.isotopes.hasStableIsotope, element.symbol).toBe(!element.radioactive)
+      expect(['common', 'trace', 'synthetic-only']).toContain(element.isotopes.availability)
+      if (element.isotopes.mostAbundant !== null) {
+        expect(element.isotopes.mostAbundant, element.symbol).toMatch(/^\d{1,3}[A-Z][a-z]{0,2}$/)
+      }
+    }
+  })
+
+  it('dates every commodity hint', () => {
+    const dated = elements.filter((element) => element.commodity !== null)
+    expect(dated.length).toBeGreaterThan(0)
+    for (const element of dated) {
+      expect(element.commodity!.asOf, element.symbol).toBeGreaterThanOrEqual(2000)
+      expect(element.commodity!.note.length, element.symbol).toBeGreaterThan(0)
+    }
   })
 
   it('exposes lookup maps', () => {

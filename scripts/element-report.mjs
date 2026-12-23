@@ -24,9 +24,9 @@ const OPTIONAL_FIELDS = [
   ['meltingPointK', 'melting point'],
   ['boilingPointK', 'boiling point'],
   ['densityGcm3', 'density'],
-  ['crustAbundancePpm', 'crust abundance (EF-63)'],
-  ['oceanAbundancePpm', 'ocean abundance (EF-63)'],
-  ['atmosphereAbundancePpm', 'atmosphere abundance (EF-63)'],
+  ['crustAbundancePpm', 'crust abundance'],
+  ['oceanAbundancePpm', 'ocean abundance'],
+  ['atmosphereAbundancePpm', 'atmosphere abundance'],
 ]
 
 const isMissing = (value) => value === null || (Array.isArray(value) && value.length === 0)
@@ -112,6 +112,52 @@ for (const [phase, count] of Object.entries(phaseCounts).sort((a, b) => b[1] - a
   lines.push(`| ${phase} | ${count} |`)
 }
 
+// ---- Earth abundance (EF-63) ----------------------------------------------
+const crustPopulated = elements.filter((element) => element.crustAbundancePpm !== null)
+const crustPositive = crustPopulated
+  .filter((element) => element.crustAbundancePpm > 0)
+  .sort((a, b) => b.crustAbundancePpm - a.crustAbundancePpm)
+const rarest = [...crustPositive].reverse().slice(0, 10)
+const syntheticWithAbundance = elements.filter(
+  (element) =>
+    element.synthetic &&
+    ((element.crustAbundancePpm ?? 0) > 0 ||
+      (element.oceanAbundancePpm ?? 0) > 0 ||
+      (element.atmosphereAbundancePpm ?? 0) > 0),
+)
+
+lines.push(
+  '',
+  '## Earth abundance',
+  '',
+  `Crust: **${crustPopulated.length} / ${elements.length}** elements populated, ` +
+    `ocean: **${elements.filter((element) => element.oceanAbundancePpm !== null).length}**, ` +
+    `atmosphere: **${elements.filter((element) => element.atmosphereAbundancePpm !== null).length}**. ` +
+    'Values are ppm by mass (crust, ocean) and ppm by volume (atmosphere); `null` means no published value.',
+  '',
+  '### Most abundant in the crust (ppm by mass)',
+  '',
+  '| Element | Crust ppm |',
+  '| --- | ---: |',
+)
+for (const element of crustPositive.slice(0, 10)) {
+  lines.push(`| ${element.symbol} (${element.name}) | ${element.crustAbundancePpm} |`)
+}
+
+lines.push('', '### Rarest in the crust (ppm by mass)', '', '| Element | Crust ppm |', '| --- | ---: |')
+for (const element of rarest) {
+  lines.push(`| ${element.symbol} (${element.name}) | ${element.crustAbundancePpm} |`)
+}
+
+lines.push(
+  '',
+  syntheticWithAbundance.length === 0
+    ? '- All synthetic elements have zero natural abundance.'
+    : `- **Data problem:** synthetic elements with non-zero abundance: ${syntheticWithAbundance
+        .map((element) => element.symbol)
+        .join(', ')}`,
+)
+
 lines.push(
   '',
   '## Hazard markers',
@@ -141,8 +187,8 @@ lines.push(
   '## Notes',
   '',
   '- `null` means unknown, never zero.',
-  '- Earth-abundance fields are intentionally empty until EF-63.',
-  '- Superheavy-element values are frequently interpolated in the source; check each field\'s `provenance`.',
+  '- Earth abundance is curated (EF-63): ppm by mass for crust and ocean, ppm by volume for the atmosphere, each with its own provenance.',
+  "- Superheavy-element values are frequently interpolated in the source; check each field's `provenance`.",
   '- Hazard markers are curated and speculative; the engine must link the disclaimer.',
   '',
 )

@@ -56,5 +56,6 @@ reproducible when the data changes.
   oxidation states, CPK colors, fallbacks
 
 Every field records its source in `provenance`. Raw downloads are cached in
-`.cache/` (gitignored). Earth-abundance values are intentionally `null` until
-EF-63 populates them from a dedicated source.
+`.cache/` (gitignored). Earth-abundance, isotope and commodity data come from
+the curated table in `scripts/data/abundance.mjs` (EF-63), merged in by the
+generator.

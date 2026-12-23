@@ -11,13 +11,20 @@
  * Sources:
  * - Bowserinator/Periodic-Table-JSON (physical properties, configuration, radii)
  * - PubChem PUG REST periodic table (oxidation states, CPK colors, fallbacks)
- *
- * Earth-abundance fields are populated by EF-63, not here.
+ * - scripts/data/abundance.mjs (curated Earth abundance, isotopes, commodities)
  */
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import {
+  ABUNDANCE_SOURCES,
+  ATMOSPHERE_PPM,
+  COMMODITY,
+  CRUST_PPM,
+  MOST_ABUNDANT_ISOTOPE,
+  OCEAN_PPM,
+} from './data/abundance.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const cacheDir = path.join(root, '.cache')
@@ -148,6 +155,22 @@ const measured = (source, note) => ({
 const derived = (note) => ({ source: 'derived', confidence: 'derived', note })
 const unknown = (note) => ({ source: 'unknown', confidence: 'unknown', note })
 
+/**
+ * Provenance for one abundance reservoir. A missing value stays an explicit
+ * `null` with unknown confidence; a synthetic element is a derived zero.
+ */
+function abundanceProvenance(value, reservoir) {
+  if (value === null) return unknown(`no published ${reservoir} abundance for this element`)
+  if (value === 0) return derived('synthetic element - zero natural abundance')
+  const meta = ABUNDANCE_SOURCES[reservoir]
+  const trace = value < 0.01
+  return {
+    source: meta.source,
+    confidence: trace ? 'interpolated' : meta.confidence,
+    note: trace ? `${meta.note}; trace value, order of magnitude only` : meta.note,
+  }
+}
+
 const ptj = await loadSource('ptj')
 const pubchem = await loadSource('pubchem')
 
@@ -219,6 +242,22 @@ const elements = ptj.elements
     const synthetic = [43, 61].includes(element.number) || element.number >= 95
     const occursNaturally = !synthetic
 
+    // Earth abundance (EF-63): curated values; synthetic elements are zero.
+    const crustAbundancePpm = synthetic ? 0 : (CRUST_PPM[element.symbol] ?? null)
+    const oceanAbundancePpm = synthetic ? 0 : (OCEAN_PPM[element.symbol] ?? null)
+    const atmosphereAbundancePpm = synthetic ? 0 : (ATMOSPHERE_PPM[element.symbol] ?? null)
+
+    const isotopes = {
+      hasStableIsotope: !radioactive,
+      availability: synthetic
+        ? 'synthetic-only'
+        : radioactive || ((crustAbundancePpm ?? 0) < 0.01 && (atmosphereAbundancePpm ?? 0) < 1)
+          ? 'trace'
+          : 'common',
+      mostAbundant: MOST_ABUNDANT_ISOTOPE[element.symbol] ?? null,
+    }
+    const commodity = COMMODITY[element.symbol] ?? null
+
     const hazards = [
       ...new Set([...(radioactive ? ['radioactive'] : []), ...(EXTRA_HAZARDS[element.symbol] ?? [])]),
     ]
@@ -261,11 +300,27 @@ const elements = ptj.elements
       boilingPointK: boilingPointK !== null ? measured('PTJ') : unknown('not available'),
       densityGcm3: densityGcm3 !== null ? measured('PTJ') : unknown('not available'),
       occursNaturally: derived('false only for Tc, Pm and Z >= 95'),
-      crustAbundancePpm: unknown('reserved for EF-63'),
-      oceanAbundancePpm: unknown('reserved for EF-63'),
-      atmosphereAbundancePpm: unknown('reserved for EF-63'),
+      crustAbundancePpm: abundanceProvenance(crustAbundancePpm, 'crust'),
+      oceanAbundancePpm: abundanceProvenance(oceanAbundancePpm, 'ocean'),
+      atmosphereAbundancePpm: abundanceProvenance(atmosphereAbundancePpm, 'atmosphere'),
       radioactive: derived('Tc, Pm or Z >= 84'),
       synthetic: derived('Tc, Pm or Z >= 95'),
+      'isotopes.hasStableIsotope': derived('no stable isotope when the element is radioactive'),
+      'isotopes.availability': derived(
+        'from natural occurrence, radioactivity and crust / atmosphere abundance',
+      ),
+      'isotopes.mostAbundant':
+        isotopes.mostAbundant !== null
+          ? measured('curated isotope table')
+          : unknown('most abundant isotope not curated'),
+      commodity:
+        commodity !== null
+          ? {
+              source: 'curated commodity hint',
+              confidence: 'speculative',
+              note: `qualitative USGS-style hint dated ${commodity.asOf}`,
+            }
+          : unknown('no dated commodity hint'),
       cpkColor: cpkKnown ? measured('PTJ') : unknown('fallback color'),
       hazards: {
         source: 'curated',
@@ -296,11 +351,13 @@ const elements = ptj.elements
       boilingPointK,
       densityGcm3,
       occursNaturally,
-      crustAbundancePpm: null,
-      oceanAbundancePpm: null,
-      atmosphereAbundancePpm: null,
+      crustAbundancePpm,
+      oceanAbundancePpm,
+      atmosphereAbundancePpm,
       radioactive,
       synthetic,
+      isotopes,
+      commodity,
       cpkColor,
       hazards,
       provenance,
@@ -312,7 +369,7 @@ if (elements.length !== 118) {
 }
 
 const dataset = {
-  version: '0.1.0',
+  version: '0.2.0',
   generatedAt: new Date().toISOString().slice(0, 10),
   elements,
 }
@@ -326,4 +383,9 @@ console.log(
   `Missing values -> electronegativity: ${missing('electronegativityPauling')}, ` +
     `melt: ${missing('meltingPointK')}, boil: ${missing('boilingPointK')}, ` +
     `density: ${missing('densityGcm3')}, electron affinity: ${missing('electronAffinityEv')}`,
+)
+console.log(
+  `Earth abundance known -> crust: ${elements.length - missing('crustAbundancePpm')}, ` +
+    `ocean: ${elements.length - missing('oceanAbundancePpm')}, ` +
+    `atmosphere: ${elements.length - missing('atmosphereAbundancePpm')}`,
 )

@@ -31,6 +31,8 @@ const hydrogen = {
   atmosphereAbundancePpm: 0.5,
   radioactive: false,
   synthetic: false,
+  isotopes: { hasStableIsotope: true, availability: 'common', mostAbundant: '1H' },
+  commodity: null,
   cpkColor: '#ffffff',
   hazards: ['flammable'],
   provenance: {
@@ -121,6 +123,26 @@ describe('element schema', () => {
       provenance: { atomicMassU: { source: 'x', url: 'not-a-url', confidence: 'measured' } },
     })
     expect(result.success).toBe(false)
+  })
+
+  it('requires a well-formed most-abundant isotope', () => {
+    expect(
+      elementSchema.safeParse({
+        ...hydrogen,
+        isotopes: { ...hydrogen.isotopes, mostAbundant: 'H' },
+      }).success,
+    ).toBe(false)
+    expect(elementSchema.safeParse(hydrogen).success).toBe(true)
+  })
+
+  it('accepts a dated commodity hint and rejects one without a date', () => {
+    const dated = {
+      ...hydrogen,
+      commodity: { availability: 'abundant', note: 'Made at scale.', asOf: 2024 },
+    }
+    expect(elementSchema.safeParse(dated).success).toBe(true)
+    const undated = { ...hydrogen, commodity: { availability: 'abundant', note: 'Made at scale.' } }
+    expect(elementSchema.safeParse(undated).success).toBe(false)
   })
 })
 

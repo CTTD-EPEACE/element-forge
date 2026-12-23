@@ -82,6 +82,39 @@ export type OxidationState = z.infer<typeof oxidationStateSchema>
  * Numeric fields carry their unit in the name (U, eV, pm, K, g/cm3, ppm).
  * A `null` value always means "unknown", never zero.
  */
+export const ISOTOPE_AVAILABILITIES = ['common', 'trace', 'synthetic-only'] as const
+
+/** Compact isotope availability summary (EF-63). */
+export const isotopeSummarySchema = z.object({
+  /** At least one stable (non-radioactive) isotope exists. */
+  hasStableIsotope: z.boolean(),
+  /** Research / industrial availability of the element's isotopes. */
+  availability: z.enum(ISOTOPE_AVAILABILITIES),
+  /** Most abundant natural isotope, e.g. "56Fe"; null when not curated. */
+  mostAbundant: z
+    .string()
+    .regex(/^\d{1,3}[A-Z][a-z]{0,2}$/)
+    .nullable(),
+})
+export type IsotopeSummary = z.infer<typeof isotopeSummarySchema>
+
+export const COMMODITY_AVAILABILITIES = [
+  'abundant',
+  'moderate',
+  'scarce',
+  'critical',
+  'synthetic-only',
+] as const
+
+/** Dated, USGS-style commodity hint - optional and clearly dated (EF-63). */
+export const commodityAvailabilitySchema = z.object({
+  availability: z.enum(COMMODITY_AVAILABILITIES),
+  note: z.string().min(1),
+  /** Calendar year the hint is dated to. */
+  asOf: z.number().int().min(2000).max(2100),
+})
+export type CommodityAvailability = z.infer<typeof commodityAvailabilitySchema>
+
 export const elementSchema = z.strictObject({
   atomicNumber: z.number().int().min(1).max(118),
   /** 1-3 letters, e.g. "H", "He", "Uue". */
@@ -121,6 +154,10 @@ export const elementSchema = z.strictObject({
   radioactive: z.boolean(),
   /** Made only in reactors / accelerators, never found in nature. */
   synthetic: z.boolean(),
+  /** Isotope availability summary (EF-63). */
+  isotopes: isotopeSummarySchema,
+  /** Dated commodity hint, or null when not curated (EF-63). */
+  commodity: commodityAvailabilitySchema.nullable(),
   /** CPK-style display color, e.g. "#ffffff". */
   cpkColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   hazards: z.array(hazardSchema),
