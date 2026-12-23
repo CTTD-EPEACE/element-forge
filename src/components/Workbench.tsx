@@ -4,13 +4,14 @@ import { elementsBySymbol } from '../data/elements'
 import { evaluateMix } from '../engine/evaluate'
 import { distinctElements, formatMix, totalAtoms } from '../engine/mix'
 import { buildSceneGraph } from '../scene/graph'
+import FormationPlayer from '../scene/FormationPlayer'
 import LatticePreview from '../scene/LatticePreview'
 import StructurePreview from '../scene/StructurePreview'
 import { useWorkbench } from '../store/workbench'
 
 export default function Workbench() {
   const { entries, add, increment, decrement, remove, clear } = useWorkbench()
-  const [previewMode, setPreviewMode] = useState<'structure' | 'lattice'>('structure')
+  const [previewMode, setPreviewMode] = useState<'structure' | 'lattice' | 'formation'>('structure')
 
   const mix = { entries }
   const atomCount = totalAtoms(mix)
@@ -124,28 +125,38 @@ export default function Workbench() {
 
       {graph && evaluation && (
         <div className="mt-3">
-          {canShowLattice && (
-            <div role="group" aria-label="Preview mode" className="mb-1 flex gap-1">
-              {(['structure', 'lattice'] as const).map((mode) => (
-                <button
-                  key={mode}
-                  type="button"
-                  aria-pressed={previewMode === mode}
-                  onClick={() => setPreviewMode(mode)}
-                  className={`rounded-full border px-2 py-0.5 text-[10px] capitalize transition ${
-                    previewMode === mode
-                      ? 'border-sky-500/50 bg-sky-500/10 text-sky-300'
-                      : 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200'
-                  }`}
-                >
-                  {mode === 'structure' ? 'Molecular' : 'Lattice'}
-                </button>
-              ))}
-            </div>
-          )}
+          <div role="group" aria-label="Preview mode" className="mb-1 flex gap-1">
+            {(
+              [
+                ['structure', 'Molecular'],
+                ['lattice', 'Lattice'],
+                ['formation', 'Formation'],
+              ] as const
+            ).map(([mode, label]) => (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={previewMode === mode}
+                disabled={mode === 'lattice' && !canShowLattice}
+                onClick={() => setPreviewMode(mode)}
+                className={`rounded-full border px-2 py-0.5 text-[10px] transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                  previewMode === mode
+                    ? 'border-sky-500/50 bg-sky-500/10 text-sky-300'
+                    : 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
 
           {previewMode === 'lattice' && canShowLattice ? (
             <LatticePreview lattice={lattice} symbols={entries.map((entry) => entry.symbol)} />
+          ) : previewMode === 'formation' ? (
+            <FormationPlayer
+              graph={graph}
+              enthalpyKjMol={evaluation.thermodynamics.metrics.enthalpyKjMol.value}
+            />
           ) : (
             <StructurePreview graph={graph} title={`${formatMix(mix)} structure`} />
           )}
