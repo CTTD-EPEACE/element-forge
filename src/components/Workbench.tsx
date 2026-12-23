@@ -1,14 +1,16 @@
 import type { DragEvent } from 'react'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { elementsBySymbol } from '../data/elements'
 import { evaluateMix } from '../engine/evaluate'
 import { distinctElements, formatMix, totalAtoms } from '../engine/mix'
 import { buildSceneGraph } from '../scene/graph'
+import LatticePreview from '../scene/LatticePreview'
 import StructurePreview from '../scene/StructurePreview'
 import { useWorkbench } from '../store/workbench'
 
 export default function Workbench() {
   const { entries, add, increment, decrement, remove, clear } = useWorkbench()
+  const [previewMode, setPreviewMode] = useState<'structure' | 'lattice'>('structure')
 
   const mix = { entries }
   const atomCount = totalAtoms(mix)
@@ -17,10 +19,17 @@ export default function Workbench() {
     0,
   )
 
-  const graph = useMemo(() => {
-    if (entries.length === 0) return null
-    return buildSceneGraph(evaluateMix({ entries }))
-  }, [entries])
+  const evaluation = useMemo(
+    () => (entries.length === 0 ? null : evaluateMix({ entries })),
+    [entries],
+  )
+  const graph = useMemo(
+    () => (evaluation ? buildSceneGraph(evaluation) : null),
+    [evaluation],
+  )
+  const lattice = evaluation?.structure.lattice.value
+  const canShowLattice =
+    lattice !== undefined && lattice !== 'unknown' && lattice !== 'amorphous'
 
   function handleDrop(event: DragEvent<HTMLDivElement>) {
     event.preventDefault()
@@ -113,12 +122,34 @@ export default function Workbench() {
         )}
       </div>
 
-      {graph && (
-        <StructurePreview
-          graph={graph}
-          title={`${formatMix(mix)} structure`}
-          className="mt-3"
-        />
+      {graph && evaluation && (
+        <div className="mt-3">
+          {canShowLattice && (
+            <div role="group" aria-label="Preview mode" className="mb-1 flex gap-1">
+              {(['structure', 'lattice'] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  aria-pressed={previewMode === mode}
+                  onClick={() => setPreviewMode(mode)}
+                  className={`rounded-full border px-2 py-0.5 text-[10px] capitalize transition ${
+                    previewMode === mode
+                      ? 'border-sky-500/50 bg-sky-500/10 text-sky-300'
+                      : 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200'
+                  }`}
+                >
+                  {mode === 'structure' ? 'Molecular' : 'Lattice'}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {previewMode === 'lattice' && canShowLattice ? (
+            <LatticePreview lattice={lattice} symbols={entries.map((entry) => entry.symbol)} />
+          ) : (
+            <StructurePreview graph={graph} title={`${formatMix(mix)} structure`} />
+          )}
+        </div>
       )}
     </section>
   )

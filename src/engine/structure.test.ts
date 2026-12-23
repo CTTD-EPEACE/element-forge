@@ -57,4 +57,14 @@ describe('analyzeStructure', () => {
     const input = mix(['Fe', 2], ['O', 3], ['C', 1])
     expect(analyze(input)).toEqual(analyze(input))
   })
+
+  it('guesses the lattice from the periodic position', () => {
+    expect(analyze(mix(['Fe', 1])).lattice.value).toBe('bcc')
+    expect(analyze(mix(['Cu', 1])).lattice.value).toBe('fcc')
+    expect(analyze(mix(['Mg', 1])).lattice.value).toBe('hcp')
+  })
+
+  it('guesses rock-salt for a 1:1 metal halide', () => {
+    expect(analyze(mix(['Na', 1], ['Cl', 1])).lattice.value).toBe('rock-salt')
+  })
 })

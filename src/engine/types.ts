@@ -121,6 +121,20 @@ export const MOLECULAR_SHAPES = [
 ] as const
 export type MolecularShape = (typeof MOLECULAR_SHAPES)[number]
 
+/** Crystal-lattice guesses from the structural metrics (EF-19 / EF-28). */
+export const LATTICE_TYPES = [
+  'fcc',
+  'bcc',
+  'hcp',
+  'diamond',
+  'rock-salt',
+  'perovskite',
+  'simple-cubic',
+  'amorphous',
+  'unknown',
+] as const
+export type LatticeType = (typeof LATTICE_TYPES)[number]
+
 export interface MolecularGeometry {
   /** Electron-domain geometry from the steric number. */
   vsepr: VseprGeometry
