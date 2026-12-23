@@ -578,6 +578,34 @@ export interface ConfidenceReport {
   provenance: ProvenanceReport
 }
 
+/* -------------------------------------------------------------------------- */
+/* Electron shifts                                                            */
+/* -------------------------------------------------------------------------- */
+
+/** One bond's signed electron shift, with provenance. */
+export interface ElectronShift {
+  /** Element symbols in canonical order. Positive shift = toward the second. */
+  pair: [string, string]
+  /** Signed electrons moved toward the second atom (negative = toward the first). */
+  shift: number
+  bondOrder: number
+  /** True when the shift contradicts electronegativity or uses an exotic state. */
+  exotic: boolean
+  confidence: Confidence
+  source: string
+}
+
+export interface ElectronShiftResult {
+  bonds: ElectronShift[]
+  /** Accumulated partial charge per element symbol (per-atom average, electrons). */
+  partialCharges: Record<string, number>
+  /** Sum of count x partialCharge; must be ~0 if charge is conserved. */
+  netCharge: number
+  conserved: boolean
+  /** Elements whose bonds carry an exotic shift. */
+  exoticElements: string[]
+}
+
 export interface ElementSummary {
   symbol: string
   name: string
@@ -627,6 +655,8 @@ export interface CombinationResult {
   reality: RealityCheck
   /** Chemistry verdict reconciled with reality (EF-67). */
   verdict: VerdictReconciliation
+  /** Signed electron shifts and accumulated partial charges (EF-34). */
+  electronShifts: ElectronShiftResult
   warnings: EngineWarning[]
   /** Informational hazard flags with severity and a permanent disclaimer (EF-23). */
   hazards: HazardReport

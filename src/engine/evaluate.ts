@@ -9,6 +9,7 @@
 import { classifyBonds, type BondResult } from './bonding'
 import { buildConfidenceReport } from './confidence'
 import { classifyElectronic, type ElectronicResult } from './electronic'
+import { analyzeElectronShifts, type ElectronShiftAnalysis } from './electronShift'
 import { collectHazards } from './hazards'
 import { classifyMaterial, type MaterialResult } from './material'
 import { formatMix, normalizeMix, type ElementMix } from './mix'
@@ -34,6 +35,7 @@ export interface EngineEvaluation {
   formula: string
   oxidation: OxidationResult
   bonding: BondResult
+  electronShifts: ElectronShiftAnalysis
   structure: StructuralResult
   material: MaterialResult
   electronic: ElectronicResult
@@ -57,6 +59,7 @@ export interface EngineEvaluation {
 export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): EngineEvaluation {
   const oxidation = assignOxidationStates(mix, options.forcedOxidationStates)
   const bonding = classifyBonds(mix, oxidation.assignments)
+  const electronShifts = analyzeElectronShifts({ mix, oxidation, bonding })
   const structure = analyzeStructure({ mix, oxidation, bonding })
   const material = classifyMaterial({ mix, oxidation, bonding })
   const electronic = classifyElectronic({ mix, bonding, material })
@@ -93,6 +96,7 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
     formula: formatMix(mix),
     oxidation,
     bonding,
+    electronShifts,
     structure,
     material,
     electronic,
@@ -107,6 +111,7 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
     warnings: [
       ...oxidation.warnings,
       ...bonding.warnings,
+      ...electronShifts.warnings,
       ...thermodynamics.warnings,
       ...plausibility.warnings,
       ...material.warnings,
