@@ -60,7 +60,7 @@ export default function App() {
             ♥ Donate
           </button>
           <span className="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs text-amber-700">
-            v1.0.0 - research preview
+            v1.0.1 - research preview
           </span>
         </div>
       </header>

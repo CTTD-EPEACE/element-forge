@@ -8,7 +8,7 @@ describe('App header', () => {
     const header = screen.getByRole('banner')
     expect(within(header).getByRole('link', { name: 'Docs' })).toHaveAttribute('href', '/docs/')
     expect(within(header).getByRole('button', { name: /donate/i })).toBeInTheDocument()
-    expect(within(header).getByText('v1.0.0 - research preview')).toBeInTheDocument()
+    expect(within(header).getByText('v1.0.1 - research preview')).toBeInTheDocument()
   })
 
   it('includes the footer and opens the donation dialog', () => {
