@@ -2,9 +2,11 @@ import type { DragEvent } from 'react'
 import { useMemo, useState } from 'react'
 import { elementsBySymbol } from '../data/elements'
 import { DEFAULT_CONDITIONS, type ExperimentConditions } from '../engine/conditions'
+import { MAX_COMPARE, addPin, movePin, removePin } from '../engine/compare'
 import { evaluateMix } from '../engine/evaluate'
 import { distinctElements, formatMix, totalAtoms } from '../engine/mix'
 import { buildSceneGraph } from '../scene/graph'
+import CompareTray from '../scene/CompareTray'
 import FactorDashboard from '../scene/FactorDashboard'
 import FormationPlayer from '../scene/FormationPlayer'
 import LatticePreview from '../scene/LatticePreview'
@@ -20,10 +22,18 @@ import { useWorkbench, type WorkbenchEntry } from '../store/workbench'
 export default function Workbench() {
   const { entries, add, increment, decrement, remove, clear } = useWorkbench()
   const [previewMode, setPreviewMode] = useState<
-    'structure' | 'lattice' | 'formation' | 'factors' | 'verdict' | 'diff' | 'progress'
+    | 'structure'
+    | 'lattice'
+    | 'formation'
+    | 'factors'
+    | 'verdict'
+    | 'diff'
+    | 'progress'
+    | 'compare'
   >('structure')
   const [baselineEntries, setBaselineEntries] = useState<WorkbenchEntry[] | null>(null)
   const [conditions, setConditions] = useState<ExperimentConditions>({ ...DEFAULT_CONDITIONS })
+  const [pins, setPins] = useState<ReturnType<typeof evaluateMix>[]>([])
 
   const mix = { entries }
   const atomCount = totalAtoms(mix)
@@ -156,6 +166,7 @@ export default function Workbench() {
                 ['factors', 'Factors'],
                 ['verdict', 'Verdict'],
                 ['diff', 'Diff'],
+                ['compare', 'Compare'],
               ] as const
             ).map(([mode, label]) => (
               <button
@@ -211,6 +222,27 @@ export default function Workbench() {
                   Add elements, set a baseline, then change the mix to see what changed.
                 </p>
               )}
+            </div>
+          ) : previewMode === 'compare' ? (
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPins((current) => addPin(current, evaluation))}
+                  disabled={pins.length >= MAX_COMPARE}
+                  className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500 disabled:opacity-40"
+                >
+                  Pin current result
+                </button>
+                <span className="text-[10px] text-slate-500">
+                  {pins.length}/{MAX_COMPARE} pinned · pin 2-4 mixes, then compare
+                </span>
+              </div>
+              <CompareTray
+                pins={pins}
+                onRemove={(runId) => setPins((current) => removePin(current, runId))}
+                onMove={(runId, direction) => setPins((current) => movePin(current, runId, direction))}
+              />
             </div>
           ) : (
             <StructurePreview
