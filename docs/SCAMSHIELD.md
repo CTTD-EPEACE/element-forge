@@ -1,7 +1,10 @@
 # ScamShield-AI integration
 
-Element Forge includes an optional URL / message check powered by
-[ScamShield-AI](https://scamshield.epeace.in/app).
+Element Forge uses [ScamShield-AI](https://scamshield.epeace.in/app) as a
+server-side guard: the API route `POST /api/scamshield/scan` is available for
+protecting the application from anonymous abuse. There is **no user-facing
+checker** in the app (the earlier Shield preview mode was removed at the
+owner's request).
 
 ## Security model
 

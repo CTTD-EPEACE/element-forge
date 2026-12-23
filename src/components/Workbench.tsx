@@ -18,7 +18,6 @@ import MatterStatePanel from '../scene/MatterStatePanel'
 import ReactionProgress from '../scene/ReactionProgress'
 import ReportPanel from '../scene/ReportPanel'
 import ResultBrowser from '../scene/ResultBrowser'
-import ShieldCheck from '../scene/ShieldCheck'
 import StructurePreview from '../scene/StructurePreview'
 import DiffPlayer from '../scene/DiffPlayer'
 import ExportPanel from '../scene/ExportPanel'
@@ -46,7 +45,6 @@ export default function Workbench() {
     | 'browser'
     | 'collections'
     | 'report'
-    | 'shield'
   >('structure')
   const [baselineEntries, setBaselineEntries] = useState<WorkbenchEntry[] | null>(null)
   const [conditions, setConditions] = useState<ExperimentConditions>({ ...DEFAULT_CONDITIONS })
@@ -230,7 +228,6 @@ export default function Workbench() {
                 ['browser', 'Browser'],
                 ['collections', 'Collections'],
                 ['report', 'Report'],
-                ['shield', 'Shield'],
               ] as const
             ).map(([mode, label]) => (
               <button
@@ -404,8 +401,6 @@ export default function Workbench() {
                 }
               />
             </div>
-          ) : previewMode === 'shield' ? (
-            <ShieldCheck />
           ) : (
             <StructurePreview
               graph={graph}
