@@ -50,6 +50,7 @@ Hazard flags are informational only: consult the substance safety data sheet
   author = {{CTTD EPEACE PRIVATE LIMITED}},
   year   = {2026},
   note   = {Research tool},
+  doi    = {10.5281/zenodo.25580360},
   url    = {https://github.com/CTTD-EPEACE/element-forge}
 }
 ```

@@ -4,6 +4,15 @@ All notable changes to Element Forge are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-23
+
+- Published the Zenodo archive and DOI: `10.5281/zenodo.25580360`
+  (https://zenodo.org/records/25580360).
+- Recorded the DOI in `CITATION.cff`, the README badge and the release notes.
+- Made the repository and the GitHub Pages demo public
+  (https://cttd-epeace.github.io/element-forge/).
+- No application behaviour changed.
+
 ## [1.0.0] - 2026-12-23
 
 First citable research-preview release. Live at

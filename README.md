@@ -1,6 +1,6 @@
 # Element Forge
 
-[![DOI](https://img.shields.io/badge/DOI-pending-lightgrey)](#citation)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25580360-blue)](https://doi.org/10.5281/zenodo.25580360)
 
 > Forge elements into combinations and explore the outputs in 3D.
 
@@ -87,6 +87,7 @@ after the first Zenodo deposit):
   author = {{CTTD EPEACE PRIVATE LIMITED}},
   year   = {2026},
   note   = {Research tool},
+  doi    = {10.5281/zenodo.25580360},
   url    = {https://github.com/CTTD-EPEACE/element-forge}
 }
 ```

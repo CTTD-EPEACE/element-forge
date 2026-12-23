@@ -1,13 +1,14 @@
 cff-version: 1.2.0
 message: "If you use Element Forge in research, please cite this repository (and the release DOI once published on Zenodo)."
 title: Element Forge
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-23
 abstract: >-
   A browser-based research tool for exploring elemental
   combinations with heuristic chemistry metrics and interactive 3D scenes.
 type: software
 license: PolyForm-Noncommercial-1.0.0
+doi: 10.5281/zenodo.25580360
 repository-code: "https://github.com/CTTD-EPEACE/element-forge"
 url: "https://eforge.cegcorp.org"
 authors:

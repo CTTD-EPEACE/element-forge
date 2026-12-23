@@ -1,7 +1,10 @@
-# Element Forge v1.0.0 - research preview
+# Element Forge v1.0.1 - research preview
 
 Element Forge is a browser-based research tool for exploring elemental
 combinations with heuristic chemistry metrics and interactive 3D scenes.
+
+**Archived release - DOI: [10.5281/zenodo.25580360](https://doi.org/10.5281/zenodo.25580360)**
+([Zenodo record](https://zenodo.org/records/25580360))
 
 ## Highlights
 
@@ -28,8 +31,7 @@ combinations with heuristic chemistry metrics and interactive 3D scenes.
 
 - Public app: https://eforge.cegcorp.org/
 - Documentation: https://eforge.cegcorp.org/docs/
-- GitHub Pages build (organization members; the repository is private):
-  https://silver-adventure-okjmp53.pages.github.io/
+- GitHub Pages build: https://cttd-epeace.github.io/element-forge/
 
 ## Known limitations
 
@@ -38,10 +40,20 @@ combinations with heuristic chemistry metrics and interactive 3D scenes.
 - Hazard flags are informational and incomplete.
 - Some superheavy-element values are interpolated from the source datasets.
 
-## Citation and DOI
+## Citation
 
-`CITATION.cff` is ready. A DOI is pending the Zenodo deposit (see
-`docs/RELEASING.md`); it will be added here and to the README once minted.
+```bibtex
+@software{element_forge,
+  title  = {Element Forge},
+  author = {{CTTD EPEACE PRIVATE LIMITED}},
+  year   = {2026},
+  note   = {Research tool},
+  doi    = {10.5281/zenodo.25580360},
+  url    = {https://github.com/CTTD-EPEACE/element-forge}
+}
+```
+
+`CITATION.cff` carries the same metadata.
 
 ## Safety
 
