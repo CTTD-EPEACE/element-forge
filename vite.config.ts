@@ -1,6 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 // https://vite.dev/config/
 export default defineConfig(() => ({
@@ -11,6 +11,8 @@ export default defineConfig(() => ({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
+    // The Playwright specs run under `npm run test:e2e`, not Vitest.
+    exclude: [...configDefaults.exclude, 'e2e/**'],
     // The element dataset is large; few workers keep memory bounded locally.
     minWorkers: 1,
     maxWorkers: 2,
