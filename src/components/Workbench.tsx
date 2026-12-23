@@ -9,6 +9,7 @@ import type { RankedResult } from '../engine/ranking'
 import { buildResultSet } from '../engine/resultSet'
 import { track } from '../lib/analytics'
 import { buildSceneGraph } from '../scene/graph'
+import CollectionPanel from '../scene/CollectionPanel'
 import CompareTray from '../scene/CompareTray'
 import FactorDashboard from '../scene/FactorDashboard'
 import FormationPlayer from '../scene/FormationPlayer'
@@ -41,6 +42,7 @@ export default function Workbench() {
     | 'history'
     | 'states'
     | 'browser'
+    | 'collections'
   >('structure')
   const [baselineEntries, setBaselineEntries] = useState<WorkbenchEntry[] | null>(null)
   const [conditions, setConditions] = useState<ExperimentConditions>({ ...DEFAULT_CONDITIONS })
@@ -222,6 +224,7 @@ export default function Workbench() {
                 ['history', 'History'],
                 ['states', 'States'],
                 ['browser', 'Browser'],
+                ['collections', 'Collections'],
               ] as const
             ).map(([mode, label]) => (
               <button
@@ -370,6 +373,15 @@ export default function Workbench() {
                 />
               )}
             </div>
+          ) : previewMode === 'collections' ? (
+            <CollectionPanel
+              manifest={evaluation.manifest}
+              label={evaluation.formula}
+              onRestore={(manifest) => {
+                setEntries(manifest.inputs.entries)
+                setConditions(manifest.conditions)
+              }}
+            />
           ) : (
             <StructurePreview
               graph={graph}
