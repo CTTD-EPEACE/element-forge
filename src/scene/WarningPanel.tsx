@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import type { EngineWarning, WarningSeverity } from '../engine/types'
 import { HAZARD_FLAG_CAVEAT } from '../engine/disclaimers'
 import { groupWarnings, WARNING_SEVERITY_LABELS } from '../engine/warnings'
+import { docsUrl } from '../lib/urls'
 
 const SEVERITIES: WarningSeverity[] = ['exotic', 'caution', 'info']
 
@@ -105,7 +106,7 @@ export default function WarningPanel({ warnings, title = 'Warnings' }: WarningPa
 
       <p className="mt-1 text-[11px] text-slate-500">
         {HAZARD_FLAG_CAVEAT}{' '}
-        <a href="/docs/FAQ.html" className="text-sky-700 hover:underline">
+        <a href={docsUrl('FAQ.html')} className="text-sky-700 hover:underline">
           Read the safety notes
         </a>
       </p>

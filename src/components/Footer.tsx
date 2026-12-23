@@ -1,3 +1,5 @@
+import { docsUrl } from '../lib/urls'
+
 const ORGANISATION_URL = 'https://www.cttdepeace.com'
 
 /** Applications and properties of the organisation, mirrored from the games site. */
@@ -18,7 +20,7 @@ export default function Footer() {
       <nav aria-label="Our applications">
         <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1">
           <li>
-            <a href="/docs/" className="text-[11px] text-sky-700 hover:underline">
+            <a href={docsUrl()} className="text-[11px] text-sky-700 hover:underline">
               Docs
             </a>
           </li>
@@ -39,7 +41,7 @@ export default function Footer() {
 
       <p className="mt-2 text-center text-[11px] text-slate-500">
         Heuristic estimates, not laboratory results - not synthesis instructions.{' '}
-        <a href="/docs/FAQ.html" className="text-sky-700 hover:underline">
+        <a href={docsUrl('FAQ.html')} className="text-sky-700 hover:underline">
           Read the limitations
         </a>
       </p>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { FULL_DISCLAIMER } from '../engine/disclaimers'
+import { docsUrl } from '../lib/urls'
 
 const STORAGE_KEY = 'element-forge:notice-dismissed:v1'
 
@@ -26,7 +27,7 @@ export default function ResearchNotice() {
     >
       <div className="flex flex-wrap items-start gap-2">
         <p className="min-w-0 flex-1">{FULL_DISCLAIMER}</p>
-        <a href="/docs/FAQ.html" className="shrink-0 text-sky-700 hover:underline">
+        <a href={docsUrl('FAQ.html')} className="shrink-0 text-sky-700 hover:underline">
           Read more
         </a>
         <button
