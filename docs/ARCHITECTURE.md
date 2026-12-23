@@ -105,6 +105,19 @@ Quality starts from the atom count and steps down when the measured FPS stays
 below 40, recovering above 55 - never beyond what the atom count allows. A
 dev-only FPS / instance monitor is drawn inside the canvas.
 
+## Session history
+
+Recorded runs are kept in `localStorage` (`element-forge:history:v1`) by
+`src/engine/history.ts`:
+
+- at most **25** runs are stored; re-recording a run moves it to the front
+  instead of duplicating it,
+- when the storage quota is exceeded the oldest half is dropped and saved
+  instead (bounded eviction),
+- each entry keeps the full run manifest, so restoring a run reproduces its
+  exact result (`runId`),
+- the whole log can be exported as versioned JSON.
+
 ## Folder layout
 
 ```

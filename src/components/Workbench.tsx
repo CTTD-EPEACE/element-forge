@@ -14,6 +14,7 @@ import ReactionProgress from '../scene/ReactionProgress'
 import StructurePreview from '../scene/StructurePreview'
 import DiffPlayer from '../scene/DiffPlayer'
 import ExportPanel from '../scene/ExportPanel'
+import HistoryPanel from '../scene/HistoryPanel'
 import VerdictPanel from '../scene/VerdictPanel'
 import WarningBadges from '../scene/WarningBadges'
 import WarningPanel from '../scene/WarningPanel'
@@ -32,6 +33,7 @@ export default function Workbench() {
     | 'progress'
     | 'compare'
     | 'export'
+    | 'history'
   >('structure')
   const [baselineEntries, setBaselineEntries] = useState<WorkbenchEntry[] | null>(null)
   const [conditions, setConditions] = useState<ExperimentConditions>({ ...DEFAULT_CONDITIONS })
@@ -170,6 +172,7 @@ export default function Workbench() {
                 ['diff', 'Diff'],
                 ['compare', 'Compare'],
                 ['export', 'Export'],
+                ['history', 'History'],
               ] as const
             ).map(([mode, label]) => (
               <button
@@ -249,6 +252,14 @@ export default function Workbench() {
             </div>
           ) : previewMode === 'export' ? (
             <ExportPanel
+              evaluation={evaluation}
+              onRestore={(manifest) => {
+                setEntries(manifest.inputs.entries)
+                setConditions(manifest.conditions)
+              }}
+            />
+          ) : previewMode === 'history' ? (
+            <HistoryPanel
               evaluation={evaluation}
               onRestore={(manifest) => {
                 setEntries(manifest.inputs.entries)
