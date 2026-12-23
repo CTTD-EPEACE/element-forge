@@ -274,6 +274,8 @@ function exoticWarning(entry: Entry, candidate: Candidate): EngineWarning {
         after: candidate.state,
       },
     ],
+    atoms: [entry.symbol],
+    explanationKey: 'exotic-oxidation-state',
   }
 }
 

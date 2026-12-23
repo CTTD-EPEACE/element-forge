@@ -190,6 +190,10 @@ export interface EngineWarning {
   why: string
   /** What changed because of it - the animation diffs these. */
   changes: WarningChange[]
+  /** Elements involved, when the rule knows them (drives the 3D halo). */
+  atoms?: string[]
+  /** Stable key for the explanation template (EF-42). */
+  explanationKey?: string
 }
 
 /* -------------------------------------------------------------------------- */

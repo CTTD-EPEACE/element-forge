@@ -22,6 +22,8 @@ interface MoleculeSvgProps {
   height?: number
   title?: string
   downloadable?: boolean
+  /** Element symbols to ring in yellow (atoms named by a warning). */
+  warnedAtoms?: string[]
 }
 
 type Point = [number, number]
@@ -33,6 +35,7 @@ export default function MoleculeSvg({
   height = 200,
   title = 'Molecule',
   downloadable = true,
+  warnedAtoms = [],
 }: MoleculeSvgProps) {
   const svgRef = useRef<SVGSVGElement>(null)
 
@@ -129,6 +132,17 @@ export default function MoleculeSvg({
               return (
                 <g key={atom.id}>
                   <circle cx={point[0]} cy={point[1]} r={radius} fill={color} stroke="#0f172a" strokeWidth={1} />
+                  {warnedAtoms.includes(atom.symbol) && (
+                    <circle
+                      cx={point[0]}
+                      cy={point[1]}
+                      r={radius + 3}
+                      fill="none"
+                      stroke="#facc15"
+                      strokeWidth={1.5}
+                      strokeDasharray="3 2"
+                    />
+                  )}
                   <text
                     x={point[0]}
                     y={point[1] + 3}

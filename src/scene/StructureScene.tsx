@@ -1,6 +1,8 @@
 import { OrbitControls } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useMemo, useRef, useState } from 'react'
+import type { EngineWarning } from '../engine/types'
+import { warnedAtoms } from '../engine/warnings'
 import AtomInstances from './AtomInstances'
 import BondInstances from './BondInstances'
 import type { SceneGraph } from './graph'
@@ -11,6 +13,7 @@ import type { PaletteId } from './palettes'
 import PerformanceGuard from './PerformanceGuard'
 import { clampQuality, qualityForAtomCount, QUALITY_PRESETS, type QualityLevel } from './quality'
 import StatsMonitor from './StatsMonitor'
+import WarningHalos from './WarningHalos'
 
 export interface StructureSceneProps {
   graph: SceneGraph
@@ -19,6 +22,8 @@ export interface StructureSceneProps {
   controls?: boolean
   /** Metric labels to billboard over the atoms. */
   labels?: MetricLabel[]
+  /** Warnings whose atoms get a yellow halo. */
+  warnings?: EngineWarning[]
   /** Reports camera zoom (1 = default) so the UI can declutter labels. */
   onZoomChange?: (zoomLevel: number) => void
 }
@@ -45,6 +50,7 @@ export default function StructureScene({
   autoRotate = true,
   controls = true,
   labels = [],
+  warnings = [],
   onZoomChange,
 }: StructureSceneProps) {
   const [qualityOverride, setQualityOverride] = useState<QualityLevel | null>(null)
@@ -68,6 +74,13 @@ export default function StructureScene({
     [labels, shownIds],
   )
 
+  const haloAtoms = useMemo(() => {
+    const flagged = new Set(warnedAtoms(warnings))
+    return shown.atoms
+      .filter((atom) => flagged.has(atom.symbol))
+      .map((atom) => ({ position: atom.position, radius: atom.radius }))
+  }, [shown, warnings])
+
   return (
     <>
       <ambientLight intensity={0.45} />
@@ -80,6 +93,7 @@ export default function StructureScene({
         outline={settings.outline}
       />
       <BondInstances bonds={bonds} radialSegments={settings.bondRadialSegments} />
+      <WarningHalos atoms={haloAtoms} />
 
       <MetricLabels labels={shownLabels} />
       {onZoomChange && <ZoomWatcher onChange={onZoomChange} />}

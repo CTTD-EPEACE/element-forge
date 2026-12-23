@@ -243,6 +243,8 @@ export function classifyBonds(
               after: order,
             },
           ],
+          atoms: [a.symbol, b.symbol],
+          explanationKey: 'negative-bond-order',
         })
       }
 

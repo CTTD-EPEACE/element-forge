@@ -9,6 +9,8 @@ import FormationPlayer from '../scene/FormationPlayer'
 import LatticePreview from '../scene/LatticePreview'
 import StructurePreview from '../scene/StructurePreview'
 import VerdictPanel from '../scene/VerdictPanel'
+import WarningBadges from '../scene/WarningBadges'
+import WarningPanel from '../scene/WarningPanel'
 import { useWorkbench } from '../store/workbench'
 
 export default function Workbench() {
@@ -168,7 +170,25 @@ export default function Workbench() {
           ) : previewMode === 'verdict' ? (
             <VerdictPanel evaluation={evaluation} />
           ) : (
-            <StructurePreview graph={graph} title={`${formatMix(mix)} structure`} />
+            <StructurePreview
+              graph={graph}
+              title={`${formatMix(mix)} structure`}
+              warnings={evaluation.warnings}
+            />
+          )}
+
+          <div className="mt-1">
+            <WarningBadges warnings={evaluation.warnings} />
+          </div>
+          {evaluation.warnings.length > 0 && (
+            <details className="mt-1">
+              <summary className="cursor-pointer text-[10px] text-slate-500 hover:text-slate-300">
+                Warning details
+              </summary>
+              <div className="mt-1">
+                <WarningPanel warnings={evaluation.warnings} />
+              </div>
+            </details>
           )}
         </div>
       )}

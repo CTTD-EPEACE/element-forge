@@ -1,5 +1,7 @@
 import { Canvas } from '@react-three/fiber'
 import { useMemo, useState } from 'react'
+import type { EngineWarning } from '../engine/types'
+import { warnedAtoms } from '../engine/warnings'
 import type { SceneGraph } from './graph'
 import {
   buildMetricLabels,
@@ -21,6 +23,8 @@ interface StructurePreviewProps {
   graph: SceneGraph
   title?: string
   className?: string
+  /** Warnings whose atoms are highlighted (3D halo / SVG ring). */
+  warnings?: EngineWarning[]
 }
 
 /**
@@ -31,6 +35,7 @@ export default function StructurePreview({
   graph,
   title = 'Structure preview',
   className = '',
+  warnings = [],
 }: StructurePreviewProps) {
   const [palette, setPalette] = useState<PaletteId>('cpk')
   const [groups, setGroups] = useState<LabelGroup[]>([...LABEL_GROUPS])
@@ -68,11 +73,17 @@ export default function StructurePreview({
               graph={laidOut}
               palette={palette}
               labels={visibleLabels}
+              warnings={warnings}
               onZoomChange={setZoomLevel}
             />
           </Canvas>
         ) : (
-          <MoleculeSvg graph={laidOut} palette={palette} title={`${title} diagram`} />
+          <MoleculeSvg
+            graph={laidOut}
+            palette={palette}
+            title={`${title} diagram`}
+            warnedAtoms={warnedAtoms(warnings)}
+          />
         )}
       </div>
 

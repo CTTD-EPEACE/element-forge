@@ -141,6 +141,8 @@ export function analyzeElectronShifts({
           after: assignment.state,
         },
       ],
+      atoms: [assignment.symbol],
+      explanationKey: 'exotic-oxidation-state',
     })
   }
 
