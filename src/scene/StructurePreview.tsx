@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber'
 import { useMemo, useState } from 'react'
 import type { SceneGraph } from './graph'
+import { forceLayout } from './layout'
 import { colorForElement, type PaletteId } from './palettes'
 import SceneLegend from './SceneLegend'
 import StructureScene from './StructureScene'
@@ -20,6 +21,7 @@ export default function StructurePreview({
 }: StructurePreviewProps) {
   const [palette, setPalette] = useState<PaletteId>('cpk')
   const webgl = useMemo(() => supportsWebGL(), [])
+  const laidOut = useMemo(() => forceLayout(graph, { seed: 1 }), [graph])
 
   return (
     <div className={`rounded-lg border border-slate-800 bg-slate-900/40 p-2 ${className}`}>
@@ -35,14 +37,14 @@ export default function StructurePreview({
       <div className="h-44 overflow-hidden rounded-md bg-slate-950/60">
         {webgl ? (
           <Canvas camera={{ position: [0, 2, 8], fov: 45 }} dpr={[1, 2]}>
-            <StructureScene graph={graph} palette={palette} />
+            <StructureScene graph={laidOut} palette={palette} />
           </Canvas>
         ) : (
-          <StructureFallback graph={graph} palette={palette} />
+          <StructureFallback graph={laidOut} palette={palette} />
         )}
       </div>
 
-      <SceneLegend graph={graph} palette={palette} onPaletteChange={setPalette} />
+      <SceneLegend graph={laidOut} palette={palette} onPaletteChange={setPalette} />
     </div>
   )
 }
