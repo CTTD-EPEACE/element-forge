@@ -4,6 +4,7 @@ import { elementsBySymbol } from '../data/elements'
 import { evaluateMix } from '../engine/evaluate'
 import { distinctElements, formatMix, totalAtoms } from '../engine/mix'
 import { buildSceneGraph } from '../scene/graph'
+import FactorDashboard from '../scene/FactorDashboard'
 import FormationPlayer from '../scene/FormationPlayer'
 import LatticePreview from '../scene/LatticePreview'
 import StructurePreview from '../scene/StructurePreview'
@@ -11,7 +12,9 @@ import { useWorkbench } from '../store/workbench'
 
 export default function Workbench() {
   const { entries, add, increment, decrement, remove, clear } = useWorkbench()
-  const [previewMode, setPreviewMode] = useState<'structure' | 'lattice' | 'formation'>('structure')
+  const [previewMode, setPreviewMode] = useState<
+    'structure' | 'lattice' | 'formation' | 'factors'
+  >('structure')
 
   const mix = { entries }
   const atomCount = totalAtoms(mix)
@@ -131,6 +134,7 @@ export default function Workbench() {
                 ['structure', 'Molecular'],
                 ['lattice', 'Lattice'],
                 ['formation', 'Formation'],
+                ['factors', 'Factors'],
               ] as const
             ).map(([mode, label]) => (
               <button
@@ -157,6 +161,8 @@ export default function Workbench() {
               graph={graph}
               enthalpyKjMol={evaluation.thermodynamics.metrics.enthalpyKjMol.value}
             />
+          ) : previewMode === 'factors' ? (
+            <FactorDashboard evaluation={evaluation} />
           ) : (
             <StructurePreview graph={graph} title={`${formatMix(mix)} structure`} />
           )}
