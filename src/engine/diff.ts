@@ -54,6 +54,8 @@ export interface WarningDelta {
   change: 'added' | 'removed'
   title: string
   severity: WarningSeverity
+  /** Elements involved, when the warning knows them. */
+  atoms: string[]
 }
 
 export interface EvaluationDiff {
@@ -194,12 +196,12 @@ function warningDeltas(before: EngineEvaluation, after: EngineEvaluation): Warni
 
   for (const [id, warning] of beforeSet) {
     if (!afterSet.has(id)) {
-      deltas.push({ code: warning.code, change: 'removed', title: warning.title, severity: warning.severity })
+      deltas.push({ code: warning.code, change: 'removed', title: warning.title, severity: warning.severity, atoms: warning.atoms ?? [] })
     }
   }
   for (const [id, warning] of afterSet) {
     if (!beforeSet.has(id)) {
-      deltas.push({ code: warning.code, change: 'added', title: warning.title, severity: warning.severity })
+      deltas.push({ code: warning.code, change: 'added', title: warning.title, severity: warning.severity, atoms: warning.atoms ?? [] })
     }
   }
   return deltas.sort(

@@ -5,10 +5,12 @@ import type { Vec3 } from './graph'
 
 interface WarningHalosProps {
   atoms: { position: Vec3; radius: number }[]
+  /** Ring colour (defaults to the warning yellow). */
+  color?: string
 }
 
-/** Yellow rings around atoms touched by a warning (EF-35). */
-export default function WarningHalos({ atoms }: WarningHalosProps) {
+/** Rings around atoms touched by a warning or a diff (EF-35 / EF-37). */
+export default function WarningHalos({ atoms, color = '#facc15' }: WarningHalosProps) {
   const mesh = useRef<InstancedMesh>(null)
 
   useLayoutEffect(() => {
@@ -31,7 +33,7 @@ export default function WarningHalos({ atoms }: WarningHalosProps) {
   return (
     <instancedMesh ref={mesh} args={[undefined, undefined, atoms.length]} frustumCulled={false}>
       <torusGeometry args={[1, 0.05, 8, 32]} />
-      <meshBasicMaterial color="#facc15" transparent opacity={0.85} />
+      <meshBasicMaterial color={color} transparent opacity={0.85} />
     </instancedMesh>
   )
 }

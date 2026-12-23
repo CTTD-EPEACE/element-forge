@@ -8,16 +8,18 @@ import FactorDashboard from '../scene/FactorDashboard'
 import FormationPlayer from '../scene/FormationPlayer'
 import LatticePreview from '../scene/LatticePreview'
 import StructurePreview from '../scene/StructurePreview'
+import DiffPlayer from '../scene/DiffPlayer'
 import VerdictPanel from '../scene/VerdictPanel'
 import WarningBadges from '../scene/WarningBadges'
 import WarningPanel from '../scene/WarningPanel'
-import { useWorkbench } from '../store/workbench'
+import { useWorkbench, type WorkbenchEntry } from '../store/workbench'
 
 export default function Workbench() {
   const { entries, add, increment, decrement, remove, clear } = useWorkbench()
   const [previewMode, setPreviewMode] = useState<
-    'structure' | 'lattice' | 'formation' | 'factors' | 'verdict'
+    'structure' | 'lattice' | 'formation' | 'factors' | 'verdict' | 'diff'
   >('structure')
+  const [baselineEntries, setBaselineEntries] = useState<WorkbenchEntry[] | null>(null)
 
   const mix = { entries }
   const atomCount = totalAtoms(mix)
@@ -29,6 +31,10 @@ export default function Workbench() {
   const evaluation = useMemo(
     () => (entries.length === 0 ? null : evaluateMix({ entries })),
     [entries],
+  )
+  const baselineEvaluation = useMemo(
+    () => (baselineEntries && baselineEntries.length > 0 ? evaluateMix({ entries: baselineEntries }) : null),
+    [baselineEntries],
   )
   const graph = useMemo(
     () => (evaluation ? buildSceneGraph(evaluation) : null),
@@ -139,6 +145,7 @@ export default function Workbench() {
                 ['formation', 'Formation'],
                 ['factors', 'Factors'],
                 ['verdict', 'Verdict'],
+                ['diff', 'Diff'],
               ] as const
             ).map(([mode, label]) => (
               <button
@@ -169,6 +176,30 @@ export default function Workbench() {
             <FactorDashboard evaluation={evaluation} />
           ) : previewMode === 'verdict' ? (
             <VerdictPanel evaluation={evaluation} />
+          ) : previewMode === 'diff' ? (
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setBaselineEntries(entries.map((entry) => ({ ...entry })))}
+                  className="rounded-full border border-slate-700 px-2 py-0.5 text-[10px] text-slate-300 hover:border-slate-500"
+                >
+                  Set baseline
+                </button>
+                <span className="text-[10px] text-slate-500">
+                  {baselineEntries
+                    ? `baseline: ${formatMix({ entries: baselineEntries })}`
+                    : 'no baseline yet - set one, then change the mix'}
+                </span>
+              </div>
+              {baselineEvaluation ? (
+                <DiffPlayer before={baselineEvaluation} after={evaluation} />
+              ) : (
+                <p className="text-[10px] text-slate-500">
+                  Add elements, set a baseline, then change the mix to see what changed.
+                </p>
+              )}
+            </div>
           ) : (
             <StructurePreview
               graph={graph}
