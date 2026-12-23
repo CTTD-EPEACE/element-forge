@@ -6,4 +6,23 @@
     container_name: element-forge-local
     ports:
       - "127.0.0.1:16871:80"
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - scamshield-proxy
+    restart: unless-stopped
+
+  # Server-side ScamShield-AI proxy. The key comes from the environment
+  # (.env, gitignored) and never reaches the browser.
+  scamshield-proxy:
+    image: node:22-bookworm-slim
+    container_name: element-forge-scamshield-proxy
+    working_dir: /app
+    volumes:
+      - ./:/app:ro
+    environment:
+      SCAMSHIELD_API_KEY: ${SCAMSHIELD_API_KEY:?set SCAMSHIELD_API_KEY in .env}
+      SCAMSHIELD_API_URL: ${SCAMSHIELD_API_URL:-https://scamshield.epeace.in}
+      PORT: 8788
+    command: node server/scamshield-proxy.ts
     restart: unless-stopped

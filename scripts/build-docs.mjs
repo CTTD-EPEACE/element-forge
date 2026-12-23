@@ -32,6 +32,7 @@ const PAGES = [
   ['RELEASING.md', 'Releasing'],
   ['TRADEMARK.md', 'Name & trademark'],
   ['DEPENDENCIES.md', 'Dependency licenses'],
+  ['SCAMSHIELD.md', 'ScamShield-AI integration'],
 ]
 
 const escapeHtml = (text) =>
