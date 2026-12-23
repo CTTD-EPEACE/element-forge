@@ -1,6 +1,6 @@
 import { OrbitControls } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import AtomInstances from './AtomInstances'
 import BondInstances from './BondInstances'
 import type { SceneGraph } from './graph'
@@ -8,12 +8,13 @@ import { atomInstances, bondSegments } from './instancing'
 import type { MetricLabel } from './labels'
 import MetricLabels from './MetricLabels'
 import type { PaletteId } from './palettes'
+import PerformanceGuard from './PerformanceGuard'
+import { clampQuality, qualityForAtomCount, QUALITY_PRESETS, type QualityLevel } from './quality'
+import StatsMonitor from './StatsMonitor'
 
 export interface StructureSceneProps {
   graph: SceneGraph
   palette?: PaletteId
-  /** Lower tessellation for small previews. */
-  lod?: 'high' | 'low'
   autoRotate?: boolean
   controls?: boolean
   /** Metric labels to billboard over the atoms. */
@@ -41,14 +42,31 @@ function ZoomWatcher({ onChange }: { onChange: (zoomLevel: number) => void }) {
 export default function StructureScene({
   graph,
   palette = 'cpk',
-  lod = 'high',
   autoRotate = true,
   controls = true,
   labels = [],
   onZoomChange,
 }: StructureSceneProps) {
-  const atoms = useMemo(() => atomInstances(graph, palette), [graph, palette])
-  const bonds = useMemo(() => bondSegments(graph), [graph])
+  const [qualityOverride, setQualityOverride] = useState<QualityLevel | null>(null)
+  const ceiling = qualityForAtomCount(graph.atoms.length)
+  const quality = qualityOverride ? clampQuality(qualityOverride, ceiling) : ceiling
+  const settings = QUALITY_PRESETS[quality]
+
+  const shown = useMemo(
+    () => ({
+      atoms: graph.atoms.slice(0, settings.maxAtoms),
+      bonds: graph.bonds.slice(0, settings.maxAtoms),
+    }),
+    [graph, settings.maxAtoms],
+  )
+  const atoms = useMemo(() => atomInstances(shown, palette), [shown, palette])
+  const bonds = useMemo(() => bondSegments(shown), [shown])
+
+  const shownIds = useMemo(() => new Set(shown.atoms.map((atom) => atom.id)), [shown])
+  const shownLabels = useMemo(
+    () => labels.filter((label) => shownIds.has(label.atomId)),
+    [labels, shownIds],
+  )
 
   return (
     <>
@@ -56,11 +74,21 @@ export default function StructureScene({
       <directionalLight position={[4, 6, 4]} intensity={1.4} />
       <directionalLight position={[-4, -2, -4]} intensity={0.4} />
 
-      <AtomInstances atoms={atoms} segments={lod === 'low' ? 12 : 24} outline={lod === 'high'} />
-      <BondInstances bonds={bonds} radialSegments={lod === 'low' ? 8 : 12} />
+      <AtomInstances
+        atoms={atoms}
+        segments={settings.sphereSegments}
+        outline={settings.outline}
+      />
+      <BondInstances bonds={bonds} radialSegments={settings.bondRadialSegments} />
 
-      <MetricLabels labels={labels} />
+      <MetricLabels labels={shownLabels} />
       {onZoomChange && <ZoomWatcher onChange={onZoomChange} />}
+      <PerformanceGuard
+        quality={quality}
+        atomCount={graph.atoms.length}
+        onQualityChange={setQualityOverride}
+      />
+      <StatsMonitor quality={quality} atoms={shown.atoms.length} bonds={shown.bonds.length} />
 
       {controls && (
         <OrbitControls enablePan={false} autoRotate={autoRotate} autoRotateSpeed={0.6} />

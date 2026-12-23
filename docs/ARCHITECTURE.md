@@ -89,6 +89,22 @@ obtained, and the "unknown" bucket is a first-class result instead of a crash.
 - Animations pause off-screen and respect `prefers-reduced-motion`.
 - A 2D SVG molecule view is always available as a fallback.
 
+## Performance budgets
+
+The 3D layer must never freeze, even on extreme inputs (EF-32):
+
+| Budget | Value | Enforced by |
+| --- | --- | --- |
+| CPU work per frame | < 250 ms for a 118-element mix | `src/scene/performance.test.ts` (`npm run bench:scene`) |
+| Force-layout precompute (one-off) | < 1 s for 118 atoms | same |
+| Sphere tessellation | 24 / 16 / 8 segments (high / medium / low) | `QUALITY_PRESETS` in `src/scene/quality.ts` |
+| Rendered atoms | 1500 / 800 / 300 cap | same |
+| Atom instances | 1000 atoms at 60 fps on mid hardware | instanced meshes: 2 draw calls for atoms, 1 for bonds |
+
+Quality starts from the atom count and steps down when the measured FPS stays
+below 40, recovering above 55 - never beyond what the atom count allows. A
+dev-only FPS / instance monitor is drawn inside the canvas.
+
 ## Folder layout
 
 ```

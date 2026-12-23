@@ -26,8 +26,6 @@ export interface LayoutOptions {
   springStrength?: number
   gravity?: number
   damping?: number
-  /** Above this atom count the iteration budget is cut to stay fast. */
-  maxAtoms?: number
 }
 
 export const DEFAULT_LAYOUT: Required<LayoutOptions> = {
@@ -38,7 +36,6 @@ export const DEFAULT_LAYOUT: Required<LayoutOptions> = {
   springStrength: 0.6,
   gravity: 0.02,
   damping: 0.85,
-  maxAtoms: 500,
 }
 
 /** Relax the graph's positions. Returns a new graph; the input is untouched. */
@@ -63,7 +60,9 @@ export function forceLayout(graph: SceneGraph, options: LayoutOptions = {}): Sce
     return a === undefined || b === undefined ? [] : [{ a, b, order: bond.order }]
   })
 
-  const iterations = count > config.maxAtoms ? 30 : config.iterations
+  // Large structures get fewer relaxation steps: this is a one-off precompute,
+  // but it still runs on the UI thread.
+  const iterations = count > 200 ? 30 : count > 100 ? 60 : config.iterations
 
   for (let step = 0; step < iterations; step++) {
     const forces: Vec3[] = positions.map(() => [0, 0, 0])
