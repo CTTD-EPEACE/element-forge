@@ -24,7 +24,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: npm run build -- --base=/element-forge/
       - run: npm run docs:build
       # SPA deep-link fallback: GitHub Pages serves 404.html for unknown paths.
       - run: cp dist/index.html dist/404.html
