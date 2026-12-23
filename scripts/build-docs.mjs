@@ -30,6 +30,8 @@ const PAGES = [
   ['ACCESSIBILITY.md', 'Accessibility'],
   ['BENCHMARKS.md', 'Benchmarks'],
   ['RELEASING.md', 'Releasing'],
+  ['TRADEMARK.md', 'Name & trademark'],
+  ['DEPENDENCIES.md', 'Dependency licenses'],
 ]
 
 const escapeHtml = (text) =>
