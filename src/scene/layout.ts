@@ -81,9 +81,12 @@ export function forceLayout(graph: SceneGraph, options: LayoutOptions = {}): Sce
           distance = Math.hypot(dx, dy, dz)
         }
         const minDistance = radii[i] + radii[j]
-        const strength =
+        const strength = Math.min(
+          // Cap the pair force: coincident atoms must not explode the layout.
+          25,
           config.repulsion / (distance * distance) +
-          (distance < minDistance ? (minDistance - distance) * 4 : 0)
+            (distance < minDistance ? (minDistance - distance) * 4 : 0),
+        )
         const nx = dx / distance
         const ny = dy / distance
         const nz = dz / distance

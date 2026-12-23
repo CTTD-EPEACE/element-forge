@@ -55,7 +55,9 @@ export function displayRadius(element: Element): number {
 
 /** Deterministic points on a sphere (golden-angle spiral). */
 export function fibonacciSphere(index: number, total: number, radius: number): Vec3 {
-  if (total <= 1) return [0, 0, 0]
+  // A single point still belongs on the sphere - returning the origin would
+  // put it on top of the centre atom and blow up the force layout.
+  if (total <= 1) return [radius, 0, 0]
   const golden = Math.PI * (3 - Math.sqrt(5))
   const y = 1 - (index / (total - 1)) * 2
   const r = Math.sqrt(Math.max(0, 1 - y * y))

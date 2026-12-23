@@ -3,9 +3,9 @@ import type { EngineEvaluation } from '../engine/evaluate'
 import { buildReactionProfile, TRANSITION_AT } from '../engine/progress'
 import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 
-const WIDTH = 320
-const HEIGHT = 150
-const PADDING = 16
+const WIDTH = 640
+const HEIGHT = 240
+const PADDING = 28
 
 function energyAt(
   curve: { progress: number; energyKjMol: number }[],
@@ -95,7 +95,7 @@ export default function ReactionProgress({ evaluation }: ReactionProgressProps) 
         role="img"
         aria-label={`Energy path: reactants 0, barrier ${profile.activationKjMol}, products ${profile.enthalpyKjMol} kJ/mol`}
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        className="w-full rounded-md bg-slate-50"
+        className="mx-auto w-full max-w-2xl rounded-md bg-slate-50"
       >
         <line
           x1={PADDING}

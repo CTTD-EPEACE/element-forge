@@ -55,6 +55,18 @@ describe('forceLayout', () => {
     expect(JSON.stringify(graph)).toBe(before)
   })
 
+  it('keeps a two-atom structure bounded', () => {
+    const laidOut = forceLayout(scene(mix(['Fe', 2])))
+    const [a, b] = laidOut.atoms
+    const distance = Math.hypot(
+      b.position[0] - a.position[0],
+      b.position[1] - a.position[1],
+      b.position[2] - a.position[2],
+    )
+    expect(distance).toBeGreaterThan(0.5)
+    expect(distance).toBeLessThan(10)
+  })
+
   it('lays out 100 atoms in under a second', () => {
     const graph = scene(mix(['H', 100]))
     const start = performance.now()

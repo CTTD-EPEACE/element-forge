@@ -71,7 +71,9 @@ describe('fibonacciSphere', () => {
     expect(Math.hypot(...point)).toBeCloseTo(5, 5)
   })
 
-  it('collapses to the origin for a single point', () => {
-    expect(fibonacciSphere(0, 1, 5)).toEqual([0, 0, 0])
+  it('puts a single point on the sphere', () => {
+    const point = fibonacciSphere(0, 1, 5)
+    expect(point).toEqual([5, 0, 0])
+    expect(Math.hypot(...point)).toBeCloseTo(5, 5)
   })
 })
