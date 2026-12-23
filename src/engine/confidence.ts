@@ -37,9 +37,7 @@ import type {
   ProvenanceEntry,
   ProvenanceReport,
 } from './types'
-
-/** Version reported in every provenance record. */
-export const ENGINE_VERSION = '0.1.0'
+import { ENGINE_VERSION } from './version'
 
 export interface ConfidenceInput {
   mix: ElementMix

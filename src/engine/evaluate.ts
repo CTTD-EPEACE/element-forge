@@ -8,9 +8,11 @@
 
 import { classifyBonds, type BondResult } from './bonding'
 import { buildConfidenceReport } from './confidence'
+import { resolveConditions, type ExperimentConditions } from './conditions'
 import { classifyElectronic, type ElectronicResult } from './electronic'
 import { analyzeElectronShifts, type ElectronShiftAnalysis } from './electronShift'
 import { collectHazards } from './hazards'
+import { createManifest, hashManifest, type RunManifest } from './manifest'
 import { classifyMaterial, type MaterialResult } from './material'
 import { formatMix, normalizeMix, type ElementMix } from './mix'
 import { assignOxidationStates, type OxidationResult } from './oxidation'
@@ -33,6 +35,11 @@ export interface EngineEvaluation {
   mix: ElementMix
   /** Hill-style formula, e.g. "H2O". */
   formula: string
+  /** Conditions this run was evaluated at (EF-39). */
+  conditions: ExperimentConditions
+  /** Reproducibility manifest and its stable hash (EF-39 / EF-43). */
+  manifest: RunManifest
+  runId: string
   oxidation: OxidationResult
   bonding: BondResult
   electronShifts: ElectronShiftAnalysis
@@ -57,14 +64,25 @@ export interface EngineEvaluation {
 }
 
 export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): EngineEvaluation {
+  const conditions = resolveConditions(options.conditions)
   const oxidation = assignOxidationStates(mix, options.forcedOxidationStates)
   const bonding = classifyBonds(mix, oxidation.assignments)
   const electronShifts = analyzeElectronShifts({ mix, oxidation, bonding })
   const structure = analyzeStructure({ mix, oxidation, bonding })
-  const material = classifyMaterial({ mix, oxidation, bonding })
+  const material = classifyMaterial({
+    mix,
+    oxidation,
+    bonding,
+    conditions: { temperatureK: conditions.temperatureK, pressureKPa: conditions.pressureKPa },
+  })
   const electronic = classifyElectronic({ mix, bonding, material })
   const reactivity = analyzeReactivity({ mix, oxidation, bonding, material })
-  const thermodynamics = computeThermodynamics({ mix, oxidation, bonding })
+  const thermodynamics = computeThermodynamics({
+    mix,
+    oxidation,
+    bonding,
+    temperatureK: conditions.temperatureK,
+  })
   const plausibility = scorePlausibility({ mix, oxidation, bonding })
   const hazards = collectHazards({ mix, material, reactivity })
   const triggers = findTriggers({ mix, reactivity, hazards, material })
@@ -91,9 +109,14 @@ export function evaluateMix(mix: ElementMix, options: EngineOptions = {}): Engin
   })
   const verdict = buildVerdict({ plausibility, thermodynamics, reality, material })
 
+  const manifest = createManifest(mix, conditions, options)
+
   return {
     mix: normalizeMix(mix),
     formula: formatMix(mix),
+    conditions,
+    manifest,
+    runId: hashManifest(manifest),
     oxidation,
     bonding,
     electronShifts,

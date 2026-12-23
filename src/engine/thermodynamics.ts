@@ -45,6 +45,8 @@ export interface ThermodynamicInput {
   mix: ElementMix
   oxidation: OxidationResult
   bonding: BondResult
+  /** Conditions temperature; defaults to 298.15 K (STP). */
+  temperatureK?: number
 }
 
 /** Rough molar entropy of an element at STP in J/(mol·K). */
@@ -70,6 +72,7 @@ export function computeThermodynamics({
   mix,
   oxidation,
   bonding,
+  temperatureK = STANDARD_TEMPERATURE_K,
 }: ThermodynamicInput): ThermodynamicResult {
   const entries = normalizeMix(mix).entries
   const counts = new Map(entries.map((entry) => [entry.symbol, entry.count]))
@@ -103,10 +106,10 @@ export function computeThermodynamics({
     ? 0
     : (productEntropy - reactantEntropy) * ENTROPY_CALIBRATION
 
-  const gibbs = enthalpy - (STANDARD_TEMPERATURE_K * entropy) / 1000
+  const gibbs = enthalpy - (temperatureK * entropy) / 1000
   const heat = -enthalpy
 
-  const source = 'bond-energy and particle-entropy heuristic'
+  const source = `bond-energy and particle-entropy heuristic at ${temperatureK.toFixed(2)} K`
   const confidence = isReferenceState ? 'derived' : 'speculative'
   const note = isReferenceState ? 'reference state of an element: no formation' : undefined
 

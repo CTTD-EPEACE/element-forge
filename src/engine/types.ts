@@ -14,6 +14,7 @@
  */
 
 import type { Confidence, ElementCategory, Hazard } from '../data/element'
+import type { ExperimentConditions } from './conditions'
 import type { ElementMix } from './mix'
 
 /** A scalar estimate with provenance. `null` means unknown, never zero. */
@@ -640,6 +641,8 @@ export interface CombinationResult {
   mix: ElementMix
   /** Hill-style formula string, e.g. "H2O", "C2H6O". */
   formula: string
+  /** Conditions the run was evaluated at (EF-39). */
+  conditions: ExperimentConditions
   elements: ElementSummary[]
   bondType: CategoricalMetric<BondType>
   /** Material class, phase and physical estimates (EF-20). */
@@ -678,4 +681,6 @@ export interface EngineOptions {
   forcedOxidationStates?: Record<string, number>
   /** Cap on generated candidate structures; undefined = unbounded. */
   candidateLimit?: number
+  /** Experimental conditions - temperature, pressure, catalyst, ... (EF-39). */
+  conditions?: ExperimentConditions
 }

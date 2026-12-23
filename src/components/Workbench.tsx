@@ -1,6 +1,7 @@
 import type { DragEvent } from 'react'
 import { useMemo, useState } from 'react'
 import { elementsBySymbol } from '../data/elements'
+import { DEFAULT_CONDITIONS, type ExperimentConditions } from '../engine/conditions'
 import { evaluateMix } from '../engine/evaluate'
 import { distinctElements, formatMix, totalAtoms } from '../engine/mix'
 import { buildSceneGraph } from '../scene/graph'
@@ -12,6 +13,7 @@ import DiffPlayer from '../scene/DiffPlayer'
 import VerdictPanel from '../scene/VerdictPanel'
 import WarningBadges from '../scene/WarningBadges'
 import WarningPanel from '../scene/WarningPanel'
+import ExperimentConfig from './ExperimentConfig'
 import { useWorkbench, type WorkbenchEntry } from '../store/workbench'
 
 export default function Workbench() {
@@ -20,6 +22,7 @@ export default function Workbench() {
     'structure' | 'lattice' | 'formation' | 'factors' | 'verdict' | 'diff'
   >('structure')
   const [baselineEntries, setBaselineEntries] = useState<WorkbenchEntry[] | null>(null)
+  const [conditions, setConditions] = useState<ExperimentConditions>({ ...DEFAULT_CONDITIONS })
 
   const mix = { entries }
   const atomCount = totalAtoms(mix)
@@ -29,12 +32,15 @@ export default function Workbench() {
   )
 
   const evaluation = useMemo(
-    () => (entries.length === 0 ? null : evaluateMix({ entries })),
-    [entries],
+    () => (entries.length === 0 ? null : evaluateMix({ entries }, { conditions })),
+    [entries, conditions],
   )
   const baselineEvaluation = useMemo(
-    () => (baselineEntries && baselineEntries.length > 0 ? evaluateMix({ entries: baselineEntries }) : null),
-    [baselineEntries],
+    () =>
+      baselineEntries && baselineEntries.length > 0
+        ? evaluateMix({ entries: baselineEntries }, { conditions })
+        : null,
+    [baselineEntries, conditions],
   )
   const graph = useMemo(
     () => (evaluation ? buildSceneGraph(evaluation) : null),
@@ -137,7 +143,9 @@ export default function Workbench() {
 
       {graph && evaluation && (
         <div className="mt-3">
-          <div role="group" aria-label="Preview mode" className="mb-1 flex flex-wrap gap-1">
+          <ExperimentConfig value={conditions} onChange={setConditions} />
+
+          <div role="group" aria-label="Preview mode" className="mb-1 mt-2 flex flex-wrap gap-1">
             {(
               [
                 ['structure', 'Molecular'],
