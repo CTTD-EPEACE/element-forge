@@ -4,7 +4,7 @@
 
 > Forge elements into combinations and explore the outputs in 3D.
 
-Element Forge is a **non-commercial, browser-based research tool** for exploring
+Element Forge is a **browser-based research tool** for exploring
 what happens when you combine periodic-table elements. Drag elements onto a
 workbench, generate every combination you can think of (the engine has no hard
 cap on elements per mix or bond count), and inspect heuristic output metrics -
@@ -85,7 +85,7 @@ after the first Zenodo deposit):
   title  = {Element Forge},
   author = {{CTTD EPEACE PRIVATE LIMITED}},
   year   = {2026},
-  note   = {Non-commercial research tool},
+  note   = {Research tool},
   url    = {https://github.com/CTTD-EPEACE/element-forge}
 }
 ```
@@ -95,9 +95,9 @@ steps are in [docs/RELEASING.md](docs/RELEASING.md).
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE) - free for non-commercial research,
-education and personal use. Commercial use is not granted; commercial licensing
-may be offered in the future. See the license text for details.
+Released under the [PolyForm Noncommercial 1.0.0](LICENSE) during the research
+preview; commercial licensing is being explored. See the license text for the
+current terms.
 
 ## Disclaimer
 

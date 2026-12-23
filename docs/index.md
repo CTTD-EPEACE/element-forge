@@ -1,6 +1,6 @@
 # Element Forge documentation
 
-Element Forge is a **non-commercial, browser-based research tool** for exploring
+Element Forge is a **browser-based research tool** for exploring
 what happens when periodic-table elements are combined. Every output is a
 heuristic estimate with a confidence label - never a lab result.
 

@@ -49,7 +49,7 @@ Hazard flags are informational only: consult the substance safety data sheet
   title  = {Element Forge},
   author = {{CTTD EPEACE PRIVATE LIMITED}},
   year   = {2026},
-  note   = {Non-commercial research tool},
+  note   = {Research tool},
   url    = {https://github.com/CTTD-EPEACE/element-forge}
 }
 ```
@@ -59,5 +59,6 @@ Machine-readable metadata: `CITATION.cff`. Release and DOI steps:
 
 ## License
 
-PolyForm Noncommercial 1.0.0 - free for non-commercial research, education and
-personal use.
+Released under the PolyForm Noncommercial 1.0.0 during the research preview;
+commercial licensing is being explored. See the LICENSE file for the current
+terms.

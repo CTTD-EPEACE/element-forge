@@ -4,7 +4,7 @@ title: Element Forge
 version: 1.0.0
 date-released: 2026-12-23
 abstract: >-
-  A non-commercial, browser-based research tool for exploring elemental
+  A browser-based research tool for exploring elemental
   combinations with heuristic chemistry metrics and interactive 3D scenes.
 type: software
 license: PolyForm-Noncommercial-1.0.0

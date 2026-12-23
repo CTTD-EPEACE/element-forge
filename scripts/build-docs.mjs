@@ -170,7 +170,15 @@ function renderMarkdown(markdown) {
       continue
     }
 
-    flushList()
+    if (list !== null) {
+      // Lazy continuation of the previous list item (a wrapped line).
+      out[out.length - 1] = out[out.length - 1].replace(
+        /<\/li>$/,
+        ` ${inline(line.trim())}</li>`,
+      )
+      continue
+    }
+
     paragraph.push(line.trim())
   }
 
@@ -203,10 +211,10 @@ function page(title, currentFile, body) {
   .top a { color: inherit; font-weight: 700; text-decoration: none; }
   .top span { color: #64748b; font-size: 12px; }
   .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; padding: 20px 18px 48px; }
-  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-  nav a { display: block; padding: 4px 8px; border-radius: 7px; color: #334155; text-decoration: none; font-size: 13px; }
-  nav a:hover { background: #e2e8f0; }
-  nav a[aria-current="page"] { background: #e0f2fe; color: #075985; font-weight: 600; }
+  nav[aria-label="Documentation"] ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  nav[aria-label="Documentation"] a { display: block; padding: 4px 8px; border-radius: 7px; color: #334155; text-decoration: none; font-size: 13px; }
+  nav[aria-label="Documentation"] a:hover { background: #e2e8f0; }
+  nav[aria-label="Documentation"] a[aria-current="page"] { background: #e0f2fe; color: #075985; font-weight: 600; }
   main { min-width: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 26px; }
   h1 { font-size: 26px; margin: 0 0 12px; }
   h2 { font-size: 20px; margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0; }
@@ -219,9 +227,14 @@ function page(title, currentFile, body) {
   th, td { border: 1px solid #e2e8f0; padding: 5px 8px; text-align: left; vertical-align: top; }
   th { background: #f8fafc; }
   blockquote { margin: 10px 0; padding: 6px 12px; border-left: 3px solid #38bdf8; background: #f0f9ff; color: #334155; }
-  footer { text-align: center; color: #64748b; font-size: 12px; padding: 18px; }
+  footer { color: #64748b; font-size: 12px; padding: 18px; border-top: 1px solid #e2e8f0; background: #fff; }
+  footer nav ul { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+  footer a { color: #0369a1; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .foot-row { display: flex; flex-direction: column; gap: 2px; align-items: center; text-align: center; }
+  @media (min-width: 640px) { .foot-row { flex-direction: row; justify-content: space-between; text-align: left; } }
   @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
-  @media print { .layout { display: block; } nav, .top { display: none; } main { border: none; } }
+  @media print { .layout { display: block; } nav[aria-label="Documentation"], .top { display: none; } main { border: none; } }
 </style>
 </head>
 <body>
@@ -236,7 +249,24 @@ ${nav}
 ${body}
 </main>
 </div>
-<footer>© 2026 CTTD EPEACE PRIVATE LIMITED. All rights reserved. · Powered by CTTD EPEACE PRIVATE LIMITED</footer>
+<footer>
+<nav aria-label="Our applications">
+<ul>
+<li><a href="../">Element Forge</a></li>
+<li><a href="./index.html">Docs</a></li>
+<li><a href="https://www.epeace.in" target="_blank" rel="noopener">EPEACE</a></li>
+<li><a href="https://www.cttdepeace.com" target="_blank" rel="noopener">Cutting Edge</a></li>
+<li><a href="https://games.cttdepeace.com" target="_blank" rel="noopener">Games</a></li>
+<li><a href="https://apply.epeace.in" target="_blank" rel="noopener">Jobs</a></li>
+<li><a href="https://scamshield.epeace.in/app" target="_blank" rel="noopener">ScamShield-AI</a></li>
+<li><a href="https://air.cegcorp.org" target="_blank" rel="noopener">Air Advisory</a></li>
+</ul>
+</nav>
+<div class="foot-row">
+<span>© 2026 CTTD EPEACE PRIVATE LIMITED. All rights reserved.</span>
+<span>Powered by <a href="https://www.cttdepeace.com" target="_blank" rel="noopener">CTTD EPEACE PRIVATE LIMITED</a></span>
+</div>
+</footer>
 </body>
 </html>
 `

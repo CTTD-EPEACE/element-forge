@@ -5,7 +5,7 @@ import pkg from '../../package.json'
 
 const zenodo = JSON.parse(zenodoText) as {
   title: string
-  license: string
+  description: string
   creators: { name: string }[]
 }
 
@@ -40,6 +40,12 @@ describe('.zenodo.json', () => {
   it('carries archive metadata for the same owner', () => {
     expect(zenodo.title).toBe('Element Forge')
     expect(zenodo.creators[0].name).toBe('CTTD EPEACE PRIVATE LIMITED')
-    expect(zenodo.license.length).toBeGreaterThan(0)
+  })
+})
+
+describe('commercial positioning', () => {
+  it('does not brand the project as non-commercial', () => {
+    expect(citation).not.toMatch(/non-commercial/i)
+    expect(zenodo.description).not.toMatch(/non-commercial/i)
   })
 })

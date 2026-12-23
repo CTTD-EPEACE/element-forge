@@ -1,6 +1,6 @@
 # Contributing to Element Forge
 
-Thanks for helping! This project is a non-commercial research tool; contributions
+Thanks for helping! This project is a research tool; contributions
 are welcome under the repository license.
 
 ## Setup
