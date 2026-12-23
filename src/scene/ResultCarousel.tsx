@@ -5,6 +5,7 @@ import { indexForKey, visibleWindow } from './carousel'
 import { buildSceneGraph } from './graph'
 import AtomInstances from './AtomInstances'
 import BondInstances from './BondInstances'
+import { SCENE_GL } from './canvasOptions'
 import { atomInstances, bondSegments } from './instancing'
 import { forceLayout } from './layout'
 import type { PaletteId } from './palettes'
@@ -39,12 +40,12 @@ export default function ResultCarousel({
   }
 
   return (
-    <section className={`rounded-lg border border-slate-800 bg-slate-900/40 p-2 ${className}`}>
+    <section className={`rounded-lg border border-slate-300 bg-white p-2 ${className}`}>
       <div className="mb-1 flex items-center justify-between gap-2">
-        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
           Top results
         </h3>
-        <label className="flex items-center gap-1 text-[11px] text-slate-400">
+        <label className="flex items-center gap-1 text-[11px] text-slate-500">
           <input
             type="checkbox"
             checked={sharedCamera}
@@ -65,7 +66,7 @@ export default function ResultCarousel({
           event.preventDefault()
           setActiveIndex(next)
         }}
-        className="flex gap-1 overflow-x-auto rounded-md border border-slate-800 p-1 outline-none focus-visible:border-sky-500"
+        className="flex gap-1 overflow-x-auto rounded-md border border-slate-300 p-1 outline-none focus-visible:border-sky-500"
       >
         {windowIndices.map((index) => {
           const result = results[index]
@@ -80,8 +81,8 @@ export default function ResultCarousel({
               onClick={() => setActiveIndex(index)}
               className={`w-24 shrink-0 cursor-pointer rounded border p-1 text-[11px] ${
                 selected
-                  ? 'border-sky-500/60 bg-sky-500/10 text-sky-200'
-                  : 'border-slate-800 text-slate-400 hover:border-slate-600'
+                  ? 'border-sky-400 bg-sky-50 text-sky-700'
+                  : 'border-slate-300 text-slate-500 hover:border-slate-400'
               }`}
             >
               <div className="flex items-baseline justify-between">
@@ -139,7 +140,7 @@ function MiniScene({ result, palette, sharedCamera, offset, webgl }: MiniScenePr
     return (
       <div
         aria-hidden
-        className="my-1 flex h-10 items-center justify-center rounded bg-slate-950/60 text-[11px] text-slate-600"
+        className="my-1 flex h-10 items-center justify-center rounded bg-slate-950/60 text-[11px] text-slate-400"
       >
         {graph.atoms.length} atoms
       </div>
@@ -149,6 +150,7 @@ function MiniScene({ result, palette, sharedCamera, offset, webgl }: MiniScenePr
   return (
     <div className="my-1 h-10 overflow-hidden rounded bg-slate-950/60">
       <Canvas
+        gl={SCENE_GL}
         camera={{ position: sharedCamera ? [0, 2, 8] : [offset * 0.6, 2, 8], fov: 45 }}
         dpr={[1, 1.5]}
       >

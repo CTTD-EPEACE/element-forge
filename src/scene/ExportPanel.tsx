@@ -53,7 +53,9 @@ export default function ExportPanel({ evaluation, onRestore }: ExportPanelProps)
   }
 
   function exportPng() {
-    const canvas = document.querySelector('canvas')
+    const canvas =
+      document.querySelector<HTMLCanvasElement>('[data-capture="structure"] canvas') ??
+      document.querySelector<HTMLCanvasElement>('canvas')
     const dataUrl = canvasToPngDataUrl(canvas)
     if (!dataUrl) {
       setMessage('No WebGL scene to capture in this environment.')
@@ -69,10 +71,10 @@ export default function ExportPanel({ evaluation, onRestore }: ExportPanelProps)
   return (
     <section
       aria-label="Export run"
-      className="rounded-lg border border-slate-800 bg-slate-900/40 p-2"
+      className="rounded-lg border border-slate-300 bg-white p-2"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-1">
-        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
           Export run
         </h3>
         <span className="text-[11px] text-slate-500">
@@ -85,28 +87,28 @@ export default function ExportPanel({ evaluation, onRestore }: ExportPanelProps)
         <button
           type="button"
           onClick={() => downloadText(`${base}.json`, exportToJson(evaluation), 'application/json')}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
         >
           Export JSON
         </button>
         <button
           type="button"
           onClick={() => downloadText(`${base}.csv`, exportToCsv(evaluation), 'text/csv')}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
         >
           Export CSV
         </button>
         <button
           type="button"
           onClick={exportPng}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
         >
           Capture PNG
         </button>
         <button
           type="button"
           onClick={() => void generatePermalink()}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
         >
           Generate permalink
         </button>
@@ -118,13 +120,13 @@ export default function ExportPanel({ evaluation, onRestore }: ExportPanelProps)
             aria-label="Permalink"
             readOnly
             value={permalink}
-            className="w-full rounded border border-slate-700 bg-slate-950/60 px-1.5 py-0.5 text-[11px] text-slate-300"
+            className="w-full rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[11px] text-slate-700"
             onFocus={(event) => event.target.select()}
           />
           <button
             type="button"
             onClick={() => void copyPermalink()}
-            className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
+            className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
           >
             Copy
           </button>
@@ -137,19 +139,19 @@ export default function ExportPanel({ evaluation, onRestore }: ExportPanelProps)
           placeholder="#run=..."
           value={importText}
           onChange={(event) => setImportText(event.target.value)}
-          className="w-full rounded border border-slate-700 bg-slate-950/60 px-1.5 py-0.5 text-[11px] text-slate-300"
+          className="w-full rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[11px] text-slate-700"
         />
         <button
           type="button"
           onClick={() => void restore()}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
         >
           Restore run
         </button>
       </div>
 
       {message && (
-        <p aria-live="polite" className="mt-1 text-[11px] text-slate-400">
+        <p aria-live="polite" className="mt-1 text-[11px] text-slate-500">
           {message}
         </p>
       )}

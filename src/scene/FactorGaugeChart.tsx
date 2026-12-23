@@ -27,9 +27,9 @@ export default function FactorGaugeChart({
   return (
     <section
       aria-label={title}
-      className="rounded-lg border border-slate-800 bg-slate-900/40 p-2"
+      className="rounded-lg border border-slate-300 bg-white p-2"
     >
-      <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+      <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
         {title}
       </h3>
 
@@ -42,7 +42,7 @@ export default function FactorGaugeChart({
       {limiting && (
         <p
           role="status"
-          className="mt-1 rounded border border-rose-500/40 bg-rose-500/10 px-2 py-1 text-[11px] text-rose-200"
+          className="mt-1 rounded border border-rose-300 bg-rose-50 px-2 py-1 text-[11px] text-rose-700"
         >
           Falls here: <strong>{limiting.label}</strong> - {limiting.detail} (weighted shortfall{' '}
           {(limiting.weight * (1 - limiting.value)).toFixed(2)})
@@ -51,7 +51,7 @@ export default function FactorGaugeChart({
 
       <StackedBar gauges={gauges} />
 
-      <details className="mt-1 text-[11px] text-slate-400">
+      <details className="mt-1 text-[11px] text-slate-500">
         <summary>Text alternative</summary>
         <table className="mt-1 w-full text-left">
           <thead>
@@ -94,7 +94,7 @@ function RadialGauge({ gauge }: { gauge: FactorGauge }) {
   return (
     <figure
       className={`m-0 flex w-20 flex-col items-center gap-0.5 rounded-md p-1 ${
-        gauge.limiting ? 'bg-rose-500/10 ring-1 ring-rose-500/60' : ''
+        gauge.limiting ? 'bg-rose-50 ring-1 ring-rose-400' : ''
       }`}
     >
       <svg
@@ -103,13 +103,13 @@ function RadialGauge({ gauge }: { gauge: FactorGauge }) {
         role="img"
         aria-label={`${gauge.label}: ${percent} percent${gauge.limiting ? ', limiting factor' : ''}`}
       >
-        <circle cx="36" cy="36" r={radius} fill="none" stroke="#1e293b" strokeWidth="8" />
+        <circle cx="36" cy="36" r={radius} fill="none" stroke="#e2e8f0" strokeWidth="8" />
         <circle
           cx="36"
           cy="36"
           r={radius}
           fill="none"
-          stroke="#38bdf8"
+          stroke="#0284c7"
           strokeWidth="8"
           strokeLinecap="round"
           strokeDasharray={`${filled} ${circumference - filled}`}
@@ -122,19 +122,19 @@ function RadialGauge({ gauge }: { gauge: FactorGauge }) {
             cy="36"
             r={radius + 6}
             fill="none"
-            stroke="#f43f5e"
+            stroke="#e11d48"
             strokeWidth="1.5"
             strokeDasharray="3 3"
             className="animate-pulse motion-reduce:animate-none"
           />
         )}
-        <text x="36" y="41" textAnchor="middle" fontSize="14" fontWeight="600" fill="#e2e8f0">
+        <text x="36" y="41" textAnchor="middle" fontSize="14" fontWeight="600" fill="#0f172a">
           {percent}
         </text>
       </svg>
-      <figcaption className="text-center text-[11px] text-slate-400">
+      <figcaption className="text-center text-[11px] text-slate-500">
         {gauge.label}
-        {gauge.limiting && <span className="block text-rose-300">limiting</span>}
+        {gauge.limiting && <span className="block text-rose-600">limiting</span>}
       </figcaption>
     </figure>
   )
@@ -149,7 +149,7 @@ function StackedBar({ gauges }: { gauges: FactorGauge[] }) {
       <div
         role="img"
         aria-label={`Weighted score ${(score * 100).toFixed(0)} percent`}
-        className="flex h-3 overflow-hidden rounded-full bg-slate-800"
+        className="flex h-3 overflow-hidden rounded-full bg-slate-200"
       >
         {gauges.map((gauge) => (
           <div

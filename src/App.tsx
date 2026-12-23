@@ -14,15 +14,15 @@ export default function App() {
   const addToWorkbench = useWorkbench((state) => state.add)
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3 sm:px-5">
+    <div className="flex min-h-dvh flex-col bg-slate-100 text-slate-900">
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-300 bg-white px-4 py-3 sm:px-5">
         <div className="flex items-baseline gap-3">
-          <h1 className="text-lg font-semibold tracking-tight text-slate-50">Element Forge</h1>
-          <span className="hidden text-xs text-slate-400 sm:inline">
+          <h1 className="text-lg font-semibold tracking-tight text-slate-900">Element Forge</h1>
+          <span className="hidden text-xs text-slate-500 sm:inline">
             periodic combinations explorer
           </span>
         </div>
-        <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs text-amber-300">
+        <span className="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs text-amber-700">
           v0.0.0 · research preview
         </span>
       </header>
@@ -34,7 +34,7 @@ export default function App() {
         >
           <h2
             id="table-heading"
-            className="mb-2 shrink-0 text-xs font-semibold uppercase tracking-widest text-slate-400"
+            className="mb-2 shrink-0 text-xs font-semibold uppercase tracking-widest text-slate-500"
           >
             Periodic table
           </h2>
@@ -50,7 +50,7 @@ export default function App() {
           <div>
             <ElementDetailCard element={selected} onAdd={addToWorkbench} />
           </div>
-          <div className="h-36 shrink-0 overflow-hidden rounded-lg border border-slate-800 sm:h-44 xl:h-52">
+          <div className="h-36 shrink-0 overflow-hidden rounded-lg border border-slate-300 sm:h-44 xl:h-52">
             <ScenePreview element={selected} />
           </div>
         </aside>

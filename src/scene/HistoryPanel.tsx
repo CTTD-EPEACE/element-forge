@@ -42,17 +42,17 @@ export default function HistoryPanel({ evaluation, onRestore }: HistoryPanelProp
   return (
     <section
       aria-label="Session history"
-      className="rounded-lg border border-slate-800 bg-slate-900/40 p-2"
+      className="rounded-lg border border-slate-300 bg-white p-2"
     >
       <div className="flex flex-wrap items-center justify-between gap-1">
-        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
           History ({history.length})
         </h3>
         <div role="group" aria-label="History actions" className="flex flex-wrap gap-1">
           <button
             type="button"
             onClick={record}
-            className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
+            className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
           >
             Record run
           </button>
@@ -60,7 +60,7 @@ export default function HistoryPanel({ evaluation, onRestore }: HistoryPanelProp
             type="button"
             onClick={exportAll}
             disabled={history.length === 0}
-            className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500 disabled:opacity-40"
+            className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400 disabled:opacity-40"
           >
             Export all
           </button>
@@ -68,7 +68,7 @@ export default function HistoryPanel({ evaluation, onRestore }: HistoryPanelProp
             type="button"
             onClick={clearAll}
             disabled={history.length === 0}
-            className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500 disabled:opacity-40"
+            className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400 disabled:opacity-40"
           >
             Clear all
           </button>
@@ -84,13 +84,13 @@ export default function HistoryPanel({ evaluation, onRestore }: HistoryPanelProp
           {history.map((entry) => (
             <li
               key={entry.id}
-              className="flex items-center gap-2 rounded border border-slate-800 bg-slate-950/40 px-1.5 py-1"
+              className="flex items-center gap-2 rounded border border-slate-300 bg-slate-50 px-1.5 py-1"
             >
               {entry.thumbnail && (
                 <img src={entry.thumbnail} alt="" className="h-8 w-8 shrink-0 rounded" />
               )}
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[11px] text-slate-200">{entry.summary}</p>
+                <p className="truncate text-[11px] text-slate-800">{entry.summary}</p>
                 <p className="text-[11px] text-slate-500">
                   #{entry.runId} · {entry.timestamp.replace('T', ' ').slice(0, 19)}
                 </p>
@@ -102,7 +102,7 @@ export default function HistoryPanel({ evaluation, onRestore }: HistoryPanelProp
                   onRestore(entry.manifest)
                   setMessage(`Restored #${entry.runId}.`)
                 }}
-                className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
+                className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
               >
                 Restore
               </button>
@@ -112,7 +112,7 @@ export default function HistoryPanel({ evaluation, onRestore }: HistoryPanelProp
       )}
 
       {message && (
-        <p aria-live="polite" className="mt-1 text-[11px] text-slate-400">
+        <p aria-live="polite" className="mt-1 text-[11px] text-slate-500">
           {message}
         </p>
       )}

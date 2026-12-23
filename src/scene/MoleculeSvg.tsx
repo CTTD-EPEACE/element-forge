@@ -76,10 +76,10 @@ export default function MoleculeSvg({
         xmlns="http://www.w3.org/2000/svg"
       >
         <title id={titleId}>{title}</title>
-        <rect width={width} height={height} fill="#020617" />
+        <rect width={width} height={height} fill="#f8fafc" />
 
         {!layout ? (
-          <text x={width / 2} y={height / 2} textAnchor="middle" fill="#64748b" fontSize={12}>
+          <text x={width / 2} y={height / 2} textAnchor="middle" fill="#475569" fontSize={12}>
             Nothing to draw
           </text>
         ) : (
@@ -104,7 +104,7 @@ export default function MoleculeSvg({
                       y1={from[1] + ny * offset}
                       x2={to[0] + nx * offset}
                       y2={to[1] + ny * offset}
-                      stroke="#94a3b8"
+                      stroke="#64748b"
                       strokeWidth={2}
                       strokeDasharray={bond.dashed ? '4 3' : undefined}
                     />
@@ -114,7 +114,7 @@ export default function MoleculeSvg({
                       x={(from[0] + to[0]) / 2}
                       y={(from[1] + to[1]) / 2 - 6}
                       textAnchor="middle"
-                      fill="#cbd5e1"
+                      fill="#475569"
                       fontSize={11}
                     >
                       {bond.order}
@@ -159,7 +159,7 @@ export default function MoleculeSvg({
                       y={point[1] - radius * 0.8}
                       textAnchor="start"
                       fontSize={11}
-                      fill="#e2e8f0"
+                      fill="#0f172a"
                     >
                       {formatOxidationState(atom.oxidationState)}
                     </text>
@@ -174,7 +174,7 @@ export default function MoleculeSvg({
       {downloadable && (
         <button
           type="button"
-          className="mt-1 self-end rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-400 hover:border-slate-500 hover:text-slate-200"
+          className="mt-1 self-end rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-500 hover:border-slate-400 hover:text-slate-900"
           onClick={() => {
             if (!svgRef.current) return
             const markup = new XMLSerializer().serializeToString(svgRef.current)

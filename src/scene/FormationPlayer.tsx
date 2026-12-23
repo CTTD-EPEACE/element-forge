@@ -1,5 +1,6 @@
 import { Canvas } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { SCENE_GL } from './canvasOptions'
 import { formationFrame } from './formation'
 import FormationScene from './FormationScene'
 import type { SceneGraph } from './graph'
@@ -71,9 +72,9 @@ export default function FormationPlayer({
   }
 
   return (
-    <div className={`rounded-lg border border-slate-800 bg-slate-900/40 p-2 ${className}`}>
-      <div className="mb-1 flex items-baseline justify-between gap-2">
-        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+    <div className={`rounded-lg border border-slate-300 bg-white p-2 ${className}`}>
+      <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
           Formation
         </h3>
         <span className="text-[11px] text-slate-500">
@@ -81,9 +82,9 @@ export default function FormationPlayer({
         </span>
       </div>
 
-      <div className="h-44 overflow-hidden rounded-md bg-slate-950/60">
+      <div className="h-60 overflow-hidden rounded-md bg-slate-950/60">
         {webgl ? (
-          <Canvas camera={{ position: [0, 2, 8], fov: 45 }} dpr={[1, 2]}>
+          <Canvas gl={SCENE_GL} camera={{ position: [0, 2, 8], fov: 45 }} dpr={[1, 2]}>
             <FormationScene
               graph={laidOut}
               progress={progress}
@@ -97,7 +98,7 @@ export default function FormationPlayer({
             className="flex h-full flex-col justify-center gap-1 p-3 text-[11px] text-slate-400"
           >
             <p>WebGL unavailable - timeline only</p>
-            <div className="h-2 overflow-hidden rounded-full bg-slate-800">
+            <div className="h-2 overflow-hidden rounded-full bg-slate-700">
               <div
                 className={`h-full ${frame.mood === 'endothermic' ? 'bg-sky-400' : 'bg-orange-400'}`}
                 style={{ width: `${Math.round(progress * 100)}%` }}
@@ -116,7 +117,7 @@ export default function FormationPlayer({
           type="button"
           aria-label={playing ? 'Pause formation' : 'Play formation'}
           onClick={togglePlay}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
         >
           {playing ? 'Pause' : 'Play'}
         </button>
@@ -124,7 +125,7 @@ export default function FormationPlayer({
           type="button"
           aria-label="Replay formation"
           onClick={replay}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
         >
           Replay
         </button>

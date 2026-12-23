@@ -6,9 +6,9 @@ export default function MetricLabelList({ labels }: { labels: MetricLabel[] }) {
   return (
     <ul aria-label="Metric labels" className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[11px]">
       {labels.map((label) => (
-        <li key={label.id} className="text-slate-400">
-          <span className="font-semibold text-slate-200">{label.symbol}</span> {label.text}
-          <span className="text-slate-600">
+        <li key={label.id} className="text-slate-500">
+          <span className="font-semibold text-slate-800">{label.symbol}</span> {label.text}
+          <span className="text-slate-500">
             {' '}
             · {label.group} · {label.confidence} · {label.source}
           </span>

@@ -32,15 +32,15 @@ export default function ExperimentConfig({ value, onChange }: ExperimentConfigPr
   }
 
   const fieldClass =
-    'rounded border border-slate-700 bg-slate-950/60 px-1.5 py-0.5 text-[11px] text-slate-200 outline-none focus:border-sky-500'
+    'rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[11px] text-slate-800 outline-none focus:border-sky-500'
 
   return (
     <section
       aria-label="Experiment conditions"
-      className="rounded-lg border border-slate-800 bg-slate-900/40 p-2"
+      className="rounded-lg border border-slate-300 bg-white p-2"
     >
       <div className="flex flex-wrap items-center justify-between gap-1">
-        <h2 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+        <h2 className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
           Conditions
         </h2>
         <div role="group" aria-label="Condition presets" className="flex flex-wrap gap-1">
@@ -52,7 +52,7 @@ export default function ExperimentConfig({ value, onChange }: ExperimentConfigPr
                 setErrors([])
                 onChange({ ...CONDITION_PRESETS[id] })
               }}
-              className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-400 transition hover:border-slate-500 hover:text-slate-200"
+              className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-500 transition hover:border-slate-400 hover:text-slate-900"
             >
               {PRESET_LABELS[id]}
             </button>
@@ -60,7 +60,7 @@ export default function ExperimentConfig({ value, onChange }: ExperimentConfigPr
         </div>
       </div>
 
-      <div className="mt-1 grid grid-cols-2 gap-1.5 text-[11px] text-slate-400 sm:grid-cols-3">
+      <div className="mt-1 grid grid-cols-2 gap-1.5 text-[11px] text-slate-500 sm:grid-cols-3">
         <label className="flex flex-col gap-0.5">
           Temperature (K)
           <input
@@ -130,7 +130,7 @@ export default function ExperimentConfig({ value, onChange }: ExperimentConfigPr
       </div>
 
       {errors.length > 0 && (
-        <ul role="alert" aria-label="Condition errors" className="mt-1 text-[11px] text-rose-300">
+        <ul role="alert" aria-label="Condition errors" className="mt-1 text-[11px] text-rose-600">
           {errors.map((error) => (
             <li key={error}>{error}</li>
           ))}

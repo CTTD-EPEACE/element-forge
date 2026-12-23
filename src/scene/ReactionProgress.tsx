@@ -4,8 +4,8 @@ import { buildReactionProfile, TRANSITION_AT } from '../engine/progress'
 import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 
 const WIDTH = 320
-const HEIGHT = 120
-const PADDING = 14
+const HEIGHT = 150
+const PADDING = 16
 
 function energyAt(
   curve: { progress: number; energyKjMol: number }[],
@@ -79,10 +79,10 @@ export default function ReactionProgress({ evaluation }: ReactionProgressProps) 
   return (
     <section
       aria-label="Reaction progress"
-      className="rounded-lg border border-slate-800 bg-slate-900/40 p-2"
+      className="rounded-lg border border-slate-300 bg-white p-2"
     >
-      <div className="mb-1 flex items-baseline justify-between gap-2">
-        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+      <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
           Reaction progress
         </h3>
         <span className="text-[11px] text-slate-500">
@@ -95,37 +95,37 @@ export default function ReactionProgress({ evaluation }: ReactionProgressProps) 
         role="img"
         aria-label={`Energy path: reactants 0, barrier ${profile.activationKjMol}, products ${profile.enthalpyKjMol} kJ/mol`}
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        className="w-full rounded-md bg-slate-950/60"
+        className="w-full rounded-md bg-slate-50"
       >
         <line
           x1={PADDING}
           y1={toY(0)}
           x2={WIDTH - PADDING}
           y2={toY(0)}
-          stroke="#1e293b"
+          stroke="#cbd5e1"
           strokeDasharray="3 3"
         />
-        <path d={path} fill="none" stroke="#38bdf8" strokeWidth={2} />
+        <path d={path} fill="none" stroke="#0284c7" strokeWidth={2} />
         {profile.stages.map((item) => (
           <g key={item.id}>
             <circle
               cx={toX(item.progress)}
               cy={toY(item.energyKjMol)}
               r={3}
-              fill={item.id === stage.id ? '#facc15' : '#64748b'}
+              fill={item.id === stage.id ? '#d97706' : '#64748b'}
             />
             <text
-              x={toX(item.progress)}
-              y={HEIGHT - 2}
+              x={Math.min(WIDTH - 30, Math.max(30, toX(item.progress)))}
+              y={HEIGHT - 3}
               textAnchor="middle"
-              fontSize={10}
-              fill="#94a3b8"
+              fontSize={12}
+              fill="#475569"
             >
               {item.label}
             </text>
           </g>
         ))}
-        <circle cx={toX(progress)} cy={toY(currentEnergy)} r={5} fill="#facc15" />
+        <circle cx={toX(progress)} cy={toY(currentEnergy)} r={5} fill="#d97706" />
       </svg>
 
       <div className="mt-1 flex items-center gap-1">
@@ -134,7 +134,7 @@ export default function ReactionProgress({ evaluation }: ReactionProgressProps) 
           aria-label={playing ? 'Pause progress' : 'Play progress'}
           onClick={() => setPlaying((value) => !value)}
           disabled={reducedMotion}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500 disabled:opacity-40"
+          className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400 disabled:opacity-40"
         >
           {playing ? 'Pause' : 'Play'}
         </button>
@@ -165,8 +165,8 @@ export default function ReactionProgress({ evaluation }: ReactionProgressProps) 
             }}
             className={`rounded-full border px-2 py-0.5 text-[11px] ${
               stage.id === item.id
-                ? 'border-sky-500/50 bg-sky-500/10 text-sky-300'
-                : 'border-slate-700 text-slate-400 hover:border-slate-500'
+                ? 'border-sky-400 bg-sky-50 text-sky-700'
+                : 'border-slate-300 text-slate-500 hover:border-slate-400'
             }`}
           >
             {item.label}
@@ -174,8 +174,8 @@ export default function ReactionProgress({ evaluation }: ReactionProgressProps) 
         ))}
       </div>
 
-      <div aria-live="polite" className="mt-1 text-[11px] text-slate-400">
-        <p className="text-slate-300">
+      <div aria-live="polite" className="mt-1 text-[11px] text-slate-500">
+        <p className="text-slate-700">
           {stage.label}: energy {currentEnergy} kJ/mol
         </p>
         <p>

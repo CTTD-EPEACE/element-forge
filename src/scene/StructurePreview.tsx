@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import type { EngineWarning } from '../engine/types'
 import { warnedAtoms } from '../engine/warnings'
 import type { SceneGraph } from './graph'
+import { SCENE_GL } from './canvasOptions'
 import {
   buildMetricLabels,
   filterLabels,
@@ -63,9 +64,9 @@ export default function StructurePreview({
   }
 
   return (
-    <div className={`rounded-lg border border-slate-800 bg-slate-900/40 p-2 ${className}`}>
-      <div className="mb-1 flex items-baseline justify-between gap-2">
-        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+    <div className={`rounded-lg border border-slate-300 bg-white p-2 ${className}`}>
+      <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
           {title}
         </h3>
         <span className="text-[11px] text-slate-500">
@@ -73,9 +74,12 @@ export default function StructurePreview({
         </span>
       </div>
 
-      <div className="h-44 overflow-hidden rounded-md bg-slate-950/60">
+      <div
+        data-capture="structure"
+        className="h-60 overflow-hidden rounded-md bg-slate-950/60"
+      >
         {webgl && !reducedMotion ? (
-          <Canvas camera={{ position: [0, 2, 8], fov: 45 }} dpr={[1, 2]}>
+          <Canvas gl={SCENE_GL} camera={{ position: [0, 2, 8], fov: 45 }} dpr={[1, 2]}>
             <StructureScene
               graph={laidOut}
               palette={palette}
@@ -106,8 +110,8 @@ export default function StructurePreview({
             onClick={() => toggleGroup(group)}
             className={`rounded-full border px-2 py-0.5 text-[11px] transition ${
               groups.includes(group)
-                ? 'border-sky-500/50 bg-sky-500/10 text-sky-300'
-                : 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200'
+                ? 'border-sky-400 bg-sky-50 text-sky-700'
+                : 'border-slate-300 text-slate-500 hover:border-slate-400 hover:text-slate-900'
             }`}
           >
             {LABEL_GROUP_LABELS[group]}

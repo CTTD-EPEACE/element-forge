@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import type { Element } from '../data/element'
 import Atom2D from './Atom2D'
 import AtomPreview from './AtomPreview'
+import { SCENE_GL } from './canvasOptions'
 import { supportsWebGL } from './webgl'
 
 interface BoundaryProps {
@@ -37,7 +38,7 @@ export default function ScenePreview({ element }: { element: Element | null }) {
 
   return (
     <SceneErrorBoundary fallback={<Atom2D element={element} />}>
-      <Canvas camera={{ position: [0, 0, 6], fov: 45 }}>
+      <Canvas gl={SCENE_GL} camera={{ position: [0, 0, 6], fov: 45 }}>
         <AtomPreview color={color} />
       </Canvas>
     </SceneErrorBoundary>

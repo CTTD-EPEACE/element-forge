@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { diffEvaluations } from '../engine/diff'
 import type { EngineEvaluation } from '../engine/evaluate'
 import { explainDiff, groupExplanations } from '../engine/explain'
+import { SCENE_GL } from './canvasOptions'
 import { buildDiffNarrative, directionColor, directionGlyph, directionLabel } from './diffNarrative'
 import DiffScene from './DiffScene'
 import { buildSceneGraph } from './graph'
@@ -64,9 +65,9 @@ export default function DiffPlayer({ before, after, className = '' }: DiffPlayer
       : 0
 
   return (
-    <div className={`rounded-lg border border-slate-800 bg-slate-900/40 p-2 ${className}`}>
+    <div className={`rounded-lg border border-slate-300 bg-white p-2 ${className}`}>
       <div className="mb-1 flex items-baseline justify-between gap-2">
-        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
           Before / after
         </h3>
         <span className="text-[11px] text-slate-500">
@@ -74,13 +75,14 @@ export default function DiffPlayer({ before, after, className = '' }: DiffPlayer
         </span>
       </div>
 
-      <div className="mb-1 flex justify-between text-[11px] text-slate-400">
+      <div className="mb-1 flex justify-between text-[11px] text-slate-500">
         <span>Before: {before.formula}</span>
         <span>After: {after.formula}</span>
       </div>
 
-      <div className="h-52 overflow-hidden rounded-md bg-slate-950/60">
-        {webgl ? (          <Canvas camera={{ position: [0, 1.5, 11], fov: 45 }} dpr={[1, 2]}>
+      <div className="h-60 overflow-hidden rounded-md bg-slate-950/60">
+        {webgl ? (
+          <Canvas gl={SCENE_GL} camera={{ position: [0, 1.5, 11], fov: 45 }} dpr={[1, 2]}>
             <DiffScene
               before={beforeGraph}
               after={afterGraph}
@@ -120,7 +122,7 @@ export default function DiffPlayer({ before, after, className = '' }: DiffPlayer
             setPlaying(false)
             setStep((value) => Math.max(0, value - 1))
           }}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
         >
           ◀
         </button>
@@ -128,7 +130,7 @@ export default function DiffPlayer({ before, after, className = '' }: DiffPlayer
           type="button"
           aria-label={playing ? 'Pause diff' : 'Play diff'}
           onClick={() => setPlaying((value) => !value)}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
         >
           {playing ? 'Pause' : 'Play'}
         </button>
@@ -139,7 +141,7 @@ export default function DiffPlayer({ before, after, className = '' }: DiffPlayer
             setPlaying(false)
             setStep((value) => Math.min(narrative.length, value + 1))
           }}
-          className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
         >
           ▶
         </button>
@@ -177,9 +179,9 @@ export default function DiffPlayer({ before, after, className = '' }: DiffPlayer
                 {directionGlyph(entry.direction)}
               </span>
               <span className="sr-only">{directionLabel(entry.direction)}: </span>
-              <span className={step === index + 1 ? 'text-slate-100' : 'text-slate-400'}>
+              <span className={step === index + 1 ? 'text-slate-900' : 'text-slate-500'}>
                 {entry.text}
-                <span className="text-slate-600"> · {entry.confidence}</span>
+                <span className="text-slate-500"> · {entry.confidence}</span>
               </span>
             </li>
           ))}
@@ -187,17 +189,17 @@ export default function DiffPlayer({ before, after, className = '' }: DiffPlayer
       )}
 
       {explanationGroups.length > 0 && (
-        <details className="mt-1 text-[11px] text-slate-400">
-          <summary className="cursor-pointer text-slate-500 hover:text-slate-300">
+        <details className="mt-1 text-[11px] text-slate-500">
+          <summary className="cursor-pointer text-slate-500 hover:text-slate-700">
             Rule explanations
           </summary>
           <div className="mt-1 space-y-1">
             {explanationGroups.map((group) => (
               <div key={group.category}>
-                <h4 className="uppercase tracking-widest text-slate-600">{group.category}</h4>
+                <h4 className="uppercase tracking-widest text-slate-500">{group.category}</h4>
                 <ul className="list-disc pl-4">
                   {group.explanations.map((explanation) => (
-                    <li key={explanation.id} className={explanation.hedged ? 'text-amber-200/80' : ''}>
+                    <li key={explanation.id} className={explanation.hedged ? 'text-amber-800/80' : ''}>
                       {explanation.text}
                     </li>
                   ))}

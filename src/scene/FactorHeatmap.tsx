@@ -15,19 +15,19 @@ export default function FactorHeatmap({ data, title = 'Elements x outcome' }: Fa
   return (
     <section
       aria-label={title}
-      className="rounded-lg border border-slate-800 bg-slate-900/40 p-2"
+      className="rounded-lg border border-slate-300 bg-white p-2"
     >
-      <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+      <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
         {title}
       </h3>
       <table className="mt-1 w-full border-collapse text-[11px]">
         <thead>
           <tr>
-            <th scope="col" className="px-1 py-0.5 text-left text-slate-400">
+            <th scope="col" className="px-1 py-0.5 text-left text-slate-500">
               Element
             </th>
             {data.columns.map((column) => (
-              <th key={column.id} scope="col" className="px-1 py-0.5 text-slate-400">
+              <th key={column.id} scope="col" className="px-1 py-0.5 text-slate-500">
                 {column.label}
               </th>
             ))}
@@ -36,7 +36,7 @@ export default function FactorHeatmap({ data, title = 'Elements x outcome' }: Fa
         <tbody>
           {data.rows.map((row, rowIndex) => (
             <tr key={row.id}>
-              <th scope="row" className="px-1 py-0.5 text-left font-semibold text-slate-200">
+              <th scope="row" className="px-1 py-0.5 text-left font-semibold text-slate-800">
                 {row.label}
               </th>
               {data.columns.map((column, columnIndex) => {
@@ -49,7 +49,7 @@ export default function FactorHeatmap({ data, title = 'Elements x outcome' }: Fa
                       color: value > 0.6 ? '#0f172a' : '#e2e8f0',
                     }}
                     title={`${row.label} / ${column.label}: ${Math.round(value * 100)}%`}
-                    className="border border-slate-900 px-1 py-0.5 text-center tabular-nums"
+                    className="border border-slate-200 px-1 py-0.5 text-center tabular-nums"
                   >
                     {Math.round(value * 100)}
                   </td>

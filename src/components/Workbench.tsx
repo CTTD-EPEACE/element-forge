@@ -76,7 +76,7 @@ export default function Workbench() {
       <div className="mb-2 flex items-center justify-between">
         <h2
           id="workbench-heading"
-          className="text-xs font-semibold uppercase tracking-widest text-slate-400"
+          className="text-xs font-semibold uppercase tracking-widest text-slate-500"
         >
           Workbench
         </h2>
@@ -84,7 +84,7 @@ export default function Workbench() {
           <button
             type="button"
             onClick={clear}
-            className="text-[11px] text-slate-500 transition hover:text-slate-300"
+            className="text-[11px] text-slate-500 transition hover:text-slate-700"
           >
             Clear all
           </button>
@@ -98,12 +98,12 @@ export default function Workbench() {
           event.dataTransfer.dropEffect = 'copy'
         }}
         onDrop={handleDrop}
-        className="flex max-h-48 min-h-28 flex-col overflow-y-auto rounded-lg border border-dashed border-slate-700 bg-slate-900/40 p-3 xl:max-h-[24vh]"
+        className="flex max-h-48 min-h-28 flex-col overflow-y-auto rounded-lg border border-dashed border-slate-300 bg-white p-3 xl:max-h-[24vh]"
       >
         {entries.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-1 py-3 text-center">
-            <p className="text-xs text-slate-400">Drag elements here</p>
-            <p className="text-[11px] text-slate-600">
+            <p className="text-xs text-slate-500">Drag elements here</p>
+            <p className="text-[11px] text-slate-500">
               or focus a tile, press Space, then Enter
             </p>
           </div>
@@ -113,10 +113,10 @@ export default function Workbench() {
               {entries.map((entry) => (
                 <span
                   key={entry.symbol}
-                  className="flex items-center gap-1 rounded-full border border-slate-700 bg-slate-800 py-1 pl-2.5 pr-1.5 text-xs text-slate-200"
+                  className="flex items-center gap-1 rounded-full border border-slate-300 bg-slate-200 py-1 pl-2.5 pr-1.5 text-xs text-slate-800"
                 >
                   <span className="w-6 text-left font-semibold">{entry.symbol}</span>
-                  <span className="w-7 text-right tabular-nums text-slate-400">
+                  <span className="w-7 text-right tabular-nums text-slate-500">
                     ×{entry.count}
                   </span>
                   <span className="ml-0.5 flex items-center gap-0.5">
@@ -124,7 +124,7 @@ export default function Workbench() {
                       type="button"
                       aria-label={`Remove one ${entry.symbol}`}
                       onClick={() => decrement(entry.symbol)}
-                      className="flex h-4 w-4 items-center justify-center rounded-full text-slate-400 hover:bg-slate-700 hover:text-slate-100"
+                      className="flex h-4 w-4 items-center justify-center rounded-full text-slate-500 hover:bg-slate-200 hover:text-slate-900"
                     >
                       −
                     </button>
@@ -132,7 +132,7 @@ export default function Workbench() {
                       type="button"
                       aria-label={`Add one ${entry.symbol}`}
                       onClick={() => increment(entry.symbol)}
-                      className="flex h-4 w-4 items-center justify-center rounded-full text-slate-400 hover:bg-slate-700 hover:text-slate-100"
+                      className="flex h-4 w-4 items-center justify-center rounded-full text-slate-500 hover:bg-slate-200 hover:text-slate-900"
                     >
                       +
                     </button>
@@ -140,7 +140,7 @@ export default function Workbench() {
                       type="button"
                       aria-label={`Remove all ${entry.symbol}`}
                       onClick={() => remove(entry.symbol)}
-                      className="flex h-4 w-4 items-center justify-center rounded-full text-slate-500 hover:bg-slate-700 hover:text-rose-300"
+                      className="flex h-4 w-4 items-center justify-center rounded-full text-slate-500 hover:bg-slate-200 hover:text-rose-600"
                     >
                       ×
                     </button>
@@ -148,7 +148,7 @@ export default function Workbench() {
                 </span>
               ))}
             </div>
-            <p className="mt-auto break-words pt-3 text-[11px] text-slate-400">
+            <p className="mt-auto break-words pt-3 text-[11px] text-slate-500">
               {formatMix(mix)} · {atomCount} atoms · {distinctElements(mix)} elements · ~
               {mass.toFixed(2)} u
             </p>
@@ -183,8 +183,8 @@ export default function Workbench() {
                 onClick={() => setPreviewMode(mode)}
                 className={`rounded-full border px-2 py-0.5 text-[11px] transition disabled:cursor-not-allowed disabled:opacity-40 ${
                   previewMode === mode
-                    ? 'border-sky-500/50 bg-sky-500/10 text-sky-300'
-                    : 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200'
+                    ? 'border-sky-400 bg-sky-50 text-sky-700'
+                    : 'border-slate-300 text-slate-500 hover:border-slate-400 hover:text-slate-900'
                 }`}
               >
                 {label}
@@ -211,7 +211,7 @@ export default function Workbench() {
                 <button
                   type="button"
                   onClick={() => setBaselineEntries(entries.map((entry) => ({ ...entry })))}
-                  className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500"
+                  className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400"
                 >
                   Set baseline
                 </button>
@@ -236,7 +236,7 @@ export default function Workbench() {
                   type="button"
                   onClick={() => setPins((current) => addPin(current, evaluation))}
                   disabled={pins.length >= MAX_COMPARE}
-                  className="rounded-full border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:border-slate-500 disabled:opacity-40"
+                  className="rounded-full border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700 hover:border-slate-400 disabled:opacity-40"
                 >
                   Pin current result
                 </button>
@@ -251,13 +251,20 @@ export default function Workbench() {
               />
             </div>
           ) : previewMode === 'export' ? (
-            <ExportPanel
-              evaluation={evaluation}
-              onRestore={(manifest) => {
-                setEntries(manifest.inputs.entries)
-                setConditions(manifest.conditions)
-              }}
-            />
+            <div className="space-y-2">
+              <StructurePreview
+                graph={graph}
+                title={`${formatMix(mix)} structure`}
+                warnings={evaluation.warnings}
+              />
+              <ExportPanel
+                evaluation={evaluation}
+                onRestore={(manifest) => {
+                  setEntries(manifest.inputs.entries)
+                  setConditions(manifest.conditions)
+                }}
+              />
+            </div>
           ) : previewMode === 'history' ? (
             <HistoryPanel
               evaluation={evaluation}
@@ -279,7 +286,7 @@ export default function Workbench() {
           </div>
           {evaluation.warnings.length > 0 && (
             <details className="mt-1">
-              <summary className="cursor-pointer text-[11px] text-slate-500 hover:text-slate-300">
+              <summary className="cursor-pointer text-[11px] text-slate-500 hover:text-slate-700">
                 Warning details
               </summary>
               <div className="mt-1">

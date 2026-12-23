@@ -5,9 +5,9 @@ import { groupWarnings, WARNING_SEVERITY_LABELS } from '../engine/warnings'
 const SEVERITIES: WarningSeverity[] = ['exotic', 'caution', 'info']
 
 const SEVERITY_STYLES = {
-  exotic: 'border-rose-500/50 bg-rose-500/10 text-rose-200',
-  caution: 'border-amber-500/50 bg-amber-500/10 text-amber-200',
-  info: 'border-sky-500/50 bg-sky-500/10 text-sky-200',
+  exotic: 'border-rose-300 bg-rose-50 text-rose-700',
+  caution: 'border-amber-300 bg-amber-50 text-amber-800',
+  info: 'border-sky-400 bg-sky-50 text-sky-700',
 } as const
 
 interface WarningPanelProps {
@@ -35,9 +35,9 @@ export default function WarningPanel({ warnings, title = 'Warnings' }: WarningPa
   return (
     <section
       aria-label={title}
-      className="rounded-lg border border-slate-800 bg-slate-900/40 p-2"
+      className="rounded-lg border border-slate-300 bg-white p-2"
     >
-      <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+      <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
         {title} ({warnings.length})
       </h3>
 
@@ -61,7 +61,7 @@ export default function WarningPanel({ warnings, title = 'Warnings' }: WarningPa
               className={`rounded-full border px-2 py-0.5 text-[11px] transition disabled:opacity-40 ${
                 active.includes(severity)
                   ? SEVERITY_STYLES[severity]
-                  : 'border-slate-700 text-slate-400 hover:border-slate-500'
+                  : 'border-slate-300 text-slate-500 hover:border-slate-400'
               }`}
             >
               {WARNING_SEVERITY_LABELS[severity]} ({count})
@@ -77,17 +77,17 @@ export default function WarningPanel({ warnings, title = 'Warnings' }: WarningPa
           {visible.map((group) => (
             <li
               key={group.key}
-              className="rounded border border-slate-800 bg-slate-950/40 px-2 py-1 text-[11px]"
+              className="rounded border border-slate-300 bg-slate-50 px-2 py-1 text-[11px]"
             >
               <div className="flex items-baseline gap-2">
                 <span className={`rounded-full border px-1.5 py-0.5 ${SEVERITY_STYLES[group.severity]}`}>
                   {WARNING_SEVERITY_LABELS[group.severity]}
                 </span>
-                <span className="font-semibold text-slate-200">{group.title}</span>
+                <span className="font-semibold text-slate-800">{group.title}</span>
                 {group.count > 1 && <span className="text-slate-500">×{group.count}</span>}
               </div>
               {group.messages.map((message) => (
-                <p key={message} className="mt-0.5 text-slate-400">
+                <p key={message} className="mt-0.5 text-slate-500">
                   {message}
                 </p>
               ))}
@@ -95,7 +95,7 @@ export default function WarningPanel({ warnings, title = 'Warnings' }: WarningPa
                 <p className="mt-0.5 text-slate-500">Atoms: {group.atoms.join(', ')}</p>
               )}
               {group.warnings[0].explanationKey && (
-                <p className="mt-0.5 text-slate-600">Rule: {group.warnings[0].explanationKey}</p>
+                <p className="mt-0.5 text-slate-500">Rule: {group.warnings[0].explanationKey}</p>
               )}
             </li>
           ))}

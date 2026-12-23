@@ -153,10 +153,10 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
           </div>
         ))}
 
-        <div style={{ gridRow: 9, gridColumn: 1 }} className="flex items-center justify-center text-[8px] text-slate-600">
+        <div style={{ gridRow: 9, gridColumn: 1 }} className="flex items-center justify-center text-[10px] text-slate-500">
           La
         </div>
-        <div style={{ gridRow: 10, gridColumn: 1 }} className="flex items-center justify-center text-[8px] text-slate-600">
+        <div style={{ gridRow: 10, gridColumn: 1 }} className="flex items-center justify-center text-[10px] text-slate-500">
           Ac
         </div>
 
@@ -185,8 +185,8 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
               onClick={() => onSelect?.(element)}
               onFocus={() => setActiveSymbol(element.symbol)}
               onKeyDown={(event) => handleKeyDown(event, element)}
-              className={`relative flex h-[clamp(1.5rem,4.2vh,3rem)] min-w-0 flex-col items-center justify-center rounded-sm border p-0.5 text-center outline-none transition hover:brightness-125 focus-visible:ring-2 focus-visible:ring-white ${
-                picked?.symbol === element.symbol ? 'ring-2 ring-amber-300' : ''
+              className={`relative flex h-[clamp(1.5rem,4.2vh,3rem)] min-w-0 flex-col items-center justify-center rounded-sm border p-0.5 text-center outline-none transition hover:brightness-95 focus-visible:ring-2 focus-visible:ring-slate-900 ${
+                picked?.symbol === element.symbol ? 'ring-2 ring-amber-400' : ''
               }`}
               style={{
                 gridRow: position.row,
@@ -195,13 +195,13 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
                 backgroundColor: isActive || isSelected ? `${color}44` : `${color}1a`,
               }}
             >
-              <span className="absolute left-0.5 top-0 text-[7px] leading-none text-slate-300 sm:text-[8px]">
+              <span className="absolute left-0.5 top-0 text-[10px] leading-none text-slate-700 sm:text-[10px]">
                 {element.atomicNumber}
               </span>
-              <span className="text-[11px] font-semibold leading-none text-slate-50 sm:text-sm">
+              <span className="text-[11px] font-semibold leading-none text-slate-900 sm:text-sm">
                 {element.symbol}
               </span>
-              <span className="mt-0.5 hidden w-full truncate text-[7px] leading-none text-slate-400 2xl:block">
+              <span className="mt-0.5 hidden w-full truncate text-[10px] leading-none text-slate-500 2xl:block">
                 {element.name}
               </span>
             </button>
@@ -218,7 +218,7 @@ export default function PeriodicTable({ onSelect, onAdd, selectedSymbol }: Perio
 
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
         {ELEMENT_CATEGORIES.map((category) => (
-          <span key={category} className="flex items-center gap-1.5 text-[11px] text-slate-400">
+          <span key={category} className="flex items-center gap-1.5 text-[11px] text-slate-500">
             <span
               className="h-2.5 w-2.5 rounded-sm"
               style={{ backgroundColor: ELEMENT_CATEGORY_COLORS[category] }}

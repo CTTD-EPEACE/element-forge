@@ -5,6 +5,7 @@ import { elementsBySymbol } from '../data/elements'
 import type { LatticeType } from '../engine/types'
 import { buildLattice, LATTICE_LABELS, LATTICE_VIEW_LABELS, type LatticeView } from './lattice'
 import LatticeScene from './LatticeScene'
+import { SCENE_GL } from './canvasOptions'
 import { colorForElement, PALETTE_IDS, PALETTE_LABELS, type PaletteId } from './palettes'
 import { supportsWebGL } from './webgl'
 
@@ -51,21 +52,21 @@ export default function LatticePreview({
   )
 
   return (
-    <div className={`rounded-lg border border-slate-800 bg-slate-900/40 p-2 ${className}`}>
-      <div className="mb-1 flex items-baseline justify-between gap-2">
-        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+    <div className={`rounded-lg border border-slate-300 bg-white p-2 ${className}`}>
+      <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+        <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
           {title}
         </h3>
         <span className="text-[11px] text-slate-500">{LATTICE_LABELS[lattice]}</span>
       </div>
 
-      <div className="h-44 overflow-hidden rounded-md bg-slate-950/60">
+      <div className="h-60 overflow-hidden rounded-md bg-slate-950/60">
         {empty ? (
-          <p className="flex h-full items-center justify-center px-4 text-center text-[11px] text-slate-500">
+          <p className="flex h-full items-center justify-center px-4 text-center text-[11px] text-slate-400">
             No unit cell for this lattice type.
           </p>
         ) : webgl ? (
-          <Canvas camera={{ position: [2.6, 2, 2.6], fov: 45 }} dpr={[1, 2]}>
+          <Canvas gl={SCENE_GL} camera={{ position: [2.6, 2, 2.6], fov: 45 }} dpr={[1, 2]}>
             <LatticeScene
               cell={cell}
               colors={colors}
@@ -104,8 +105,8 @@ export default function LatticePreview({
               onClick={() => setView(id)}
               className={`rounded-full border px-2 py-0.5 text-[11px] transition ${
                 view === id
-                  ? 'border-sky-500/50 bg-sky-500/10 text-sky-300'
-                  : 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200'
+                  ? 'border-sky-400 bg-sky-50 text-sky-700'
+                  : 'border-slate-300 text-slate-500 hover:border-slate-400 hover:text-slate-900'
               }`}
             >
               {LATTICE_VIEW_LABELS[id]}
@@ -113,7 +114,7 @@ export default function LatticePreview({
           ))}
         </div>
 
-        <label className="flex items-center gap-1 text-[11px] text-slate-400">
+        <label className="flex items-center gap-1 text-[11px] text-slate-500">
           <input
             type="checkbox"
             checked={showCell}
@@ -131,8 +132,8 @@ export default function LatticePreview({
               onClick={() => setPalette(id)}
               className={`rounded-full border px-2 py-0.5 text-[11px] transition ${
                 palette === id
-                  ? 'border-sky-500/50 bg-sky-500/10 text-sky-300'
-                  : 'border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200'
+                  ? 'border-sky-400 bg-sky-50 text-sky-700'
+                  : 'border-slate-300 text-slate-500 hover:border-slate-400 hover:text-slate-900'
               }`}
             >
               {PALETTE_LABELS[id]}
@@ -143,10 +144,10 @@ export default function LatticePreview({
 
       <ul aria-label="Lattice legend" className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
         {elements.map((element: Element, index) => (
-          <li key={element.symbol} className="flex items-center gap-1 text-[11px] text-slate-300">
+          <li key={element.symbol} className="flex items-center gap-1 text-[11px] text-slate-700">
             <span
               aria-hidden
-              className="h-2.5 w-2.5 rounded-full border border-slate-700"
+              className="h-2.5 w-2.5 rounded-full border border-slate-300"
               style={{ backgroundColor: colors[index] ?? colors[0] }}
             />
             <span className="font-semibold">{element.symbol}</span>

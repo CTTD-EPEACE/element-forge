@@ -2,9 +2,9 @@ import type { EngineWarning } from '../engine/types'
 import { countWarnings, WARNING_SEVERITY_LABELS } from '../engine/warnings'
 
 const SEVERITY_STYLES = {
-  exotic: 'border-rose-500/50 bg-rose-500/10 text-rose-200',
-  caution: 'border-amber-500/50 bg-amber-500/10 text-amber-200',
-  info: 'border-sky-500/50 bg-sky-500/10 text-sky-200',
+  exotic: 'border-rose-300 bg-rose-50 text-rose-700',
+  caution: 'border-amber-300 bg-amber-50 text-amber-800',
+  info: 'border-sky-400 bg-sky-50 text-sky-700',
 } as const
 
 const ORDER = ['exotic', 'caution', 'info'] as const

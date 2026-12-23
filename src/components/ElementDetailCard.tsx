@@ -38,7 +38,7 @@ interface ElementDetailCardProps {
 export default function ElementDetailCard({ element, onAdd }: ElementDetailCardProps) {
   if (!element) {
     return (
-      <section className="rounded-lg border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-400">
+      <section className="rounded-lg border border-slate-300 bg-white p-4 text-sm text-slate-500">
         Select an element to inspect it.
       </section>
     )
@@ -82,10 +82,10 @@ export default function ElementDetailCard({ element, onAdd }: ElementDetailCardP
   ]
 
   return (
-    <section className="rounded-lg border border-slate-800 bg-slate-900/60 p-4">
+    <section className="rounded-lg border border-slate-300 bg-white p-4">
       <div className="flex items-baseline gap-3">
-        <span className="text-3xl font-semibold text-slate-50">{element.symbol}</span>
-        <span className="text-sm text-slate-300">{element.name}</span>
+        <span className="text-3xl font-semibold text-slate-900">{element.symbol}</span>
+        <span className="text-sm text-slate-700">{element.name}</span>
         <span className="ml-auto text-xs text-slate-500">Z={element.atomicNumber}</span>
       </div>
 
@@ -104,7 +104,7 @@ export default function ElementDetailCard({ element, onAdd }: ElementDetailCardP
           >
             <ConfidenceDot element={element} field={field} />
             <dt className="text-slate-500">{label}</dt>
-            <dd className="min-w-0 break-words text-right text-slate-300" title={value}>
+            <dd className="min-w-0 break-words text-right text-slate-700" title={value}>
               {value}
             </dd>
           </div>
@@ -120,14 +120,14 @@ export default function ElementDetailCard({ element, onAdd }: ElementDetailCardP
             {element.hazards.map((hazard) => (
               <span
                 key={hazard}
-                className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-300"
+                className="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] text-amber-700"
               >
                 {hazard}
               </span>
             ))}
           </div>
         )}
-        <p className="mt-1 text-[11px] leading-snug text-slate-600">
+        <p className="mt-1 text-[11px] leading-snug text-slate-500">
           Informational only - not a safety assessment.
         </p>
       </div>
@@ -135,7 +135,7 @@ export default function ElementDetailCard({ element, onAdd }: ElementDetailCardP
       <button
         type="button"
         onClick={() => onAdd(element.symbol)}
-        className="mt-3 w-full rounded-md border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-300 transition hover:bg-sky-500/20"
+        className="mt-3 w-full rounded-md border border-sky-400 bg-sky-50 px-3 py-1.5 text-xs font-medium text-sky-700 transition hover:bg-sky-100"
       >
         Add to workbench
       </button>

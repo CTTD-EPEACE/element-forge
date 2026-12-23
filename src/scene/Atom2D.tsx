@@ -65,7 +65,7 @@ export default function Atom2D({
         <button
           type="button"
           onClick={onRetry}
-          className="rounded-md border border-slate-700 px-2 py-0.5 text-[11px] text-slate-400 transition hover:border-sky-500 hover:text-sky-300"
+          className="rounded-md border border-slate-300 px-2 py-0.5 text-[11px] text-slate-500 transition hover:border-sky-400 hover:text-sky-700"
         >
           Try 3D anyway
         </button>
